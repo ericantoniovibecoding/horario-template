@@ -20,6 +20,6 @@ Horario interactivo con estética CMD. HTML, CSS y JavaScript, sin dependencias.
 
 [Web de documentación](https://ericantoniovibecoding.github.io/horario-template/) · [Horario de prueba](https://ericantoniovibecoding.github.io/horario-template/demo.html)
 
-La demostración usa datos ficticios.
+La demostración usa datos ficticios. Las guías explican cómo editar los archivos y comprobar el resultado con ejemplos de la propia aplicación.
 
 [Licencia MIT](LICENSE).

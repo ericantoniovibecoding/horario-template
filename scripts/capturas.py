@@ -1,0 +1,66 @@
+"""Capturas reales de Chromium de la plantilla, servida en localhost.
+Requisitos: pip install playwright; python -m playwright install chromium.
+Ejecutar desde la raíz: python scripts/capturas.py
+"""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from functools import partial
+from datetime import datetime, timezone
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+output = root / "docs" / "capturas"
+output.mkdir(parents=True, exist_ok=True)
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
+Thread(target=server.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}"
+
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1, locale="es-ES", timezone_id="UTC", reduced_motion="reduce", service_workers="block")
+        page = context.new_page()
+        # Fecha de ejemplo reproducible, independiente de la hora de ejecución.
+        page.clock.install(time=datetime(2026, 12, 8, 8, 30, tzinfo=timezone.utc))
+        def capture(name):
+            page.screenshot(path=str(output / (name + ".png")), animations="disabled")
+        def load(path):
+            page.goto(url + path, wait_until="networkidle")
+        load("/")
+        page.locator("#home").wait_for(state="visible")
+        capture("01-inicio")
+        load("/demo.html")
+        page.locator("#simulation-button").click()
+        page.locator("#simulation-subject").select_option("INF")
+        page.locator("#simulation-speed").select_option("60")
+        capture("09-simulacion")
+        page.locator("#simulation-start").click()
+        assert page.locator("#now-name").inner_text() == "Informática"
+        capture("02-dia")
+        page.locator("#week-view").click()
+        page.locator(".week-table").wait_for()
+        capture("03-semana")
+        page.locator("#rest-button").click()
+        capture("07-aviso-reposo")
+        page.locator("#rest-confirm").click()
+        page.locator("#rest-screen").wait_for(state="visible")
+        capture("08-reposo")
+        page.locator("#rest-exit").click()
+        page.locator("#simulation-button").click()
+        with page.expect_navigation(wait_until="networkidle"):
+            page.locator("#timezone-select").select_option("Asia/Tokyo")
+        assert page.locator("#timezone-select").input_value() == "Asia/Tokyo"
+        capture("06-zona")
+        load("/calendar.html")
+        page.locator("#cal-days button").filter(has_text="24").first.click()
+        assert "Vacaciones" in page.locator("#cal-selected-info").inner_text()
+        capture("04-vacaciones")
+        for _ in range(3):
+            page.locator("#cal-next").click()
+        page.locator("#cal-days button").filter(has_text="15").first.click()
+        assert "Entrega de calificaciones" in page.locator("#cal-selected-events").inner_text()
+        capture("05-eventos")
+        browser.close()
+finally:
+    server.shutdown()

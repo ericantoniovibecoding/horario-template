@@ -1,24 +1,47 @@
 # Personalización
 
-## Zona horaria
+Puedes adaptar el nombre, los colores y la zona horaria sin cambiar la lógica del horario.
 
-En `data/schedule.js`, usa `timezone: "auto"` para detectar la zona del navegador, sin GPS:
+## 1. Zona horaria
+
+En `data/schedule.js`, deja `timezone: "auto"` para utilizar la zona configurada en el navegador. No se solicita acceso al GPS.
 
 ```js
-Intl.DateTimeFormat().resolvedOptions().timeZone
+timezone: "auto",
 ```
 
-También puedes elegir otra zona horaria, como `Europe/Madrid`, `America/Mexico_City` o `Asia/Tokyo`.
+También puedes establecer una zona concreta, por ejemplo `Europe/Madrid` o `America/Mexico_City`. Utiliza un identificador de zona horaria válido, no una diferencia fija de horas: así se tienen en cuenta los cambios de hora.
 
-## Archivos
+Desde la barra superior del horario puedes elegir otra zona. La preferencia se guarda en el navegador. Selecciona Automática para volver a la detección local.
+
+![Selector de zona horaria con una zona manual seleccionada](capturas/06-zona.png)
+
+## 2. Cambiar el diseño
+
+El archivo `assets/css/styles.css` controla el horario y el calendario. En él encontrarás variables de color y las reglas de las tarjetas, los botones y las franjas.
+
+```css
+:root {
+  --bg: #080808;
+  --ink: #e7e7e7;
+  --muted: #a7a7a7;
+}
+```
+
+Puedes editar estas variables o añadir tus propias reglas al final del archivo. Para cambiar el blog de documentación, utiliza `assets/css/docs.css`.
+
+![Aspecto de la plantilla de horario con estilo CMD](capturas/02-dia.png)
+
+## 3. Nombre, iconos y PWA
+
+Cambia el título visible y la etiqueta `title` de `demo.html` y `calendar.html`. Si quieres renombrar la web principal, edita también `index.html`.
 
 | Archivo | Qué editar |
 | --- | --- |
-| `assets/css/styles.css` | Diseño y colores |
-| `assets/logo/` | Iconos |
-| HTML y manifiesto PWA | Nombre |
-| `sw.js` | Versión de caché |
+| `assets/logo/terminal.svg` | Icono |
+| `pwa/manifest.webmanifest` | Nombre de la aplicación instalada |
+| `sw.js` | Versión de caché y archivos sin conexión |
 
-Al cambiar la caché, actualiza también las referencias de versión.
+Al cambiar recursos, actualiza la versión de caché y las referencias `?v=...` de los HTML. Recarga la página para comprobar los cambios.
 
 [Volver](../README.md)
