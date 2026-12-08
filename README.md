@@ -1,6 +1,6 @@
 # Horario Template
 
-Horario interactivo con estética CMD. HTML, CSS y JavaScript, sin dependencias.
+Plantilla de horario escolar con reloj, clase actual y siguiente, calendario y estética CMD. Hecha con HTML, CSS y JavaScript, sin dependencias.
 
 ## Crea tu horario
 
@@ -8,7 +8,7 @@ Horario interactivo con estética CMD. HTML, CSS y JavaScript, sin dependencias.
 
 El ZIP contiene únicamente el horario, el calendario y los archivos necesarios. No incluye el blog, los tutoriales ni los scripts de capturas. Los datos son ficticios.
 
-Empieza por `data/schedule.js` y `data/calendar.js`. Si ya tienes la aplicación, puedes editar esos dos archivos sin descargar el repositorio de nuevo.
+Descomprime el ZIP y cambia `data/schedule.js` y `data/calendar.js`. Los demás archivos ya están preparados. Si tienes una copia, basta con editar sus datos.
 
 ## Documentación
 

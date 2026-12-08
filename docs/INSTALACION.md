@@ -1,6 +1,6 @@
 # Pruebas en local
 
-No necesitas instalar dependencias de JavaScript. Basta con los archivos del [horario personal](SOLO_HORARIO.md), un editor de código y un servidor estático.
+No necesitas instalar paquetes de JavaScript ni compilar el proyecto. Con los archivos del [horario personal](SOLO_HORARIO.md), un editor y un servidor local puedes probar los cambios antes de publicarlos.
 
 ## Abrir la carpeta
 
@@ -14,7 +14,7 @@ Si tienes Python instalado, abre una terminal en esa carpeta y ejecuta:
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abre `http://localhost:8000`. El horario debería aparecer directamente. El servidor solo escucha en tu equipo. Pulsa Ctrl + C en la terminal para cerrarlo.
+Abre `http://localhost:8000` en el navegador. Si has iniciado el servidor en la carpeta correcta, aparecerá directamente el horario. El servidor solo escucha en tu equipo. Pulsa Ctrl + C en la terminal para cerrarlo.
 
 ![Vista diaria del horario de ejemplo](capturas/02-dia.png)
 

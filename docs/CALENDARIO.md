@@ -1,6 +1,6 @@
 # Configurar el calendario
 
-Edita `data/calendar.js` para adaptar las fechas a tu centro. Puedes consultar el [archivo de ejemplo](../data/calendar.js) sin descargar el proyecto entero. Si aún no tienes la aplicación, utiliza el [ZIP personal](SOLO_HORARIO.md). Todas las fechas se escriben como AAAA-MM-DD. Las de esta guía son ficticias.
+Abre `data/calendar.js` de tu copia personal y sustituye las fechas del [ejemplo](../data/calendar.js) por las de tu curso. Escribe todas las fechas en formato AAAA-MM-DD. Los ejemplos de esta guía son ficticios.
 
 ## 1. Fechas del curso
 
@@ -11,7 +11,7 @@ courseStart: "2026-09-01",
 courseEnd: "2027-06-30",
 ```
 
-`sourceStart` y `sourceEnd` delimitan las fechas que conoce el calendario. `courseStart` y `courseEnd` indican cuándo empiezan y terminan las clases. Fuera del curso no se muestran clases programadas.
+`sourceStart` y `sourceEnd` delimitan las fechas que conoce el calendario. `courseStart` y `courseEnd` indican cuándo empiezan y terminan las clases. Fuera del curso no se programan clases. Si una fecha queda fuera del intervalo conocido, el horario indica que no hay datos. Mantén el inicio y fin del curso dentro de ese intervalo.
 
 ## 2. Vacaciones y festivos
 
@@ -51,7 +51,7 @@ Puedes escribir varios textos en una misma fecha, separados por comas. Por ejemp
 
 ![Evento académico seleccionado en el calendario](capturas/05-eventos.png)
 
-Abre Calendario desde el horario y selecciona cualquier fecha para ver su información. La cuenta atrás aparece automáticamente para fechas futuras o periodos activos.
+Abre Calendario desde el horario y selecciona cualquier fecha para ver su información. La cuenta atrás aparece cuando corresponde a un evento, festivo o periodo de vacaciones futuro o en curso.
 
 ## Al cambiar de curso
 

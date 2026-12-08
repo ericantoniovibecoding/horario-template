@@ -21,4 +21,6 @@ assert.equal(markdownToHtml('[IA](IA.md)').includes('href="#ia"'),true);
 assert.equal(markdownToHtml('[Datos](../data/schedule.js)').includes('href="data/schedule.js"'),true);
 assert.equal(markdownToHtml('[Calendario](CALENDARIO.md)').includes('href="#calendario"'),true);
 assert.equal(markdownToHtml('[ZIP](../descargas/horario-personal.zip)').includes('href="descargas/horario-personal.zip"'),true);
-console.log('18 comprobaciones superadas.');
+assert.equal(markdownToHtml('[ZIP](../descargas/horario-personal.zip)').includes(' download>'),true);
+assert.equal(markdownToHtml('[Guía](HORARIO.md)').includes(' download>'),false);
+console.log('20 comprobaciones superadas.');

@@ -22,13 +22,13 @@ El archivo `assets/css/styles.css` controla el horario y el calendario. En él e
 
 ```css
 :root {
-  --bg: #080808;
-  --ink: #e7e7e7;
-  --muted: #a7a7a7;
+  --bg: #111111;
+  --ink: #f5f5f5;
+  --muted: #adadad;
 }
 ```
 
-Puedes editar estas variables o añadir tus propias reglas al final del archivo. En el ZIP personal no hay CSS del blog.
+Este fragmento muestra las variables iniciales. El archivo también contiene reglas del tema CMD más abajo; revisa esas reglas si un cambio de color no se aplica. Puedes añadir tus ajustes al final del CSS. En el ZIP personal no hay CSS del blog.
 
 ![Aspecto de la plantilla de horario con estilo CMD](capturas/02-dia.png)
 
@@ -42,7 +42,7 @@ Cambia el título visible y la etiqueta `title` de `index.html` y `calendar.html
 | `pwa/manifest.webmanifest` | Nombre de la aplicación instalada |
 | `sw.js` | Versión de caché y archivos sin conexión |
 
-Al cambiar recursos, actualiza la versión de caché y las referencias `?v=...` de los HTML. En el ZIP personal la versión inicial es `personal-1`; puedes pasarla a `personal-2` sin cambiar el prefijo del nombre de caché. Recarga la página para comprobar los cambios.
+Si cambias archivos, sustituye la versión `personal-1` por `personal-2` en los dos HTML y en `sw.js`, tanto en el nombre de caché como en las referencias `?v=...`. Mantén el prefijo `horario-personal-` para que se limpien las cachés antiguas. Recarga la página para comprobar los cambios.
 
 ## Si no aparece un cambio
 

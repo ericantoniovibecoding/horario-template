@@ -1,6 +1,6 @@
 # Publicación privada
 
-Cuando tengas el horario a tu gusto, puedes alojarlo en Vercel y acceder desde tus dispositivos. Recomiendo usar un repositorio privado separado de la plantilla pública.
+Para consultar el horario desde el móvil y el ordenador, recomiendo alojar una copia privada en Vercel. No necesitas publicar el blog ni usar GitHub Pages.
 
 El repositorio privado protege el código en GitHub, pero no protege automáticamente la web. Hay que configurar el acceso también en Vercel.
 
@@ -35,7 +35,7 @@ En Vercel, abre tu proyecto y entra en Security → Deployment Protection.
 - No compartas enlaces de acceso ni añadas usuarios que no necesiten ver el horario.
 - Revisa que no existan excepciones públicas o accesos de automatización que omitan la protección.
 
-Vercel anunció el 9 de septiembre de 2026 que All Deployments con Vercel Authentication está disponible sin coste adicional en todos los planes. Consulta el [anuncio y su captura oficial](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan). Si tu panel no ofrece esa opción, no publiques información personal hasta encontrar una protección que cubra producción.
+Consulta las condiciones de All Deployments con Vercel Authentication en el [anuncio oficial de Vercel y su captura](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan). Si tu panel no ofrece esa opción, no publiques información personal hasta encontrar una protección que cubra producción.
 
 ## 4. Comprobar antes de usarlo
 
@@ -61,6 +61,6 @@ Cuando la protección esté comprobada, sube los cambios de asignaturas y calend
 
 La aplicación puede conservar archivos en el navegador para trabajar sin conexión. Cerrar sesión en Vercel no borra lo que ya se descargó. En un equipo compartido, evita instalar la PWA y elimina los datos del sitio al terminar.
 
-Si prefieres que cada visita dependa de la autenticación del servidor, desactiva el service worker antes de introducir datos reales. Quita sus llamadas a `navigator.serviceWorker.register` de `src/app.js` y `src/calendar.js` si están presentes; elimina cualquier registro y caché anteriores desde las herramientas del navegador. Se perderá el funcionamiento sin conexión. La caché HTTP normal también debe revisarse si necesitas evitar el almacenamiento local.
+Si no quieres que la aplicación conserve una copia para funcionar sin conexión, desactiva el service worker antes de introducir datos reales. Quita sus llamadas a `navigator.serviceWorker.register` de `src/app.js` y `src/calendar.js` si están presentes; elimina cualquier registro y caché anteriores desde las herramientas del navegador. Se perderá el funcionamiento sin conexión. La caché HTTP normal también debe revisarse si necesitas evitar el almacenamiento local.
 
 [Volver](../README.md)

@@ -53,7 +53,7 @@ Para el uso diario no necesitas activar nada: deja que el horario detecte la hor
 
 ## 5. Cambiar o añadir atajos
 
-Los atajos ya vienen activados, también si eliminas la documentación. Si quieres personalizarlos, abre `src/app.js` y busca la función `shortcutAction`. Esta función decide qué acción corresponde a cada tecla.
+Los atajos ya funcionan en el ZIP personal; no necesitas activarlos. Si quieres personalizarlos, abre `src/app.js` y busca la función `shortcutAction`. Esta función decide qué acción corresponde a cada tecla.
 
 Al final encontrarás el mapa de teclas del horario:
 
@@ -90,7 +90,7 @@ if (action === 'simulation') {
 }
 ```
 
-En la versión personal sin simulación, no añadas ese atajo. El `return` evita que la acción termine en la lógica de cambio de día.
+Si has quitado la simulación de tu copia personal, omite ese atajo. El diálogo de configuración se cierra con Escape. El `return` evita que la acción termine en la lógica de cambio de día.
 
 ## 7. Atajos del calendario y reposo
 

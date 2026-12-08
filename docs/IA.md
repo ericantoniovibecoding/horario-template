@@ -1,6 +1,6 @@
 # Personalizar con IA
 
-Puedes adaptar el horario aunque no conozcas todo el código. Lo más cómodo es pedir cambios pequeños y comprobarlos uno por uno. No hace falta enviar todos los archivos para cambiar una asignatura.
+Puedes usar una IA para adaptar el horario sin tener que escribir todo el código. Pide un cambio cada vez, revisa el resultado y prueba la aplicación antes de seguir. Para cambiar una asignatura basta con su archivo de datos.
 
 ## 1. Qué archivos enviar
 
@@ -124,7 +124,7 @@ No digas que has probado el navegador si solo has leído código.
 
 Si vas a modificar el proyecto muchas veces, recomiendo conectar GitHub a una herramienta de IA compatible. Así puede consultar los archivos autorizados sin que tengas que adjuntarlos cada vez.
 
-En ChatGPT, busca GitHub en Configuración → Complementos y sigue la autorización de GitHub. Selecciona únicamente tu repositorio personal, no todos tus repositorios. La disponibilidad depende de la cuenta y modalidad de uso.
+En ChatGPT, busca GitHub entre las aplicaciones o complementos de Configuración y sigue la autorización de GitHub. Selecciona únicamente tu repositorio personal, no todos tus repositorios. La disponibilidad depende de la cuenta y modalidad de uso.
 
 La conexión normal de GitHub en ChatGPT sirve para leer y revisar código. Para editar y publicar cambios directamente, utiliza un flujo con permisos de escritura, como Codex, si está disponible. Si solo tienes acceso de lectura, pide los archivos modificados y súbelos tú.
 
@@ -146,7 +146,7 @@ Si tienes escritura, prepara los cambios en una rama
 y deja que revise el resultado antes de publicar en main.
 ```
 
-Revisa los permisos de la conexión y las opciones de privacidad de la herramienta. No hagas público el repositorio para que la IA lo lea. Puedes desconectar el acceso cuando termines.
+Antes de aceptar cambios, revisa los archivos modificados y conserva una copia de los datos. Revisa también los permisos de la conexión y las opciones de privacidad de la herramienta. No hagas público el repositorio para que la IA lo lea. Puedes desconectar el acceso cuando termines.
 
 Cuando el código esté listo, sigue [Publicación privada](VERCEL.md). No hace falta pedir a la IA que haga público el horario ni que guarde contraseñas en los archivos.
 

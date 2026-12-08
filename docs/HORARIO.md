@@ -1,6 +1,8 @@
 # Configurar el horario
 
-Todos los datos de las clases están en `data/schedule.js`. Puedes consultar el [archivo de ejemplo](../data/schedule.js) sin descargar el proyecto entero. Si aún no tienes la aplicación, utiliza el [ZIP personal](SOLO_HORARIO.md). Los de la plantilla son ficticios. No necesitas tocar el motor que calcula la hora actual, el progreso o la siguiente clase.
+Abre `data/schedule.js` de tu copia personal. Aquí están las asignaturas, las horas y los días de clase. El [archivo de ejemplo](../data/schedule.js) usa datos ficticios. Si todavía no tienes la aplicación, empieza por [Prepara tu horario](SOLO_HORARIO.md).
+
+No hace falta tocar el JavaScript que calcula la clase actual o la siguiente.
 
 ## 1. Asignaturas
 
@@ -18,7 +20,7 @@ El código `MAT`, por ejemplo, es el que se utiliza después en las franjas. Si 
 
 ## 2. Horas y días
 
-El objeto `slots` contiene las franjas, ordenadas por hora de inicio. Cada elemento indica la hora de inicio, la de fin y la asignatura de cada día.
+El array `slots` contiene las franjas, ordenadas por hora de inicio. Cada elemento indica la hora de inicio, la de fin y la asignatura de cada día.
 
 ```js
 {
@@ -36,7 +38,7 @@ Para el recreo, añade una franja con el código `REC` en los días que correspo
 
 Si tus clases duran 55 minutos, no tienes que conservar las horas del ejemplo. Puedes cambiar una franja a `08:00` – `08:55` y la siguiente a `08:55` – `09:50`. La barra de progreso se calcula a partir de esas horas.
 
-## Ejemplo de una franja libre
+### Una franja libre
 
 ```js
 {
@@ -50,7 +52,7 @@ El martes queda libre en esa hora. Mantén la posición de cada día aunque no t
 
 ## 3. Comprobar el resultado
 
-Guarda el archivo y recarga `index.html` de tu copia personal (`demo.html` en la demostración pública). La vista Día muestra las franjas de la fecha elegida. La asignatura activa se marca cuando coincide con el reloj de la aplicación.
+Guarda el archivo y recarga tu horario desde el servidor local (`index.html` en la copia personal). La vista Día muestra las franjas de la fecha elegida. La asignatura activa se marca cuando coincide con el reloj de la aplicación.
 
 ![Horario diario con una clase en curso y su progreso](capturas/02-dia.png)
 

@@ -1,6 +1,6 @@
 # Prepara tu horario
 
-No hace falta descargar todo el repositorio ni borrar el blog a mano. He separado los archivos de la aplicación para empezar directamente con tu horario.
+El ZIP personal contiene la aplicación, sin el blog ni los tutoriales. Descárgalo una vez y adapta tus clases y fechas. No necesitas copiar el repositorio entero.
 
 ## 1. Descarga lo necesario
 
@@ -8,7 +8,7 @@ No hace falta descargar todo el repositorio ni borrar el blog a mano. He separad
 
 Descomprime el ZIP en una carpeta nueva. El horario será la página principal y el calendario se abrirá en otra pestaña. No incluye la documentación de esta web.
 
-Si ya tienes una copia, no necesitas descargarla otra vez. Edita directamente [schedule.js](../data/schedule.js) y [calendar.js](../data/calendar.js). Estos dos archivos contienen los datos; por sí solos no son una aplicación completa.
+Si ya tienes una copia, no hace falta volver a descargarla. Edita sus archivos `data/schedule.js` y `data/calendar.js`. Puedes consultar los ejemplos originales de [horario](../data/schedule.js) y [calendario](../data/calendar.js) sin sustituir tus datos por ellos.
 
 ## 2. Qué debes modificar
 
@@ -24,7 +24,7 @@ Si ya tienes una copia, no necesitas descargarla otra vez. Edita directamente [s
 
 Para empezar, toca solo los dos archivos de `data/`. Las asignaturas y fechas son inventadas. Mantén las carpetas originales, porque los HTML necesitan el CSS y JavaScript para funcionar.
 
-![Horario con clase en curso, antes de personalizarlo](capturas/02-dia.png)
+![Demostración pública con una clase en curso](capturas/02-dia.png)
 
 ## 3. Estructura del ZIP
 
@@ -48,7 +48,7 @@ mi-horario/
 └── LICENSE
 ```
 
-El manifiesto y la caché ya apuntan al horario personal. No tienes que renombrar archivos.
+El manifiesto y la caché ya apuntan a `index.html`. No tienes que renombrar archivos ni cambiar rutas. Las capturas de estas guías pertenecen a la demostración pública, por lo que pueden mostrar su barra de documentación.
 
 ## 4. Personaliza y prueba
 
