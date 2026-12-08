@@ -15,20 +15,66 @@ function markdownToHtml(markdown){
 const guides=[{"id":"solo-horario","n":"01","title":"Prepara tu horario","desc":"Archivos necesarios y descarga del horario.","path":"docs/SOLO_HORARIO.md"},{"id":"horario","n":"02","title":"Asignaturas y horas","desc":"Asigna las materias a cada día y hora.","path":"docs/HORARIO.md"},{"id":"calendario","n":"03","title":"Calendario escolar","desc":"Vacaciones, festivos y eventos.","path":"docs/CALENDARIO.md"},{"id":"personalizacion","n":"04","title":"Personalización","desc":"Nombre, diseño y zona horaria.","path":"docs/PERSONALIZACION.md"},{"id":"controles","n":"05","title":"Controles","desc":"Atajos, modo reposo y simulación.","path":"docs/CONTROLES.md"},{"id":"vercel","n":"06","title":"Publicación privada","desc":"Aloja tu horario en Vercel con acceso restringido.","path":"docs/VERCEL.md"},{"id":"ia","n":"07","title":"Prompts de referencia","desc":"Archivos, prompts y conexión con GitHub.","path":"docs/IA.md"},{"id":"instalacion","n":"08","title":"Pruebas en local","desc":"Comprueba los cambios antes de publicarlos.","path":"docs/INSTALACION.md"},{"id":"acceso-rapido","n":"09","title":"Acceso rápido","desc":"Abre tu horario desde los marcadores de Chrome.","path":"docs/ACCESO_RAPIDO.md"}];
 const routes=[{"id":"manual","n":"A","title":"Por mi cuenta","desc":"Edita los archivos con tu editor. No necesitas usar IA.","path":"docs/MANUAL.md"},{"id":"chatgpt-github","n":"B","title":"ChatGPT con GitHub","desc":"Conecta tu repositorio privado para consultar el código y preparar cambios.","path":"docs/CHATGPT_GITHUB.md"},{"id":"chatgpt-archivos","n":"C","title":"ChatGPT sin GitHub","desc":"Adjunta los archivos que quieras modificar y guarda el resultado tú.","path":"docs/CHATGPT_ARCHIVOS.md"}];
 const pages=[...routes,...guides];
-if(typeof module!=='undefined')module.exports={markdownToHtml,pages};
+function splitSteps(html){
+ const parts=html.split(/(?=<h2>)/);
+ return {intro:parts.shift()||'',steps:parts.map((part,i)=>{
+   const m=part.match(/^<h2>([\s\S]*?)<\/h2>/);
+   return {id:'paso-'+(i+1),title:m?m[1]:'Paso '+(i+1),body:m?part.slice(m[0].length):part};
+ })};
+}
+function routeView(hash){
+ const [id,context]=hash.replace(/^#/,'').split('~');
+ const page=pages.find(p=>p.id===id);
+ const route=routes.find(p=>p.id===(routes.includes(page)?id:context));
+ return {page,route};
+}
+if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView};
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);let request=0;const sidebar=$('sidebar'),toggle=$('nav-toggle');
  function closeMenu(){sidebar.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
  toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
- async function render(){const current=++request;const id=location.hash.slice(1)||'inicio';const guide=pages.find(g=>g.id===id);const active=guide?.id||'inicio';
- document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
- $('home').hidden=!!guide;$('article').hidden=!guide;$('crumb').textContent=guide?.title||'Inicio';document.title=(guide?.title||'Documentación')+' · Horario Template';closeMenu();
- if(guide){$('article-number').textContent=(routes.includes(guide)?'RUTA ':'GUÍA ')+guide.n;$('raw-link').href=guide.path;$('article-body').classList.remove('article-enter');$('article-body').textContent='Cargando…';$('article-nav').replaceChildren();
- try{const res=await fetch(guide.path);if(!res.ok)throw Error('HTTP '+res.status);const md=await res.text();if(current!==request)return;$('article-body').innerHTML=markdownToHtml(md);$('article-body').classList.add('article-enter');$('article-body').querySelectorAll('.doc-shot img').forEach(img=>{const failed=()=>{img.parentElement.hidden=true;img.closest('figure').querySelector('.shot-fallback').hidden=false;};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();});}catch{if(current!==request)return;$('article-body').textContent='No se ha podido cargar la guía. Abre el documento Markdown o utiliza un servidor local.';}
- if(routes.includes(guide)){const a=document.createElement('a');a.href='#inicio';a.textContent='← Elegir otro método';$('article-nav').append(a);}else{const index=guides.indexOf(guide);for(const [g,prefix] of [[guides[index-1],'← '],[guides[index+1],'']])if(g){const a=document.createElement('a');a.href='#'+g.id;a.textContent=prefix+g.title+(prefix?'':' →');$('article-nav').append(a);}}
- }
+ async function render(){
+ const current=++request,{page:guide,route}=routeView(location.hash);
+ const active=route?.id||guide?.id||'inicio';
+ document.querySelectorAll('[data-page]').forEach(a=>{
+  const id=a.dataset.page;a.hidden=id!=='inicio'&&!!route&&id!==route.id;
+  if(id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ $('method-label').textContent=route?'TU TUTORIAL':'ELIGE TU MÉTODO';
+ const menu=$('step-menu');menu.hidden=true;menu.replaceChildren();
+ $('home').hidden=!!guide;$('article').hidden=!guide;
+ $('crumb').textContent=guide?.title||'Inicio';document.title=(guide?.title||'Documentación')+' · Horario Template';closeMenu();
+ if(!guide){$('article-body').replaceChildren();window.scrollTo(0,0);return;}
+ const isRoute=routes.includes(guide);
+ $('back-method').href=route&&!isRoute?'#'+route.id:'#inicio';
+ $('back-method').textContent=route&&!isRoute?'← Volver a mi tutorial':'← Cambiar método';
+ $('article-number').textContent=isRoute?'PASO A PASO':'AYUDA DEL TUTORIAL';
+ $('raw-link').href=guide.path;
+ const body=$('article-body'),nav=$('article-nav');
+ body.classList.remove('article-enter');body.textContent='Cargando…';nav.replaceChildren();
+ try{
+  const res=await fetch(guide.path);if(!res.ok)throw Error('HTTP '+res.status);
+  const md=await res.text();if(current!==request)return;
+  const html=markdownToHtml(md);
+  if(isRoute){
+   const {intro,steps}=splitSteps(html);
+   body.innerHTML='<div class="route-intro">'+intro+'</div><div class="step-list">'+steps.map(s=>'<section class="tutorial-step" id="'+s.id+'"><h2>'+s.title+'</h2><div class="step-content">'+s.body+'</div></section>').join('')+'</div>';
+   const label=document.createElement('p');label.className='nav-label';label.textContent='PASOS';menu.append(label);
+   body.querySelectorAll('.tutorial-step').forEach(section=>{
+    const a=document.createElement('a');a.className='nav-link step-link';a.href='#'+guide.id;
+    a.textContent=section.querySelector('h2').textContent;
+    a.addEventListener('click',e=>{e.preventDefault();closeMenu();section.scrollIntoView({block:'start'});section.setAttribute('tabindex','-1');section.focus({preventScroll:true});});
+    menu.append(a);
+   });
+   menu.hidden=false;
+  }else body.innerHTML=html;
+  if(route)body.querySelectorAll('a[href^="#"]').forEach(a=>{const target=pages.find(p=>'#'+p.id===a.getAttribute('href'));if(target&&guides.includes(target))a.setAttribute('href','#'+target.id+'~'+route.id);});
+  body.classList.add('article-enter');
+  body.querySelectorAll('.doc-shot img').forEach(img=>{const failed=()=>{img.parentElement.hidden=true;img.closest('figure').querySelector('.shot-fallback').hidden=false;};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();});
+ }catch{if(current!==request)return;body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';}
+ const a=document.createElement('a');a.href=route&&!isRoute?'#'+route.id:'#inicio';a.textContent=route&&!isRoute?'← Volver a mi tutorial':'← Elegir otro método';nav.append(a);
  window.scrollTo(0,0);
  }
  window.addEventListener('hashchange',()=>{render();$('content').focus({preventScroll:true});});render();

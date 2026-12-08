@@ -49,3 +49,19 @@
 @media(max-width:1100px){.route-grid{grid-template-columns:1fr}.route-card{min-height:0}}
 @media(max-width:700px){.start-choice h1{font-size:clamp(30px,8vw,42px)}.start-actions .muted{width:100%;margin-left:0}}
 @media(prefers-reduced-motion:no-preference){.start-choice h1,.start-intro{animation:doc-enter .28s ease-out backwards}.route-card{animation:doc-enter .3s ease-out backwards}.route-card:nth-child(2){animation-delay:.045s}.route-card:nth-child(3){animation-delay:.09s}}
+
+/* Un único método visible. Las referencias se abren desde sus pasos. */
+.start-choice{border-bottom:0}
+.start-choice .route-card{min-height:190px}
+.article-heading{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.article .article-heading #back-method{font-size:13px;font-weight:650;text-decoration:none}
+.route-intro{margin:0 0 24px}
+.step-list{display:flex;flex-direction:column;gap:16px}
+.tutorial-step{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:clamp(16px,3vw,26px);min-width:0;scroll-margin-top:78px}
+.article .tutorial-step h2{font-size:20px;line-height:1.35;margin:0 0 14px;color:var(--accent)}
+.tutorial-step .step-content>p:first-child{margin-top:0}
+.tutorial-step .step-content>p:last-child{margin-bottom:0}
+.tutorial-step .doc-shot{margin:16px 0}
+.tutorial-step:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.step-link{font-size:12px;line-height:1.5;min-height:35px;padding:7px 9px}
+@media(max-width:700px){.tutorial-step{padding:16px}.article .tutorial-step h2{font-size:18px}}
