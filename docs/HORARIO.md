@@ -1,36 +1,20 @@
 # Configurar el horario
 
-> Guía inicial de la estructura prevista. Los archivos de la aplicación todavía están pendientes de publicación.
+Archivo previsto: `data/schedule.js`.
 
-El horario se configurará desde el archivo `data/schedule.js`.
+## Asignaturas
 
-No será necesario modificar el código que calcula las clases ni la cuenta atrás.
-
-## Añadir asignaturas
-
-Cada asignatura tiene un código y un nombre.
-
-```javascript
+```js
 subjects: {
-  MAT: {
-    name: "Matemáticas"
-  },
-  INF: {
-    name: "Informática"
-  },
-  REC: {
-    name: "Recreo"
-  }
+  MAT: { name: "Matemáticas" },
+  INF: { name: "Informática" },
+  REC: { name: "Recreo" }
 }
 ```
 
-Puedes utilizar los códigos que prefieras, siempre que coincidan con los del horario.
+## Franjas
 
-## Configurar las horas
-
-Cada franja contiene una hora de inicio, una hora de fin y las asignaturas de cada día.
-
-```javascript
+```js
 {
   start: "08:00",
   end: "09:00",
@@ -38,22 +22,8 @@ Cada franja contiene una hora de inicio, una hora de fin y las asignaturas de ca
 }
 ```
 
-Los días de este ejemplo están ordenados de lunes a viernes.
+Orden: lunes a viernes. Horas en formato de 24 horas. Los códigos deben existir en `subjects`.
 
-Las horas deben escribirse en formato de 24 horas.
+Para un recreo, utiliza `REC` en la franja correspondiente.
 
-## Añadir un recreo
-
-El recreo funciona como una franja más del horario.
-
-```javascript
-{
-  start: "10:30",
-  end: "11:00",
-  days: ["REC", "REC", "REC", "REC", "REC"]
-}
-```
-
-Una vez guardados los cambios, la aplicación calculará automáticamente la clase actual, la siguiente y el tiempo restante.
-
-[Volver a la documentación](../README.md)
+[Volver](../README.md)

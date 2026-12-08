@@ -1,43 +1,32 @@
-# Atajos y modo reposo
+# Controles
 
-> Guía de los controles previstos. La demostración todavía no está disponible.
-
-La aplicación incluirá controles de teclado para poder utilizarla sin necesidad del ratón.
+Atajos previstos para la demostración.
 
 ## Horario
 
 | Tecla | Acción |
 | --- | --- |
-| D | Vista diaria |
-| S | Vista semanal |
-| H | Volver a hoy |
-| C | Abrir calendario |
-| R | Abrir aviso de reposo |
-| Flecha izquierda | Día anterior |
-| Flecha derecha | Día siguiente |
-| 1-7 | Seleccionar día de la semana |
+| D / S | Día / semana |
+| H | Hoy |
+| C | Calendario |
+| R | Modo reposo |
+| ← / → | Cambiar de día |
+| 1-7 | Elegir día |
 
 ## Calendario
 
 | Tecla | Acción |
 | --- | --- |
-| Izquierda / Derecha | Cambiar de mes |
-| Arriba / Abajo | Cambiar de semana |
-| Mayús + Izquierda / Derecha | Cambiar de día |
-| H | Volver a hoy |
-| Inicio | Primer día del mes |
-| Fin | Último día del mes |
+| ← / → | Cambiar de mes |
+| ↑ / ↓ | Cambiar de semana |
+| Mayús + ← / → | Cambiar de día |
+| H | Hoy |
+| Inicio / Fin | Primer / último día del mes |
 
-## Modo reposo
+## Reposo
 
-El modo reposo reduce la información de la pantalla y muestra únicamente el reloj, la asignatura actual y su progreso.
+R o icono de la luna para abrir el aviso. S para activar, N para cancelar y Esc para salir.
 
-Para activarlo, pulsa el icono de la luna o la tecla R.
+Muestra la hora, la clase y su progreso. No suspende el equipo.
 
-En el aviso de confirmación, utiliza S para aceptar o N para cancelar.
-
-Pulsa Escape para salir.
-
-Este modo no suspende el equipo ni modifica la configuración de energía del dispositivo.
-
-[Volver a la documentación](../README.md)
+[Volver](../README.md)
