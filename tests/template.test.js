@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {resolveZone}=require('../src/timezone.js');
+const {markdownToHtml}=require('../src/docs.js');
+const {stateAt,shortcutAction}=require('../src/app.js');
+assert.equal(resolveZone('auto','auto','Asia/Tokyo'),'Asia/Tokyo');
+assert.equal(resolveZone('auto','UTC','Asia/Tokyo'),'UTC');
+assert.equal(resolveZone('auto','invalid','invalid'),'UTC');
+assert.equal(markdownToHtml('<script>').includes('<script>'),false);
+assert.equal(markdownToHtml('| A | B |\n| --- | --- |\n| x | y |').includes('<table>'),true);
+assert.equal(markdownToHtml('[x](javascript:alert(1))').includes('href='),false);
+assert.equal(markdownToHtml('[Volver](../README.md)').includes('href="#inicio"'),true);
+assert.equal(shortcutAction({key:'ArrowRight'},'calendar'),'month-next');
+assert.equal(stateAt(new Date('2026-12-25T12:00:00Z')).mode,'vacation');
+console.log('9 comprobaciones superadas.');

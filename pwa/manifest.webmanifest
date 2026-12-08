@@ -1,0 +1,20 @@
+{
+  "id": "../demo.html",
+  "name": "Horario CMD",
+  "short_name": "Horario",
+  "description": "Horario de demostración personalizable",
+  "lang": "es",
+  "start_url": "../demo.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "../assets/logo/terminal.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

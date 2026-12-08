@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808"><meta name="description" content="Consulta tu horario semanal en tiempo real.">
+<title>Horario CMD</title><link rel="manifest" href="pwa/manifest.webmanifest?v=template-1"><link rel="icon" href="assets/logo/terminal.svg"><link rel="stylesheet" href="assets/css/styles.css?v=template-1">
+<script src="data/schedule.js?v=template-1" defer></script><script src="data/calendar.js?v=template-1" defer></script><script src="src/timezone.js?v=template-1" defer></script><script src="src/app.js?v=template-1" defer></script><script src="src/rest.js?v=template-1" defer></script>
+</head>
+<body>
+<div class="shell">
+
+<div class="demo-topbar"><a href="./index.html">← Documentación</a><span>DEMO · HORARIO FICTICIO</span><div class="zone-control"><label for="timezone-select">Zona horaria</label><select id="timezone-select" aria-label="Zona horaria"></select></div></div>
+<main>
+<section class="welcome"><h1><button id="title-button" class="title-button" type="button" aria-label="Horario CMD, animar título"><span class="terminal-mark" aria-hidden="true">&gt;<span class="terminal-cursor">_</span></span> Horario CMD</button></h1><p id="greeting" hidden>Hoy</p><p id="date">Cargando</p><a class="calendar-link" href="./calendar.html" target="_blank" rel="noopener noreferrer" aria-label="Calendario escolar (abre en otra pestaña)">Calendario <span aria-hidden="true">↗</span></a><div class="clock-actions"><button id="clock-button" class="clockbox" type="button" aria-label="Animar reloj"><time id="clock">--:--:--</time></button><button id="rest-button" class="rest-button" type="button" aria-label="Activar modo reposo" title="Modo reposo" aria-haspopup="dialog" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg></button></div></section>
+<section class="dashboard" aria-label="Estado actual">
+<article class="card now" id="now-card"><div class="card-top"><span class="tag" id="status">Ahora</span><span class="period" id="period"></span></div><div class="now-content text-only"><div><p class="label" id="now-label">Ahora</p><h2 id="now-name">Cargando</h2><p id="now-time" class="detail"></p></div></div><div class="progress-area" id="progress-area"><div class="progress-label"><span id="progress-label">Progreso</span><strong id="percent">0%</strong></div><div class="track" id="progress" role="progressbar" aria-label="Progreso de la clase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div><div class="count-grid"><div class="stat-box"><span id="elapsed-label">Transcurrido</span><strong id="elapsed" class="counter">--:--</strong></div><div class="stat-box"><span id="count-label">Restante</span><strong id="countdown" class="counter">--:--</strong></div></div></div></article>
+<article class="card next"><div class="card-top"><span class="eyebrow">Siguiente</span><span class="period"></span></div><div class="next-content text-only"><div><p id="next-label" class="label">Próxima clase</p><h2 id="next-name">—</h2><p id="next-time" class="detail"></p></div></div><div class="next-bottom"><span>Empieza en</span><strong id="next-count">—</strong></div></article>
+</section>
+<section class="schedule-section" aria-labelledby="schedule-title"><div class="section-top"><div><h2 id="schedule-title">Horario</h2></div><div class="switch" aria-label="Vista del horario"><button id="day-view" aria-pressed="true">Día</button><button id="week-view" aria-pressed="false">Semana</button></div></div><div id="day-picker" class="day-picker" aria-label="Seleccionar día"></div><div id="schedule-caption" class="schedule-caption"></div><div id="schedule" class="schedule"></div><div id="legend" class="legend" hidden></div></section>
+</main>
+</div>
+<dialog id="rest-warning" class="rest-warning" aria-labelledby="rest-warning-title" aria-describedby="rest-warning-message">
+  <h2 id="rest-warning-title">&gt; AVISO DEL SISTEMA</h2>
+  <p id="rest-warning-message">Solo se mostrarán la hora, la asignatura y su progreso.</p>
+  <p class="rest-command">&gt; ¿Activar modo reposo? [S/N]</p>
+  <div class="rest-warning-actions"><button id="rest-cancel" type="button" autofocus>[N] Cancelar</button><button id="rest-confirm" type="button">[S] Activar</button></div>
+</dialog>
+<dialog id="rest-screen" class="rest-screen" aria-label="Modo reposo">
+  <div class="rest-content">
+    <time id="rest-clock" class="rest-clock">--:--:--</time>
+    <h2 id="rest-name" class="rest-name" aria-live="polite">Cargando</h2>
+    <div class="rest-timeline">
+      <div id="rest-track" class="rest-track" role="progressbar" aria-label="Progreso de la franja actual" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="rest-bar"></div></div>
+      <div class="rest-times"><span id="rest-start"></span><span id="rest-end"></span></div>
+    </div>
+    <button id="rest-exit" class="rest-exit" type="button" autofocus>Salir del modo reposo</button>
+  </div>
+</dialog>
+<noscript>Activa JavaScript para consultar el horario en directo.</noscript>
+</body></html>

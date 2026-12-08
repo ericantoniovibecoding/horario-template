@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Calendario escolar, vacaciones y festivos del curso.">
+<title>Calendario | Horario CMD</title>
+<link rel="icon" href="assets/logo/terminal.svg">
+<link rel="stylesheet" href="assets/css/styles.css?v=template-1">
+<script src="data/schedule.js?v=template-1" defer></script>
+<script src="data/calendar.js?v=template-1" defer></script>
+<script src="src/timezone.js?v=template-1" defer></script><script src="src/app.js?v=template-1" defer></script>
+<script src="src/calendar.js?v=template-1" defer></script>
+</head>
+<body class="calendar-page">
+<div class="shell">
+<div class="demo-topbar"><a href="./demo.html">← Horario</a><span>DEMO · FECHAS FICTICIAS</span><div class="zone-control"><label for="timezone-select">Zona horaria</label><select id="timezone-select" aria-label="Zona horaria"></select></div></div>
+<main class="calendar-main">
+<header class="welcome calendar-header"><h1><span class="terminal-mark" aria-hidden="true">&gt;<span class="terminal-cursor">_</span></span> Calendario</h1><p>Horario CMD · Calendario escolar</p><button id="cal-today" class="calendar-control" type="button">Hoy</button></header>
+<section class="calendar-panel calendar-month" aria-labelledby="cal-month-label">
+<div class="calendar-toolbar"><button id="cal-prev" aria-keyshortcuts="ArrowLeft" class="calendar-control" type="button" aria-label="Mes anterior">‹</button><h2 id="cal-month-label" aria-live="polite">Cargando</h2><button id="cal-next" aria-keyshortcuts="ArrowRight" class="calendar-control" type="button" aria-label="Mes siguiente">›</button></div>
+<div class="calendar-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+<div id="cal-days" class="calendar-days" role="group" aria-label="Días del mes"></div>
+<div class="calendar-legend"><span><i class="cal-key vacation"></i> Vacaciones</span><span><i class="cal-key holiday"></i> Festivo</span><span><i class="cal-key weekend"></i> Fin de semana</span><span><i class="cal-key event"></i> Evento académico</span></div>
+
+</section>
+<aside class="calendar-sidebar" aria-label="Información del calendario">
+<section class="calendar-panel calendar-selected" aria-labelledby="cal-selected-heading">
+<h2 id="cal-selected-heading">&gt; Día seleccionado</h2>
+<div id="cal-selected-content" aria-live="polite">
+<p id="cal-selected-date" class="label"></p>
+<h3 id="cal-selected-info"></h3>
+<p id="cal-selected-note" class="detail"></p>
+<ul id="cal-selected-events" hidden></ul>
+</div>
+<p id="cal-selected-countdown" class="detail" aria-live="polite" hidden></p>
+</section>
+</aside>
+</main>
+<footer><span>Calendario escolar · Zona horaria seleccionada</span><span>Horario CMD</span></footer>
+</div>
+<noscript>Activa JavaScript para consultar el calendario escolar.</noscript>
+</body>
+</html>

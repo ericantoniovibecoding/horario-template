@@ -1,6 +1,6 @@
 # Configurar el horario
 
-Archivo previsto: `data/schedule.js`.
+Archivo: `data/schedule.js`.
 
 ## Asignaturas
 
@@ -22,7 +22,7 @@ subjects: {
 }
 ```
 
-Orden: lunes a viernes. Horas en formato de 24 horas. Los códigos deben existir en `subjects`.
+Orden: lunes a viernes (`activeDays: [0,1,2,3,4]`). Horas en formato de 24 horas. Los códigos deben existir en `subjects`.
 
 Para un recreo, utiliza `REC` en la franja correspondiente.
 

@@ -2,7 +2,7 @@
 
 Horario interactivo con estética CMD. HTML, CSS y JavaScript, sin dependencias.
 
-## Funciones previstas
+## Funciones
 
 - Horario diario y semanal, clase actual y siguiente.
 - Calendario y cuentas atrás.
@@ -17,6 +17,8 @@ Horario interactivo con estética CMD. HTML, CSS y JavaScript, sin dependencias.
 - [Personalización](docs/PERSONALIZACION.md)
 - [Controles](docs/CONTROLES.md)
 
-La web reunirá estas guías y un horario de prueba con datos ficticios.
+[Web de documentación](https://ericantoniovibecoding.github.io/horario-template/) · [Horario de prueba](https://ericantoniovibecoding.github.io/horario-template/demo.html)
 
-**Estado:** en desarrollo. [Licencia MIT](LICENSE).
+La demostración usa datos ficticios.
+
+[Licencia MIT](LICENSE).

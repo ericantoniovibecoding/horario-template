@@ -2,15 +2,15 @@
 
 ## Zona horaria
 
-Detección automática del navegador, sin GPS:
+En `data/schedule.js`, usa `timezone: "auto"` para detectar la zona del navegador, sin GPS:
 
 ```js
 Intl.DateTimeFormat().resolvedOptions().timeZone
 ```
 
-También se podrá elegir otra zona horaria, como `Europe/Madrid`, `America/Mexico_City` o `Asia/Tokyo`.
+También puedes elegir otra zona horaria, como `Europe/Madrid`, `America/Mexico_City` o `Asia/Tokyo`.
 
-## Archivos previstos
+## Archivos
 
 | Archivo | Qué editar |
 | --- | --- |

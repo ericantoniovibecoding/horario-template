@@ -1,8 +1,10 @@
 # Configurar el calendario
 
-Archivo previsto: `data/calendar.js`. Fechas ficticias en formato AAAA-MM-DD.
+Archivo: `data/calendar.js`. Fechas ficticias en formato AAAA-MM-DD.
 
 ```js
+sourceStart: "2026-09-01",
+sourceEnd: "2027-07-31",
 courseStart: "2026-09-01",
 courseEnd: "2027-06-30",
 breaks: [
@@ -21,6 +23,6 @@ events: {
 }
 ```
 
-Las vacaciones y los festivos bloquean las clases. Los eventos solo añaden información. La cuenta atrás se calcula automáticamente.
+Las vacaciones y los festivos bloquean las clases. Define el intervalo con `sourceStart` y `sourceEnd`. Los eventos solo añaden información. La cuenta atrás se calcula automáticamente.
 
 [Volver](../README.md)

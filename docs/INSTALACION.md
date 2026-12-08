@@ -1,7 +1,5 @@
 # Instalación
 
-Guía para cuando se publique la plantilla.
-
 ## Descargar
 
 ```bash

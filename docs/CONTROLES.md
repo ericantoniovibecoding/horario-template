@@ -1,6 +1,6 @@
 # Controles
 
-Atajos previstos para la demostración.
+Atajos de la demostración.
 
 ## Horario
 
