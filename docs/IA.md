@@ -8,7 +8,7 @@ Puedes usar una IA para adaptar el horario sin tener que escribir todo el códig
 | --- | --- |
 | Asignaturas y horas | `data/schedule.js` |
 | Vacaciones y eventos | `data/calendar.js` |
-| Zona horaria | `data/schedule.js`, `src/timezone.js` |
+| Zona horaria | `data/schedule.js`, `src/timezone.js`; `index.html` y `calendar.html` si quieres quitar el selector |
 | Nombre o diseño | `index.html`, `calendar.html`, `assets/css/styles.css`, manifiesto si cambia el nombre |
 | Atajos | `src/app.js`, `src/calendar.js`, `src/rest.js` y HTML correspondiente |
 | Reposo, simulación o cuentas atrás | `src/app.js`, `src/rest.js` o `src/calendar.js`, HTML y datos necesarios |
@@ -69,6 +69,20 @@ navegador sin pedir ubicación. Conserva la opción manual,
 el cambio de fecha, la cuenta atrás y el modo reposo.
 Revisa qué pasa al cambiar de día y de zona.
 ```
+
+### Dejar una sola zona horaria
+
+```text
+Fija la zona horaria de mi copia personal a [zona IANA].
+Elimina el selector de index.html y calendar.html.
+Ignora la preferencia anterior guardada en el navegador.
+Conserva el reloj, las cuentas atrás, el calendario,
+el enlace de vuelta, el modo reposo y los atajos.
+No elimines src/timezone.js. Actualiza la caché y prueba
+que todas las pantallas usan la zona configurada.
+```
+
+Por ejemplo, sustituye el marcador por `Atlantic/Canary` o `Europe/Madrid`. Puedes seguir los pasos manuales en [Personalización](PERSONALIZACION.md).
 
 ### Atajos
 

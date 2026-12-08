@@ -16,6 +16,54 @@ Desde la barra superior del horario puedes elegir otra zona. La preferencia se g
 
 ![Selector de zona horaria con una zona manual seleccionada](capturas/06-zona.png)
 
+### Dejar una sola zona horaria y quitar el selector
+
+Si siempre vas a utilizar el horario en la misma zona, no necesitas tener toda la lista de ciudades en pantalla. Estos cambios se hacen en tu copia personal, no en la demostración pública.
+
+**1. Elige la zona.** En `data/schedule.js`, sustituye la propiedad `"timezone": "auto"` por el identificador de tu zona. Por ejemplo:
+
+```js
+"timezone": "Atlantic/Canary",
+```
+
+Para la España peninsular utiliza `Europe/Madrid`; para Ciudad de México, `America/Mexico_City`. Si quieres que la hora siga automáticamente la del dispositivo, conserva `"auto"`.
+
+**2. Evita que una preferencia anterior cambie esa zona.** En `src/timezone.js`, busca esta declaración:
+
+```js
+const selectedZone=resolveZone(typeof SCHEDULE!=='undefined'?SCHEDULE.timezone:'auto',readZonePreference(),detectedZone);
+```
+
+Sustitúyela por:
+
+```js
+const selectedZone=resolveZone(
+  typeof SCHEDULE!=='undefined'?SCHEDULE.timezone:'auto',
+  null,
+  detectedZone
+);
+```
+
+El valor `null` hace que se ignore la zona guardada anteriormente en el navegador. Así se utiliza la zona configurada en el archivo de datos, o la detección automática si has elegido `auto`. No borres el archivo `src/timezone.js`: el horario, el calendario y el modo reposo siguen necesitando la zona seleccionada.
+
+**3. Elimina el desplegable.** En `index.html` y `calendar.html`, busca y elimina este bloque completo:
+
+```html
+<div class="zone-control"><label for="timezone-select">Zona horaria</label><select id="timezone-select" aria-label="Zona horaria"></select></div>
+```
+
+En el horario personal, si la barra superior queda vacía, puedes borrar también su contenedor `<div class="demo-topbar"></div>`. En el calendario conserva el enlace de vuelta al horario.
+
+Si prefieres que se vea el nombre de la zona sin poder cambiarla, sustituye el bloque del selector por un texto fijo en ambos HTML, por ejemplo:
+
+```html
+<span>Hora de Canarias</span>
+```
+
+Usa el nombre que corresponda a tu configuración. Si eliges `auto`, es mejor escribir «Hora local».
+
+**4. Comprueba el resultado.** Guarda los archivos, actualiza la versión de caché siguiendo el apartado de PWA y recarga el horario. Comprueba que coinciden la hora, la fecha y las cuentas atrás del horario, el calendario y el reposo. No hace falta modificar `src/app.js` ni cambiar la hora del ordenador.
+
 ## 2. Cambiar el diseño
 
 El archivo `assets/css/styles.css` controla el horario y el calendario. En él encontrarás variables de color y las reglas de las tarjetas, los botones y las franjas.
