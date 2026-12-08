@@ -2,30 +2,29 @@
 
 Horario interactivo con estética CMD. HTML, CSS y JavaScript, sin dependencias.
 
-## Funciones
+## Crea tu horario
 
-- Horario diario y semanal, clase actual y siguiente.
-- Calendario y cuentas atrás.
-- Zona horaria automática y manual.
-- Modo reposo, atajos y PWA sin conexión.
-- Simulación de clases a velocidad normal o rápida.
+[Descargar horario personal (ZIP)](descargas/horario-personal.zip) · [Ver demostración](https://ericantoniovibecoding.github.io/horario-template/demo.html)
+
+El ZIP contiene únicamente el horario, el calendario y los archivos necesarios. No incluye el blog, los tutoriales ni los scripts de capturas. Los datos son ficticios.
+
+Empieza por `data/schedule.js` y `data/calendar.js`. Si ya tienes la aplicación, puedes editar esos dos archivos sin descargar el repositorio de nuevo.
 
 ## Documentación
 
-- [Instalación](docs/INSTALACION.md)
-- [Horario](docs/HORARIO.md)
-- [Calendario](docs/CALENDARIO.md)
+- [Prepara tu horario](docs/SOLO_HORARIO.md)
+- [Asignaturas y horas](docs/HORARIO.md)
+- [Calendario escolar](docs/CALENDARIO.md)
 - [Personalización](docs/PERSONALIZACION.md)
 - [Controles](docs/CONTROLES.md)
-- [Horario privado con Vercel](docs/VERCEL.md)
-- [Usar solo el horario](docs/SOLO_HORARIO.md)
+- [Publicación privada](docs/VERCEL.md)
+- [Personalizar con IA](docs/IA.md)
+- [Pruebas en local](docs/INSTALACION.md)
 
-[Web de documentación](https://ericantoniovibecoding.github.io/horario-template/) · [Horario de prueba](https://ericantoniovibecoding.github.io/horario-template/demo.html)
+## Uso personal
 
-La demostración usa datos ficticios. Las guías explican cómo adaptar el proyecto a tu horario.
+Recomiendo una copia privada en GitHub y Vercel con autenticación para todos los despliegues. Un repositorio privado por sí solo no protege la web.
 
-## Recomendación
+La aplicación incluye vistas diaria y semanal, cuentas atrás, zona horaria configurable, calendario, reposo, atajos, simulación y PWA.
 
-Si vas a poner tus clases reales, crea un repositorio privado separado y publica tu copia en Vercel con acceso restringido. Un repositorio privado no convierte automáticamente la web en privada. Consulta la [guía de Vercel](docs/VERCEL.md) antes de subir datos personales.
-
-[Licencia MIT](LICENSE).
+[Web de documentación](https://ericantoniovibecoding.github.io/horario-template/) · [Licencia MIT](LICENSE)

@@ -1,30 +1,20 @@
-# Horario privado con Vercel
+# Publicación privada
 
-Si quieres usar esta plantilla como tu horario personal, te recomiendo tener una copia privada en GitHub y alojarla en Vercel. Así puedes abrirla desde el móvil o el ordenador sin depender de un servidor en casa.
+Cuando tengas el horario a tu gusto, puedes alojarlo en Vercel y acceder desde tus dispositivos. Recomiendo usar un repositorio privado separado de la plantilla pública.
 
-Lo importante es proteger las dos cosas: el repositorio y la web. Aunque el repositorio sea privado, una web sin protección puede seguir siendo pública.
+El repositorio privado protege el código en GitHub, pero no protege automáticamente la web. Hay que configurar el acceso también en Vercel.
 
-## 1. Crear una copia privada
+## 1. Crear el repositorio privado
 
-Descarga el ZIP desde el [repositorio de la plantilla](https://github.com/ericantoniovibecoding/horario-template) y descomprímelo.
+Descarga el [ZIP del horario personal](SOLO_HORARIO.md), si todavía no lo tienes. En [GitHub](https://github.com/new), crea un repositorio nuevo con un nombre genérico, como `mi-horario`, y selecciona Private.
 
-En GitHub, abre [New repository](https://github.com/new). Pon un nombre genérico, como `mi-horario`, y selecciona Private. Crea el repositorio y sube los archivos de la plantilla, conservando su estructura. No hagas un fork público para después introducir tus datos personales.
+Sube los archivos descomprimidos con sus carpetas, no el ZIP como único archivo. El `index.html` debe estar en la raíz del repositorio. No necesitas subir el blog, los tutoriales ni el PDF original del centro. Conserva la licencia MIT.
 
-Puedes quitar la carpeta `.github/workflows` de la copia personal. Solo sirve para generar capturas de la documentación pública y no hace falta para ejecutar el horario. Conserva los archivos necesarios de la aplicación y la licencia.
+Te recomiendo empezar con los datos ficticios, configurar la privacidad y comprobarla antes de subir tu horario real.
 
-## 2. Preparar el horario
+## 2. Importar el proyecto en Vercel
 
-Edita `data/schedule.js` y `data/calendar.js` con tus asignaturas, franjas y fechas. Puedes seguir las guías de horario y calendario de esta documentación.
-
-Antes de publicar información real, prueba el proyecto con los datos ficticios. La protección se puede configurar después de importar el repositorio; no conviene publicar el horario personal hasta haberla comprobado.
-
-![Vista del horario que se publicará en Vercel, con datos ficticios](capturas/02-dia.png)
-
-## 3. Conectar GitHub con Vercel
-
-Entra en [Vercel](https://vercel.com/) y conecta tu cuenta de GitHub. Desde el panel, crea un proyecto nuevo e importa tu repositorio privado. Si no aparece, comprueba los permisos de la integración de GitHub.
-
-Para esta plantilla no hace falta instalar un framework ni compilar el proyecto.
+Entra en [Vercel](https://vercel.com/) y conecta tu cuenta de GitHub. Crea un proyecto nuevo e importa únicamente el repositorio personal que acabas de preparar.
 
 | Ajuste | Valor |
 | --- | --- |
@@ -34,48 +24,43 @@ Para esta plantilla no hace falta instalar un framework ni compilar el proyecto.
 | Output Directory | Raíz (`.`) |
 | Production Branch | `main` |
 
-Pulsa Deploy. Cuando termine, tendrás un dominio de Vercel. En el enlace principal aparecerá la documentación; añade `/demo.html` para entrar directamente al horario. Si prefieres que el dominio abra el horario sin blog ni tutoriales, sigue [Usar solo el horario](SOLO_HORARIO.md) antes de desplegar tu copia.
+Pulsa Deploy. El dominio abrirá directamente el horario, porque el ZIP ya tiene el `index.html` preparado.
 
-## 4. Limitar el acceso a tu cuenta
+## 3. Proteger el acceso
 
-Desde el proyecto de Vercel, entra en Security → Deployment Protection.
+En Vercel, abre tu proyecto y entra en Security → Deployment Protection.
 
-- Selecciona Vercel Authentication.
-- Elige All Deployments para proteger también la dirección de producción.
-- Guarda y revisa que no haya excepciones públicas ni enlaces de acceso compartido.
-- No añadas otras personas al proyecto si solo quieres tener acceso tú.
+- Activa Vercel Authentication y selecciona All Deployments.
+- Guarda la configuración.
+- No compartas enlaces de acceso ni añadas usuarios que no necesiten ver el horario.
+- Revisa que no existan excepciones públicas o accesos de automatización que omitan la protección.
 
-Desde el 9 de septiembre de 2026, Vercel permite aplicar esta protección a producción sin coste adicional en todos sus planes. No necesitas contratar Password Protection para este uso.
+Vercel anunció el 9 de septiembre de 2026 que All Deployments con Vercel Authentication está disponible sin coste adicional en todos los planes. Consulta el [anuncio y su captura oficial](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan). Si tu panel no ofrece esa opción, no publiques información personal hasta encontrar una protección que cubra producción.
 
-Puedes ver la [captura oficial de la configuración de Vercel](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan). Los nombres de los controles pueden cambiar con futuras actualizaciones.
+## 4. Comprobar antes de usarlo
 
-## 5. Comprobar la privacidad
-
-Abre una ventana de incógnito donde no hayas iniciado sesión en Vercel. Visita la dirección del proyecto y también estas rutas:
+Desde una ventana de incógnito, sin iniciar sesión, intenta abrir el dominio y estas rutas:
 
 ```text
-/demo.html
+/
+/index.html
 /calendar.html
 /data/schedule.js
 /data/calendar.js
 ```
 
-Todas deben pedir autenticación o denegar el acceso. Si alguna muestra información sin iniciar sesión, revisa Deployment Protection antes de introducir datos reales. Haz la misma comprobación con otros dominios vinculados al proyecto y con sus despliegues anteriores.
+Ninguna debe mostrar el contenido sin autorización. Comprueba también los otros dominios y despliegues vinculados. Luego inicia sesión con tu propia cuenta y revisa que funcione.
 
-Después inicia sesión con tu cuenta autorizada y verifica que el horario funciona. Guarda el enlace terminado en `/demo.html` como favorito. Si has renombrado la página a `index.html`, comprueba la raíz en lugar de `/demo.html` y guarda el dominio principal.
+![Vista del horario, con datos ficticios](capturas/02-dia.png)
 
-## 6. Actualizar y usar sin conexión
+No basta con esconder un botón o poner una contraseña en JavaScript: los archivos de datos deben estar protegidos en el servidor.
 
-Cuando el acceso esté comprobado, guarda tu horario real en la copia privada. Al subir cambios a `main`, la integración con Vercel normalmente creará otro despliegue.
+## 5. Actualizar y usar desde el móvil
 
-La PWA almacena archivos en el navegador para funcionar sin conexión. La protección de Vercel controla las peticiones al servidor, pero no elimina los archivos ya descargados de un dispositivo. Instala el horario solo en dispositivos de confianza. Si utilizas un equipo compartido, evita guardar el horario sin conexión y elimina los datos del sitio al terminar.
+Cuando la protección esté comprobada, sube los cambios de asignaturas y calendario a la rama principal. Vercel creará un nuevo despliegue si la integración está configurada. Comprueba que la protección se mantiene. Guarda la dirección principal como favorito.
 
-## Enlaces útiles
+La aplicación puede conservar archivos en el navegador para trabajar sin conexión. Cerrar sesión en Vercel no borra lo que ya se descargó. En un equipo compartido, evita instalar la PWA y elimina los datos del sitio al terminar.
 
-- [Protección de todos los despliegues, anuncio de Vercel](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan)
-- [Desplegar desde GitHub](https://vercel.com/docs/git/vercel-for-github)
-- [Configuración de compilación](https://vercel.com/docs/builds/configure-a-build)
-
-Esta guía es para la copia personal. La plantilla pública y sus datos ficticios se mantienen separados.
+Si prefieres que cada visita dependa de la autenticación del servidor, desactiva el service worker antes de introducir datos reales. Quita sus llamadas a `navigator.serviceWorker.register` de `src/app.js` y `src/calendar.js` si están presentes; elimina cualquier registro y caché anteriores desde las herramientas del navegador. Se perderá el funcionamiento sin conexión. La caché HTTP normal también debe revisarse si necesitas evitar el almacenamiento local.
 
 [Volver](../README.md)

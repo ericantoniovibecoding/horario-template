@@ -102,6 +102,6 @@ Las teclas S y N del aviso de reposo están en `src/rest.js`, dentro del evento 
 
 Guarda los cambios y prueba las teclas en el horario y en el calendario. Evita repetir una misma tecla para dos acciones dentro de la misma página. Mantén las comprobaciones que ignoran Ctrl, Alt, Meta, los campos de texto y los diálogos abiertos para no interferir con el navegador.
 
-Si la web está publicada, actualiza la versión de caché como se explica en Personalización. No es necesario añadir una lista de atajos a la interfaz.
+Si la web está publicada, actualiza la versión de caché como se explica en Personalización. También puedes pedir estos cambios con los ejemplos de la [guía de IA](IA.md). No es necesario añadir una lista de atajos a la interfaz.
 
 [Volver](../README.md)

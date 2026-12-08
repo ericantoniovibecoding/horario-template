@@ -1,29 +1,32 @@
-# Usar solo el horario
+# Prepara tu horario
 
-Si vas a utilizar el proyecto para tus clases, no necesitas tener el blog ni los tutoriales en tu web. Puedes hacer que el horario sea la página principal de tu copia privada. No cambies la plantilla pública.
+No hace falta descargar todo el repositorio ni borrar el blog a mano. He separado los archivos de la aplicación para empezar directamente con tu horario.
 
-## 1. Abrir el horario directamente
+## 1. Descarga lo necesario
 
-Si prefieres no tocar archivos, guarda la dirección de tu web terminada en `/demo.html` como favorito. El horario se abrirá directamente, aunque la documentación seguirá existiendo en la raíz y aparecerá un enlace para volver a ella.
+[Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-![Horario con clase en curso](capturas/02-dia.png)
+Descomprime el ZIP en una carpeta nueva. El horario será la página principal y el calendario se abrirá en otra pestaña. No incluye la documentación de esta web.
 
-## 2. Quitar la documentación
+Si ya tienes una copia, no necesitas descargarla otra vez. Edita directamente [schedule.js](../data/schedule.js) y [calendar.js](../data/calendar.js). Estos dos archivos contienen los datos; por sí solos no son una aplicación completa.
 
-Para dejar únicamente la aplicación, abre tu copia del repositorio y sigue este orden:
+## 2. Qué debes modificar
 
-- Borra el `index.html` original (es la portada del blog).
-- Renombra `demo.html` a `index.html`.
-- En el nuevo `index.html`, elimina el enlace `← Documentación` y el texto `DEMO · HORARIO FICTICIO` de la barra superior.
-- En `calendar.html`, cambia `href="./demo.html"` por `href="./index.html"` y elimina el texto `DEMO · FECHAS FICTICIAS`.
+| Archivo | Para qué sirve |
+| --- | --- |
+| `data/schedule.js` | Asignaturas, días, franjas y zona horaria |
+| `data/calendar.js` | Curso, vacaciones y festivos |
+| `index.html` | Nombre y pantalla principal |
+| `calendar.html` | Pantalla del calendario |
+| `assets/css/styles.css` | Colores y diseño |
+| `src/` | Lógica y atajos |
+| `sw.js` y manifiesto | Instalación y caché |
 
-Ya puedes borrar las carpetas `docs/`, `.github/workflows/` y `scripts/`, además de `src/docs.js` y `assets/css/docs.css`. Si quieres conservar las guías para consultarlas, guárdalas fuera de los archivos que publiques.
+Para empezar, toca solo los dos archivos de `data/`. Las asignaturas y fechas son inventadas. Mantén las carpetas originales, porque los HTML necesitan el CSS y JavaScript para funcionar.
 
-Conserva `LICENSE` y un README sencillo si quieres documentar tu copia. El README no se muestra como página principal cuando existe el nuevo `index.html`.
+![Horario con clase en curso, antes de personalizarlo](capturas/02-dia.png)
 
-## 3. Archivos necesarios
-
-La aplicación puede quedar así:
+## 3. Estructura del ZIP
 
 ```text
 mi-horario/
@@ -45,57 +48,16 @@ mi-horario/
 └── LICENSE
 ```
 
-Con esos archivos conservas el reloj, las vistas de día y semana, el calendario, las zonas horarias, el reposo y los atajos. Puedes conservar los tests fuera de los archivos publicados; la prueba del blog en `tests/template.test.js` necesita `src/docs.js`, así que ya no se puede ejecutar entera si lo eliminas.
+El manifiesto y la caché ya apuntan al horario personal. No tienes que renombrar archivos.
 
-## 4. Adaptar la PWA
+## 4. Personaliza y prueba
 
-En `pwa/manifest.webmanifest`, sustituye los campos que apuntaban a la demostración:
+Sigue [Asignaturas y horas](HORARIO.md) y [Calendario escolar](CALENDARIO.md). Después, revisa [Personalización](PERSONALIZACION.md) si quieres cambiar el nombre, el diseño o la zona horaria.
 
-```json
-"id": "../",
-"start_url": "../",
-"scope": "../"
-```
+El botón Simulación se conserva para probar el horario fuera de clase. Si prefieres quitarlo, tienes un prompt en [Personalizar con IA](IA.md).
 
-Es un fragmento del manifiesto: conserva los demás campos. Puedes cambiar también su nombre y descripción.
+Prueba la aplicación siguiendo [Pruebas en local](INSTALACION.md). Cuando esté a tu gusto, usa [Publicación privada](VERCEL.md).
 
-En `sw.js`, reemplaza el array `FILES` por los recursos que siguen existiendo:
-
-```js
-const FILES = [
-  "./", "./index.html", "./calendar.html",
-  "./assets/css/styles.css",
-  "./assets/logo/terminal.svg",
-  "./data/schedule.js", "./data/calendar.js",
-  "./src/app.js", "./src/calendar.js",
-  "./src/rest.js", "./src/timezone.js",
-  "./pwa/manifest.webmanifest"
-];
-```
-
-Busca también la línea `const page=` dentro de la gestión de navegación sin conexión. Sustituye solo esa declaración por esta:
-
-```js
-const page = /\/calendar(?:\.html)?\/?$/.test(path)
-  ? './calendar.html'
-  : path.endsWith('/') || path.endsWith('/index.html')
-    ? './index.html' : null;
-```
-
-No borres el resto del código de `sw.js`. Si dejas archivos eliminados en la lista, la instalación de la caché puede fallar. Cambia la versión `template-5` por otra nueva, por ejemplo `personal-1`, en los dos HTML y en el service worker (tanto el nombre de caché como las referencias de versión). Conserva el prefijo `horario-template-` en el nombre de caché, o ajusta también el filtro de limpieza de cachés antiguas.
-
-Si ya habías instalado la demostración como PWA, desinstálala y vuelve a instalar el horario personal: su dirección de inicio ha cambiado.
-
-## 5. Quitar la simulación (opcional)
-
-Si no necesitas el modo de prueba, elimina del nuevo `index.html` el botón con id `simulation-button`, el aviso `simulation-notice`, el diálogo completo `simulation-dialog` y el indicador `rest-simulation` del reposo. El código comprueba si existen estos elementos antes de utilizarlos, por lo que no es necesario borrar la lógica de simulación de JavaScript.
-
-Los atajos normales seguirán funcionando. Consulta [Controles](CONTROLES.md) para personalizarlos.
-
-## 6. Publicar
-
-Prueba primero la raíz en localhost. Abre el calendario, cambia de día y comprueba el reposo. Si utilizas Vercel, sigue la guía [Horario privado con Vercel](VERCEL.md) y despliega la rama con estos cambios.
-
-Al entrar al dominio se abrirá el horario, sin pasar por la documentación. Mantén activada la protección del despliegue si contiene datos reales.
+No subas tus horarios reales a la plantilla pública.
 
 [Volver](../README.md)

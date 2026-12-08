@@ -1,6 +1,6 @@
 # Configurar el calendario
 
-Edita `data/calendar.js` para adaptar las fechas a tu centro. Todas las fechas se escriben como AAAA-MM-DD. Las de esta guía son ficticias.
+Edita `data/calendar.js` para adaptar las fechas a tu centro. Puedes consultar el [archivo de ejemplo](../data/calendar.js) sin descargar el proyecto entero. Si aún no tienes la aplicación, utiliza el [ZIP personal](SOLO_HORARIO.md). Todas las fechas se escriben como AAAA-MM-DD. Las de esta guía son ficticias.
 
 ## 1. Fechas del curso
 

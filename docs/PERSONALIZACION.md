@@ -28,13 +28,13 @@ El archivo `assets/css/styles.css` controla el horario y el calendario. En él e
 }
 ```
 
-Puedes editar estas variables o añadir tus propias reglas al final del archivo. Para cambiar el blog de documentación, utiliza `assets/css/docs.css`.
+Puedes editar estas variables o añadir tus propias reglas al final del archivo. En el ZIP personal no hay CSS del blog.
 
 ![Aspecto de la plantilla de horario con estilo CMD](capturas/02-dia.png)
 
 ## 3. Nombre, iconos y PWA
 
-Cambia el título visible y la etiqueta `title` de `demo.html` y `calendar.html`. Si quieres renombrar la web principal, edita también `index.html`.
+Cambia el título visible y la etiqueta `title` de `index.html` y `calendar.html` en tu copia personal. En la demostración pública, el horario se llama `demo.html`.
 
 | Archivo | Qué editar |
 | --- | --- |
@@ -42,7 +42,7 @@ Cambia el título visible y la etiqueta `title` de `demo.html` y `calendar.html`
 | `pwa/manifest.webmanifest` | Nombre de la aplicación instalada |
 | `sw.js` | Versión de caché y archivos sin conexión |
 
-Al cambiar recursos, actualiza la versión de caché y las referencias `?v=...` de los HTML. Recarga la página para comprobar los cambios.
+Al cambiar recursos, actualiza la versión de caché y las referencias `?v=...` de los HTML. En el ZIP personal la versión inicial es `personal-1`; puedes pasarla a `personal-2` sin cambiar el prefijo del nombre de caché. Recarga la página para comprobar los cambios.
 
 ## Si no aparece un cambio
 

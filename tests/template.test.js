@@ -17,4 +17,8 @@ assert.equal(markdownToHtml('![Horario](javascript:alert(1))').includes('<img'),
 assert.equal(markdownToHtml('[Horario privado](VERCEL.md)').includes('href="#vercel"'),true);
 assert.equal(markdownToHtml('[Solo el horario](SOLO_HORARIO.md)').includes('href="#solo-horario"'),true);
 assert.equal(markdownToHtml('[Controles](CONTROLES.md)').includes('href="#controles"'),true);
-console.log('14 comprobaciones superadas.');
+assert.equal(markdownToHtml('[IA](IA.md)').includes('href="#ia"'),true);
+assert.equal(markdownToHtml('[Datos](../data/schedule.js)').includes('href="data/schedule.js"'),true);
+assert.equal(markdownToHtml('[Calendario](CALENDARIO.md)').includes('href="#calendario"'),true);
+assert.equal(markdownToHtml('[ZIP](../descargas/horario-personal.zip)').includes('href="descargas/horario-personal.zip"'),true);
+console.log('18 comprobaciones superadas.');

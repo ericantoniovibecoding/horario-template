@@ -1,6 +1,6 @@
 # Configurar el horario
 
-Todos los datos de las clases están en `data/schedule.js`. Los de la plantilla son ficticios. No necesitas tocar el motor que calcula la hora actual, el progreso o la siguiente clase.
+Todos los datos de las clases están en `data/schedule.js`. Puedes consultar el [archivo de ejemplo](../data/schedule.js) sin descargar el proyecto entero. Si aún no tienes la aplicación, utiliza el [ZIP personal](SOLO_HORARIO.md). Los de la plantilla son ficticios. No necesitas tocar el motor que calcula la hora actual, el progreso o la siguiente clase.
 
 ## 1. Asignaturas
 
@@ -50,7 +50,7 @@ El martes queda libre en esa hora. Mantén la posición de cada día aunque no t
 
 ## 3. Comprobar el resultado
 
-Guarda el archivo y recarga `demo.html`. La vista Día muestra las franjas de la fecha elegida. La asignatura activa se marca cuando coincide con el reloj de la aplicación.
+Guarda el archivo y recarga `index.html` de tu copia personal (`demo.html` en la demostración pública). La vista Día muestra las franjas de la fecha elegida. La asignatura activa se marca cuando coincide con el reloj de la aplicación.
 
 ![Horario diario con una clase en curso y su progreso](capturas/02-dia.png)
 
