@@ -10,7 +10,15 @@ El ZIP contiene únicamente el horario, el calendario y los archivos necesarios.
 
 Descomprime el ZIP y cambia `data/schedule.js` y `data/calendar.js`. Los demás archivos ya están preparados. Si tienes una copia, basta con editar sus datos.
 
-## Documentación
+## Elige cómo personalizarlo
+
+- [Por mi cuenta](docs/MANUAL.md)
+- [Con ChatGPT y GitHub](docs/CHATGPT_GITHUB.md)
+- [Con ChatGPT sin conector](docs/CHATGPT_ARCHIVOS.md)
+
+Las tres rutas utilizan el mismo ZIP personal. Puedes cambiar de método en cualquier momento.
+
+## Guías de referencia
 
 - [Prepara tu horario](docs/SOLO_HORARIO.md)
 - [Asignaturas y horas](docs/HORARIO.md)
@@ -18,7 +26,7 @@ Descomprime el ZIP y cambia `data/schedule.js` y `data/calendar.js`. Los demás 
 - [Personalización](docs/PERSONALIZACION.md)
 - [Controles](docs/CONTROLES.md)
 - [Publicación privada](docs/VERCEL.md)
-- [Personalizar con IA](docs/IA.md)
+- [Prompts de referencia](docs/IA.md)
 - [Pruebas en local](docs/INSTALACION.md)
 - [Acceso rápido desde Chrome](docs/ACCESO_RAPIDO.md)
 

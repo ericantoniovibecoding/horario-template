@@ -2,7 +2,7 @@
 
 Para consultar el horario desde el móvil y el ordenador, recomiendo alojar una copia privada en Vercel. No necesitas publicar el blog ni usar GitHub Pages.
 
-El repositorio privado protege el código en GitHub, pero no protege automáticamente la web. Hay que configurar el acceso también en Vercel.
+Este paso es el mismo tanto si editas a mano como si usas ChatGPT. El repositorio privado protege el código en GitHub, pero no protege automáticamente la web. Hay que configurar el acceso también en Vercel.
 
 ## 1. Crear el repositorio privado
 

@@ -1,6 +1,6 @@
 # Acceso rápido desde Chrome
 
-Si ya tienes el horario publicado en Vercel, no necesitas entrar cada día en su panel. Guarda la dirección de producción en la barra de marcadores de Chrome y podrás abrirlo con un clic.
+Cuando hayas terminado cualquiera de las tres rutas y tengas el horario publicado en Vercel, no necesitas entrar cada día en su panel. Guarda la dirección de producción en la barra de marcadores de Chrome y podrás abrirlo con un clic.
 
 ## 1. Abre tu horario
 

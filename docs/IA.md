@@ -1,6 +1,6 @@
-# Personalizar con IA
+# Prompts de referencia
 
-Puedes usar una IA para adaptar el horario sin tener que escribir todo el código. Pide un cambio cada vez, revisa el resultado y prueba la aplicación antes de seguir. Para cambiar una asignatura basta con su archivo de datos.
+Puedes usar una IA para adaptar el horario sin tener que escribir todo el código. Pide un cambio cada vez, revisa el resultado y prueba la aplicación antes de seguir. Para cambiar una asignatura basta con su archivo de datos. Si todavía no sabes cómo empezar, sigue [ChatGPT con GitHub](CHATGPT_GITHUB.md) o [ChatGPT sin conector](CHATGPT_ARCHIVOS.md).
 
 ## 1. Qué archivos enviar
 
@@ -11,7 +11,7 @@ Puedes usar una IA para adaptar el horario sin tener que escribir todo el códig
 | Zona horaria | `data/schedule.js`, `src/timezone.js`; `index.html` y `calendar.html` si quieres quitar el selector |
 | Nombre o diseño | `index.html`, `calendar.html`, `assets/css/styles.css`, manifiesto si cambia el nombre |
 | Atajos | `src/app.js`, `src/calendar.js`, `src/rest.js` y HTML correspondiente |
-| Reposo, simulación o cuentas atrás | `src/app.js`, `src/rest.js` o `src/calendar.js`, HTML y datos necesarios |
+| Reposo, cuentas atrás o simulación de la demo | `src/app.js`, `src/rest.js` o `src/calendar.js`, HTML y datos necesarios |
 | Revisar todo | ZIP personal sin datos confidenciales |
 
 Usa los nombres de tu copia. El ZIP personal tiene `index.html`; la demostración pública tiene `demo.html`.
@@ -59,9 +59,9 @@ Fechas:
 
 ## 4. Funciones y diseño
 
-Adjunta los archivos correspondientes de la primera tabla. Puedes copiar estos prompts y adaptarlos.
+Adjunta los archivos correspondientes de la primera tabla o indica sus rutas si tienes el repositorio conectado. Puedes copiar estos prompts y adaptarlos.
 
-### Zona horaria
+### Zona horaria automática
 
 ```text
 Configura el horario para detectar la zona horaria del
@@ -136,9 +136,9 @@ Después propón cambios pequeños y pruebas para cada fallo.
 No digas que has probado el navegador si solo has leído código.
 ```
 
-## 5. Conectar GitHub a la IA
+## 5. Usar los prompts con GitHub
 
-Si vas a modificar el proyecto muchas veces, recomiendo conectar GitHub a una herramienta de IA compatible. Así puede consultar los archivos autorizados sin que tengas que adjuntarlos cada vez.
+Si vas a modificar el proyecto muchas veces, sigue la guía [ChatGPT con GitHub](CHATGPT_GITHUB.md) para configurar la conexión. Si prefieres no conectarlo, usa [ChatGPT sin conector](CHATGPT_ARCHIVOS.md).
 
 En ChatGPT, busca GitHub entre las aplicaciones o complementos de Configuración y sigue la autorización de GitHub. Selecciona únicamente tu repositorio personal, no todos tus repositorios. La disponibilidad depende de la cuenta y modalidad de uso.
 

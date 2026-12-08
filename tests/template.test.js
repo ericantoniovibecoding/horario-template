@@ -26,4 +26,10 @@ assert.equal(markdownToHtml('[Guía](HORARIO.md)').includes(' download>'),false)
 assert.equal(markdownToHtml('[Acceso](ACCESO_RAPIDO.md)').includes('href="#acceso-rapido"'),true);
 assert.equal(markdownToHtml('![Ejemplo](capturas/chrome-01-estrella.svg)').includes('src="docs/capturas/chrome-01-estrella.svg"'),true);
 assert.equal(markdownToHtml('![Ejemplo](https://example.com/image.svg)').includes('<img'),false);
-console.log('23 comprobaciones superadas.');
+const {pages}=require('../src/docs.js');
+assert.equal(pages.length,12);
+assert.equal(new Set(pages.map(p=>p.id)).size,12);
+assert.equal(markdownToHtml('[Manual](MANUAL.md)').includes('href="#manual"'),true);
+assert.equal(markdownToHtml('[GitHub](CHATGPT_GITHUB.md)').includes('href="#chatgpt-github"'),true);
+assert.equal(markdownToHtml('[Archivos](CHATGPT_ARCHIVOS.md)').includes('href="#chatgpt-archivos"'),true);
+console.log('28 comprobaciones superadas.');

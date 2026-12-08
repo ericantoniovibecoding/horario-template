@@ -20,6 +20,8 @@ Abre `http://localhost:8000` en el navegador. Si has iniciado el servidor en la 
 
 ## Revisar los cambios
 
+Si una IA te ha devuelto archivos, verifica que están guardados en las rutas originales antes de arrancar el servidor. No copies las explicaciones ni los delimitadores de los bloques de código dentro de los archivos.
+
 - Comprueba todas las asignaturas en la vista semanal.
 - Selecciona un festivo y una fecha normal en el calendario.
 - Prueba el modo reposo y los atajos. La simulación está reservada a la demo pública.

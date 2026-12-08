@@ -1,6 +1,6 @@
 # Personalización
 
-Puedes adaptar el nombre, los colores y la zona horaria sin cambiar la lógica del horario.
+Puedes adaptar el nombre, los colores y la zona horaria sin cambiar la lógica del horario. Los pasos de esta guía sirven para editar el código a mano; en [Prompts de referencia](IA.md) encontrarás los equivalentes para ChatGPT.
 
 ## 1. Zona horaria
 

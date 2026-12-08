@@ -50,7 +50,11 @@ mi-horario/
 
 El manifiesto y la caché ya apuntan a `index.html`. No tienes que renombrar archivos ni cambiar rutas. Las capturas de estas guías pertenecen a la demostración pública, por lo que pueden mostrar su barra de documentación.
 
-## 4. Personaliza y prueba
+## 4. Elige cómo personalizarlo
+
+Puedes editar los archivos [por tu cuenta](MANUAL.md), pedir ayuda a [ChatGPT con GitHub](CHATGPT_GITHUB.md) o trabajar [sin conector, adjuntando archivos](CHATGPT_ARCHIVOS.md). Las tres opciones parten del mismo ZIP.
+
+## Archivos de configuración
 
 Sigue [Asignaturas y horas](HORARIO.md) y [Calendario escolar](CALENDARIO.md). Después, revisa [Personalización](PERSONALIZACION.md) si quieres cambiar el nombre, el diseño o la zona horaria.
 

@@ -1,6 +1,6 @@
 # Configurar el calendario
 
-Abre `data/calendar.js` de tu copia personal y sustituye las fechas del [ejemplo](../data/calendar.js) por las de tu curso. Escribe todas las fechas en formato AAAA-MM-DD. Los ejemplos de esta guía son ficticios.
+Abre `data/calendar.js` de tu copia personal y sustituye las fechas del [ejemplo](../data/calendar.js) por las de tu curso. Escribe todas las fechas en formato AAAA-MM-DD. Los ejemplos de esta guía son ficticios. Si vas a pedir ayuda a ChatGPT, utiliza el prompt de calendario de [Prompts de referencia](IA.md).
 
 ## 1. Fechas del curso
 

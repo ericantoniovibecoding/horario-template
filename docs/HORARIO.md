@@ -2,7 +2,7 @@
 
 Abre `data/schedule.js` de tu copia personal. Aquí están las asignaturas, las horas y los días de clase. El [archivo de ejemplo](../data/schedule.js) usa datos ficticios. Si todavía no tienes la aplicación, empieza por [Prepara tu horario](SOLO_HORARIO.md).
 
-No hace falta tocar el JavaScript que calcula la clase actual o la siguiente.
+No hace falta tocar el JavaScript que calcula la clase actual o la siguiente. Si usas ChatGPT, tienes un mensaje preparado para este archivo en [Prompts de referencia](IA.md).
 
 ## 1. Asignaturas
 

@@ -71,26 +71,26 @@ Por ejemplo, para usar T además de H para volver a hoy, añade `t: 'today'` al 
 
 El nombre de la acción debe coincidir con uno de los que ya procesa el evento `keydown`. No cambies los identificadores de los botones HTML.
 
-## 6. Crear un atajo para un botón nuevo
+## 6. Crear un atajo para un botón existente
 
-Por ejemplo, en la demo pública puedes añadir P para abrir o cerrar la simulación. Este ejemplo solo funciona si existe el botón correspondiente; no lo añadas al ZIP personal.
+Por ejemplo, puedes añadir P para activar la animación del reloj. Este botón existe tanto en el ZIP personal como en la demo.
 
 En el mapa anterior añade:
 
 ```js
-p: 'simulation'
+p: 'animate-clock'
 ```
 
 Después, en el evento `keydown` del horario, justo antes del bloque `if(action==='today')`, añade:
 
 ```js
-if (action === 'simulation') {
-  $('simulation-button')?.click();
+if (action === 'animate-clock') {
+  $('clock-button')?.click();
   return;
 }
 ```
 
-En la copia personal, omite ese atajo: la simulación no está incluida. El diálogo de configuración se cierra con Escape. El `return` evita que la acción termine en la lógica de cambio de día.
+Añade una coma antes de la nueva entrada del mapa si hace falta. El `return` evita que la acción termine en la lógica de cambio de día. Prueba primero con P sin modificadores.
 
 ## 7. Atajos del calendario y reposo
 
