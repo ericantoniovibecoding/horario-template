@@ -17,65 +17,106 @@ const routes=[{"id":"manual","n":"A","title":"Por mi cuenta","desc":"Edita los a
 const pages=[...routes,...guides];
 function splitSteps(html){
  const parts=html.split(/(?=<h2>)/);
- return {intro:parts.shift()||'',steps:parts.map((part,i)=>{
+ const intro=parts[0]?.startsWith('<h2>')?'':parts.shift()||'';
+ return {intro,steps:parts.map((part,i)=>{
    const m=part.match(/^<h2>([\s\S]*?)<\/h2>/);
    return {id:'paso-'+(i+1),title:m?m[1]:'Paso '+(i+1),body:m?part.slice(m[0].length):part};
  })};
 }
+// Keep the method and its current step when opening a reference guide.
+function positiveStep(value){return /^[1-9]\d{0,5}$/.test(value||'')?Number(value):1;}
 function routeView(hash){
- const [id,context]=hash.replace(/^#/,'').split('~');
+ const [id,context,origin,detail]=hash.replace(/^#/,'').split('~');
  const page=pages.find(p=>p.id===id);
- const route=routes.find(p=>p.id===(routes.includes(page)?id:context));
- return {page,route};
+ const main=routes.includes(page);
+ const route=main?page:routes.find(p=>p.id===context);
+ const step=positiveStep(main?context:route?detail:context);
+ const routeStep=main?step:positiveStep(origin);
+ return {page,route,step,routeStep};
 }
-if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView};
+function stepHref(page,route,routeStep,step=1){
+ if(routes.includes(page)||!route)return '#'+page.id+(step>1?'~'+step:'');
+ return '#'+page.id+'~'+route.id+'~'+routeStep+(step>1?'~'+step:'');
+}
+function stepModel(html,requested){
+ const {intro,steps}=splitSteps(html);
+ if(!steps.length)return {intro,steps:[{id:'paso-1',title:'Información',body:''}],step:1,total:1};
+ return {intro,steps,step:Math.max(1,Math.min(steps.length,requested)),total:steps.length};
+}
+if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel};
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);let request=0;const sidebar=$('sidebar'),toggle=$('nav-toggle');
  function closeMenu(){sidebar.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
  toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
+ document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
+ const docsCache=new Map();
+ async function readGuide(path){
+  if(docsCache.has(path))return docsCache.get(path);
+  const res=await fetch(path);if(!res.ok)throw Error('HTTP '+res.status);
+  const md=await res.text();docsCache.set(path,md);return md;
+ }
+ function makeLink(text,href,kind){
+  const a=document.createElement('a');a.textContent=text;a.href=href;if(kind)a.className=kind;return a;
+ }
  async function render(){
- const current=++request,{page:guide,route}=routeView(location.hash);
- const active=route?.id||guide?.id||'inicio';
- document.querySelectorAll('[data-page]').forEach(a=>{
-  const id=a.dataset.page;a.hidden=id!=='inicio'&&!!route&&id!==route.id;
-  if(id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
- });
- $('method-label').textContent=route?'TU TUTORIAL':'ELIGE TU MÉTODO';
- const menu=$('step-menu');menu.hidden=true;menu.replaceChildren();
- $('home').hidden=!!guide;$('article').hidden=!guide;
- $('crumb').textContent=guide?.title||'Inicio';document.title=(guide?.title||'Documentación')+' · Horario Template';closeMenu();
- if(!guide){$('article-body').replaceChildren();window.scrollTo(0,0);return;}
- const isRoute=routes.includes(guide);
- $('back-method').href=route&&!isRoute?'#'+route.id:'#inicio';
- $('back-method').textContent=route&&!isRoute?'← Volver a mi tutorial':'← Cambiar método';
- $('article-number').textContent=isRoute?'PASO A PASO':'AYUDA DEL TUTORIAL';
- $('raw-link').href=guide.path;
- const body=$('article-body'),nav=$('article-nav');
- body.classList.remove('article-enter');body.textContent='Cargando…';nav.replaceChildren();
- try{
-  const res=await fetch(guide.path);if(!res.ok)throw Error('HTTP '+res.status);
-  const md=await res.text();if(current!==request)return;
-  const html=markdownToHtml(md);
-  if(isRoute){
-   const {intro,steps}=splitSteps(html);
-   body.innerHTML='<div class="route-intro">'+intro+'</div><div class="step-list">'+steps.map(s=>'<section class="tutorial-step" id="'+s.id+'"><h2>'+s.title+'</h2><div class="step-content">'+s.body+'</div></section>').join('')+'</div>';
-   const label=document.createElement('p');label.className='nav-label';label.textContent='PASOS';menu.append(label);
-   body.querySelectorAll('.tutorial-step').forEach(section=>{
-    const a=document.createElement('a');a.className='nav-link step-link';a.href='#'+guide.id;
-    a.textContent=section.querySelector('h2').textContent;
-    a.addEventListener('click',e=>{e.preventDefault();closeMenu();section.scrollIntoView({block:'start'});section.setAttribute('tabindex','-1');section.focus({preventScroll:true});});
-    menu.append(a);
+  const current=++request,{page:guide,route,step:requested,routeStep}=routeView(location.hash);
+  const active=route?.id||guide?.id||'inicio';
+  document.querySelectorAll('[data-page]').forEach(a=>{
+   const id=a.dataset.page;a.hidden=id!=='inicio'&&!!route&&id!==route.id;
+   if(id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  $('method-label').textContent=route?'TU TUTORIAL':'ELIGE TU MÉTODO';
+  const menu=$('step-menu'),body=$('article-body'),nav=$('article-nav');
+  menu.hidden=true;menu.replaceChildren();nav.replaceChildren();
+  $('home').hidden=!!guide;$('article').hidden=!guide;
+  $('crumb').textContent=guide?.title||'Inicio';document.title=(guide?.title||'Documentación')+' · Horario Template';closeMenu();
+  window.scrollTo(0,0);
+  if(!guide){body.replaceChildren();return;}
+  const isRoute=routes.includes(guide);
+  const back=route&&!isRoute?stepHref(route,route,routeStep,routeStep):'#inicio';
+  $('back-method').href=back;
+  $('back-method').textContent=route&&!isRoute?'← Volver a mi paso':'← Cambiar método';
+  $('article-number').textContent='CARGANDO';
+  $('raw-link').href=guide.path;
+  body.classList.remove('article-enter');body.textContent='Cargando…';
+  try{
+   const md=await readGuide(guide.path);if(current!==request)return;
+   const {intro,steps,step,total}=stepModel(markdownToHtml(md),requested);
+   const selected=steps[step-1];
+   const parentStep=isRoute?step:routeStep;
+   const href=n=>stepHref(guide,route,parentStep,n);
+   if(requested!==step)history.replaceState(null,'',href(step));
+   $('article-number').textContent='PASO '+step+' DE '+total;
+   const heading=intro.match(/<h1>[\s\S]*?<\/h1>/)?.[0]||'';
+   body.innerHTML='<div class="route-intro">'+(step===1?intro:heading)+'</div><div class="tutorial-progress"><div class="progress-label"><span>Paso '+step+' de '+total+'</span><span>'+Math.round(step/total*100)+'%</span></div><progress max="'+total+'" value="'+step+'" aria-label="Posición en el tutorial"></progress></div><section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><h2>'+selected.title+'</h2><div class="step-content">'+selected.body+'</div></section>';
+   const label=document.createElement('p');label.className='nav-label';label.textContent='PASOS · '+guide.title;menu.append(label);
+   const list=document.createElement('ol');list.className='step-indicators';
+   steps.forEach((s,i)=>{
+    const li=document.createElement('li');
+    const plain=document.createElement('span');plain.innerHTML=s.title;
+    li.textContent=plain.textContent||('Paso '+(i+1));
+    if(i===step-1){li.className='current';li.setAttribute('aria-current','step');}
+    else if(i<step-1)li.className='visited';
+    list.append(li);
+   });menu.append(list);menu.hidden=false;
+   body.querySelectorAll('a[href^="#"]').forEach(a=>{
+    const target=pages.find(p=>'#'+p.id===a.getAttribute('href'));
+    if(target&&guides.includes(target)&&route)a.setAttribute('href',stepHref(target,route,parentStep));
+    if(a.getAttribute('href')==='#inicio'&&route&&!isRoute){a.setAttribute('href',back);a.textContent='Volver a mi paso';}
    });
-   menu.hidden=false;
-  }else body.innerHTML=html;
-  if(route)body.querySelectorAll('a[href^="#"]').forEach(a=>{const target=pages.find(p=>'#'+p.id===a.getAttribute('href'));if(target&&guides.includes(target))a.setAttribute('href','#'+target.id+'~'+route.id);});
-  body.classList.add('article-enter');
-  body.querySelectorAll('.doc-shot img').forEach(img=>{const failed=()=>{img.parentElement.hidden=true;img.closest('figure').querySelector('.shot-fallback').hidden=false;};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();});
- }catch{if(current!==request)return;body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';}
- const a=document.createElement('a');a.href=route&&!isRoute?'#'+route.id:'#inicio';a.textContent=route&&!isRoute?'← Volver a mi tutorial':'← Elegir otro método';nav.append(a);
- window.scrollTo(0,0);
+   body.classList.add('article-enter');
+   body.querySelectorAll('.doc-shot img').forEach(img=>{
+    const failed=()=>{img.parentElement.hidden=true;img.closest('figure').querySelector('.shot-fallback').hidden=false;};
+    img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();
+   });
+   if(step>1)nav.append(makeLink('← Anterior',href(step-1),'step-prev'));
+   else nav.append(makeLink(route&&!isRoute?'← Volver a mi paso':'← Cambiar método',back,'step-prev'));
+   if(step<total)nav.append(makeLink('Siguiente →',href(step+1),'step-next'));
+   else nav.append(makeLink(route&&!isRoute?'Volver a mi paso →':'Finalizar →',back,'step-next'));
+  }catch{if(current!==request)return;body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';nav.append(makeLink('← Volver',back,'step-prev'));}
+  window.scrollTo(0,0);
  }
  window.addEventListener('hashchange',()=>{render();$('content').focus({preventScroll:true});});render();
  if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
