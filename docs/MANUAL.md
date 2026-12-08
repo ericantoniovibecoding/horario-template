@@ -29,10 +29,12 @@ Abre la carpeta `data` y después el archivo `schedule.js`. Pulsa Ctrl + F y bus
 Por ejemplo, si quieres que Informática se llame Tecnología, puedes dejar el código INF y cambiar únicamente su nombre:
 
 ```js
-INF: { name: "Tecnología" }
+INF: {
+  name: "Tecnología"
+}
 ```
 
-No borres las comillas ni las comas que separan las asignaturas. Si añades una asignatura nueva, utiliza su código también en las horas en las que quieras que aparezca.
+Estos son fragmentos para editar dentro del archivo, no para sustituirlo entero. No borres las comillas ni las comas que separan las asignaturas. Si añades una asignatura nueva, utiliza su código también en las horas en las que quieras que aparezca.
 
 Después, busca `slots`, que es donde se indican las horas y los días. Cada bloque tiene una hora de inicio, una hora de fin y cinco posiciones que corresponden a lunes, martes, miércoles, jueves y viernes.
 
@@ -40,7 +42,13 @@ Después, busca `slots`, que es donde se indican las horas y los días. Cada blo
 {
   start: "08:00",
   end: "09:00",
-  days: ["INF", null, "MAT", "INF", "MAT"]
+  days: [
+    "INF", // lunes
+    null,  // martes
+    "MAT", // miércoles
+    "INF", // jueves
+    "MAT"  // viernes
+  ]
 }
 ```
 

@@ -1,8 +1,31 @@
-const CACHE='horario-template-16';
+const CACHE='horario-template-17';
 const FILES=["./","./index.html","./demo.html","./calendar.html","./assets/css/docs.css","./assets/css/styles.css","./assets/logo/terminal.svg","./src/docs.js","./src/timezone.js","./src/app.js","./src/calendar.js","./src/rest.js","./data/schedule.js","./data/calendar.js","./pwa/manifest.webmanifest","./LICENSE","./README.md","./docs/INSTALACION.md","./docs/HORARIO.md","./docs/CALENDARIO.md","./docs/PERSONALIZACION.md","./docs/CONTROLES.md","./docs/VERCEL.md","./docs/SOLO_HORARIO.md","./docs/IA.md","./docs/MANUAL.md","./docs/CHATGPT_GITHUB.md","./docs/CHATGPT_ARCHIVOS.md","./docs/ACCESO_RAPIDO.md","./docs/capturas/chrome-01-estrella.svg","./docs/capturas/chrome-02-guardar.svg","./docs/capturas/chrome-03-barra.svg","./descargas/horario-personal.zip","./docs/capturas/01-inicio.png","./docs/capturas/02-dia.png","./docs/capturas/03-semana.png","./docs/capturas/04-vacaciones.png","./docs/capturas/05-eventos.png","./docs/capturas/06-zona.png","./docs/capturas/07-aviso-reposo.png","./docs/capturas/08-reposo.png","./docs/capturas/09-simulacion.png"];
-const VERSIONED=FILES.filter(p=>/\.(?:css|js|webmanifest)$/.test(p)).map(p=>p+'?v=template-16');
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll([...FILES,...VERSIONED])).then(()=>self.skipWaiting())));
+const VERSIONED=FILES.filter(p=>/\.(?:css|js|webmanifest|md)$/.test(p)).map(p=>p+'?v=template-17');
+const scope=self.registration.scope;
+const known=new Set(FILES.map(p=>new URL(p,scope).pathname));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll([...FILES,...VERSIONED].map(p=>new Request(new URL(p,scope).href,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('horario-template-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
- if(r.mode==='navigate'){e.respondWith(fetch(r).catch(async()=>{const cache=await caches.open(CACHE);const hit=await cache.match(r,{ignoreSearch:true});if(hit)return hit;const path=u.pathname;const page=/\/demo(?:\.html)?\/?$/.test(path)?'./demo.html':/\/calendar(?:\.html)?\/?$/.test(path)?'./calendar.html':path.endsWith('/')||path.endsWith('/index.html')?'./index.html':null;return page?await cache.match(page):new Response('Sin conexión',{status:503});}));return;}
- e.respondWith(caches.open(CACHE).then(c=>c.match(r)).then(hit=>hit||fetch(r)));});
+async function networkFirst(r,u){
+ const cache=await caches.open(CACHE);
+ try{
+  const response=await fetch(r,{cache:'no-cache'});
+  if(response.ok&&(known.has(u.pathname)||r.mode==='navigate')){
+   try{await cache.put(r,response.clone());}catch{}
+  }
+  return response;
+ }catch{
+  const hit=await cache.match(r,{ignoreSearch:r.mode==='navigate'});
+  if(hit)return hit;
+  if(r.mode==='navigate'){
+   const path=u.pathname;
+   const page=/\/demo(?:\.html)?\/?$/.test(path)?'./demo.html':/\/calendar(?:\.html)?\/?$/.test(path)?'./calendar.html':path.endsWith('/')||path.endsWith('/index.html')?'./index.html':null;
+   if(page){const fallback=await cache.match(new URL(page,scope).href);if(fallback)return fallback;}
+  }
+  return new Response('Sin conexión',{status:503});
+ }
+}
+self.addEventListener('fetch',e=>{
+ const r=e.request,u=new URL(r.url);
+ if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(scope))return;
+ e.respondWith(networkFirst(r,u));
+});

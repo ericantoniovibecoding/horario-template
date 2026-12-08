@@ -48,10 +48,16 @@ const selectedZone=resolveZone(
 
 El valor `null` hace que se ignore la zona guardada anteriormente en el navegador. Así se utiliza la zona configurada en el archivo de datos, o la detección automática si has elegido `auto`. No borres el archivo `src/timezone.js`: el horario, el calendario y el modo reposo siguen necesitando la zona seleccionada.
 
-**3. Elimina el desplegable.** En `index.html` y `calendar.html`, busca y elimina este bloque completo:
+**3. Elimina el desplegable.** En `index.html` y `calendar.html`, busca `zone-control` y elimina su bloque completo (puede estar escrito en una sola línea en el archivo):
 
 ```html
-<div class="zone-control"><label for="timezone-select">Zona horaria</label><select id="timezone-select" aria-label="Zona horaria"></select></div>
+<div class="zone-control">
+  <label for="timezone-select">
+    Zona horaria
+  </label>
+  <select id="timezone-select"
+    aria-label="Zona horaria"></select>
+</div>
 ```
 
 En el horario personal, si la barra superior queda vacía, puedes borrar también su contenedor `<div class="demo-topbar"></div>`. En el calendario conserva el enlace de vuelta al horario.

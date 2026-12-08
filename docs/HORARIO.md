@@ -12,9 +12,9 @@ En `subjects`, cada asignatura tiene un código y un nombre. El código es una a
 
 ```js
 subjects: {
-MAT: { name: "Matemáticas" },
-INF: { name: "Informática" },
-REC: { name: "Recreo" }
+  MAT: { name: "Matemáticas" },
+  INF: { name: "Informática" },
+  REC: { name: "Recreo" }
 }
 ```
 

@@ -82,3 +82,20 @@
 .article .article-nav .step-prev{text-decoration:none}
 .article-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
+
+/* El código se adapta al espacio disponible sin cortar ni ocultar líneas. */
+.article{width:100%;max-width:980px;min-width:0}
+#article-body,.route-intro,.tutorial-step,.step-content{min-width:0;max-width:100%}
+.article pre,.code-preview pre{
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;
+  overflow:visible;max-height:none;tab-size:2;
+  padding:clamp(12px,2.4vw,20px);
+}
+.article pre code,.code-preview pre code{
+  display:block;white-space:pre-wrap;overflow-wrap:anywhere;
+  word-break:normal;max-width:100%;font-size:clamp(12px,1.3vw,14px);
+  line-height:1.75;tab-size:2;
+}
+.article p,.article li,.article td{overflow-wrap:anywhere}
+@media(max-width:700px){.article pre{padding:12px}.article pre code{font-size:12px}}

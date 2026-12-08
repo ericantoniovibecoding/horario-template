@@ -51,11 +51,10 @@ if(typeof document!=='undefined'){
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
- const docsCache=new Map();
  async function readGuide(path){
-  if(docsCache.has(path))return docsCache.get(path);
-  const res=await fetch(path);if(!res.ok)throw Error('HTTP '+res.status);
-  const md=await res.text();docsCache.set(path,md);return md;
+  const res=await fetch(path+'?v=template-17',{cache:'no-cache'});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  return res.text();
  }
  function makeLink(text,href,kind){
   const a=document.createElement('a');a.textContent=text;a.href=href;if(kind)a.className=kind;return a;
@@ -119,5 +118,15 @@ if(typeof document!=='undefined'){
   window.scrollTo(0,0);
  }
  window.addEventListener('hashchange',()=>{render();$('content').focus({preventScroll:true});});render();
- if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ if('serviceWorker'in navigator&&location.protocol!=='file:'){
+  const sw=navigator.serviceWorker;
+  let previous=sw.controller,refreshing=false;
+  sw.addEventListener('controllerchange',()=>{
+   const next=sw.controller;
+   if(previous&&next&&previous!==next&&!refreshing){refreshing=true;location.reload();}
+   previous=next;
+  });
+  const register=()=>sw.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+  if(document.readyState==='complete')register();else window.addEventListener('load',register,{once:true});
+ }
 }
