@@ -1,89 +1,94 @@
 # ChatGPT con GitHub
 
-Conecta tu repositorio para que ChatGPT pueda consultar el código sin adjuntar los mismos archivos cada vez.
+Este método te permite tener tu proyecto guardado en un repositorio privado y pedir cambios sobre él. Es cómodo si vas a modificar el horario varias veces durante el curso.
 
-**Necesitas:** GitHub, ChatGPT con acceso al conector y el ZIP personal.
+**Qué necesitas:** una cuenta de GitHub, el ZIP personal y acceso a la conexión de GitHub en ChatGPT. Recomiendo ChatGPT Plus si vas a trabajar con el código con frecuencia. La disponibilidad del conector depende del plan y de la experiencia que uses; compruébala antes de pagar. Los planes de pago también tienen límites.
 
-Las ilustraciones explican los pasos. Las capturas del horario son reales y muestran datos ficticios.
+Las ilustraciones indican dónde actuar. Las capturas reales muestran el horario de demostración, con datos ficticios.
 
-## 1. Descarga la plantilla
+## 1. Crea primero tu repositorio privado
+
+Entra en [GitHub: crear repositorio](https://github.com/new). Un repositorio es como una carpeta de tu proyecto guardada en Internet.
+
+- Escribe un nombre, por ejemplo mi-horario.
+- Selecciona **Private** para que no sea público.
+- Pulsa Create repository.
+
+![Ilustración: crear un repositorio privado](capturas/paso-github.svg)
+
+Comprueba que aparece Private junto al nombre. No uses el repositorio público de la plantilla para tus datos personales.
+
+## 2. Descarga el horario y súbelo a tu repositorio
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-Abre Descargas, haz clic derecho en el ZIP y pulsa Extraer todo. Guarda una copia original.
+En Descargas, haz clic derecho sobre el ZIP y pulsa Extraer todo. El archivo comprimido contiene únicamente la aplicación, sin blog ni simulación.
 
 ![Ilustración: extraer la plantilla](capturas/paso-extraer.svg)
 
-## 2. Crea tu repositorio privado
+Abre tu repositorio privado. Busca Upload files (subir archivos) y arrastra el contenido de la carpeta extraída. Conserva todas las subcarpetas y pulsa Commit changes para guardar. No subas el ZIP como único archivo.
 
-Entra en [GitHub: crear repositorio](https://github.com/new). Ponle un nombre, como mi-horario. Selecciona **Private** y pulsa Create repository.
+![Ilustración: index.html debe quedar en la raíz del repositorio](capturas/paso-subir.svg)
 
-![Ilustración: elegir un repositorio privado](capturas/paso-github.svg)
-
-Sube el contenido de la carpeta extraída mediante Upload files y guarda con Commit changes. Conserva las subcarpetas y deja index.html en la raíz.
-
-![Ilustración: estructura correcta del repositorio](capturas/paso-subir.svg)
-
-De momento deja los datos ficticios.
+Deja las clases de ejemplo por ahora. Así puedes probar la conexión y la privacidad sin compartir tu horario real.
 
 ## 3. Conecta GitHub a ChatGPT
 
-- Abre Configuración de ChatGPT.
-- Busca GitHub en aplicaciones o complementos.
-- Pulsa Conectar si está disponible.
-- Autoriza únicamente tu repositorio privado.
+Abre ChatGPT y entra en Configuración. Busca GitHub entre las aplicaciones o complementos y pulsa Conectar si la opción aparece. GitHub te pedirá autorización.
 
-![Ilustración: conectar solo tu repositorio](capturas/paso-conector.svg)
+![Ilustración: autorizar únicamente tu repositorio](capturas/paso-conector.svg)
 
-La conexión habitual permite leer el código. Para editarlo directamente necesitas una herramienta con escritura, como Codex. Si no está disponible, utiliza los archivos que te devuelva ChatGPT.
-
-[Ayuda oficial de OpenAI](https://help.openai.com/es-es/articles/11145903-connecting-github-to-chatgpt).
-
-## 4. Pide tus cambios
-
-Copia este mensaje y sustituye usuario/repo por tu repositorio:
+Selecciona solo el repositorio privado que acabas de crear. Vuelve al chat y pide que lo consulte. Puedes copiar este mensaje y cambiar el nombre por el tuyo:
 
 ```text
-Lee únicamente mi repositorio privado [usuario/repo].
-Abre data/schedule.js y data/calendar.js.
-Dime qué datos contienen. No cambies nada todavía.
+Consulta mi repositorio privado [usuario/repo].
+Lee los archivos del horario y dime cómo está organizado.
+No hagas cambios todavía.
 ```
 
-Si lo encuentra, copia el siguiente mensaje y añade tu tabla de clases y las fechas confirmadas.
+Si no aparece el conector, revisa [la ayuda oficial de OpenAI](https://help.openai.com/es-es/articles/11145903-connecting-github-to-chatgpt). Puedes utilizar el método sin conector si tu cuenta no tiene acceso.
+
+## 4. Pide los cambios que quieras en tu repositorio
+
+Cuando ChatGPT haya encontrado el proyecto, ya puedes explicarle cómo quieres tu horario. No necesitas adjuntar otra vez los archivos que puede leer. Empieza con un cambio sencillo y comprueba el resultado antes de pedir otro.
 
 ```text
-Trabaja solo en mi repositorio privado [usuario/repo].
-Adapta data/schedule.js a mi tabla de clases.
-Adapta data/calendar.js a mis fechas confirmadas.
-No inventes datos. Conserva las funciones y el diseño.
-No añadas el blog ni la simulación.
-Si solo puedes leer, devuelve los archivos completos.
-Si puedes escribir, prepara una rama para revisar.
+Trabaja únicamente en mi repositorio privado [usuario/repo].
+Quiero adaptar las clases y el calendario a mis datos.
+Mantén el diseño y las funciones originales.
+No añadas simulación ni documentación.
+No inventes fechas ni asignaturas.
 
-Horario: [tabla]
-Calendario: [fechas]
+Estos son los cambios que quiero:
+[explica tus clases, fechas y preferencias]
+
+Si tienes escritura, prepara los cambios en una rama.
+Si solo puedes leer, devuélveme los archivos completos.
+Dime qué has cambiado y cómo comprobarlo.
 ```
 
-No compartas contraseñas, nombres de alumnos ni documentos con datos innecesarios. [Más mensajes para cambiar funciones](IA.md).
+Puedes pedir que cambie el nombre, las asignaturas, la zona horaria o los atajos. Para más ejemplos, consulta [Prompts de referencia](IA.md).
 
-## 5. Guarda y comprueba
+La conexión habitual de GitHub permite leer el código. Para guardar cambios directamente necesitas una herramienta con permisos de escritura, como Codex. Si solo tienes lectura, guarda los archivos que te entregue ChatGPT y súbelos tú.
 
-Si te devuelve código, guarda cada archivo en su ruta original y súbelo a GitHub. Si utiliza una rama con cambios, revisa las diferencias antes de incorporarlas a main.
+## 5. Revisa los cambios
 
-![Ilustración: guardar los archivos modificados](capturas/paso-guardar.svg)
+No hace falta aceptar todo lo que propone la IA. Si prepara una rama, revisa los archivos modificados antes de incorporarlos a main, que es la versión principal.
 
-Abre el horario y comprueba los datos. [Cómo probarlo en tu ordenador](INSTALACION.md).
+![Ilustración: guardar los archivos que devuelve ChatGPT](capturas/paso-guardar.svg)
 
-![Captura real: vista semanal de ejemplo](capturas/03-semana.png)
+Abre el horario y comprueba la vista semanal, el calendario y el reloj. Si un cambio no funciona, pide que revise el problema sin modificar otras funciones. [Cómo probarlo en tu ordenador](INSTALACION.md).
 
-Si no encuentra tu repositorio, revisa los permisos o vuelve a Inicio para elegir el método sin conector. No lo hagas público.
+![Captura real: resultado de ejemplo en la vista semanal](capturas/03-semana.png)
 
-## 6. Publica y abre tu horario
+## 6. Publica el horario y mantenlo privado
 
-Sigue [Publicación privada con Vercel](VERCEL.md). La conexión con Vercel es distinta de la conexión de ChatGPT.
+Para abrirlo desde el móvil y el ordenador, conecta el repositorio a Vercel siguiendo [Publicación privada](VERCEL.md). La conexión de GitHub con ChatGPT no publica la web por sí sola.
 
-![Ilustración: protección de todos los despliegues](capturas/paso-proteccion.svg)
+![Ilustración: proteger el acceso a la web](capturas/paso-proteccion.svg)
 
-Comprueba el acceso con datos ficticios antes de subir datos reales. Después [añade un marcador de Chrome](ACCESO_RAPIDO.md).
+Comprueba con datos ficticios que la web solicita iniciar sesión antes de añadir tus datos reales. Evita compartir contraseñas, tokens o documentos que identifiquen a otras personas.
+
+Después guarda el enlace del horario en [los marcadores de Chrome](ACCESO_RAPIDO.md). Los próximos cambios los podrás pedir desde tu proyecto conectado.
 
 [Elegir otro método](../README.md)

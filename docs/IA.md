@@ -16,7 +16,7 @@ Un prompt es el mensaje que escribes para explicar a ChatGPT lo que quieres. Cop
 | Nombre o diseño | `index.html`, `calendar.html`, `assets/css/styles.css`, manifiesto si cambia el nombre |
 | Atajos | `src/app.js`, `src/calendar.js`, `src/rest.js` y HTML correspondiente |
 | Reposo, cuentas atrás o simulación de la demo | `src/app.js`, `src/rest.js` o `src/calendar.js`, HTML y datos necesarios |
-| Revisar todo | ZIP personal sin datos confidenciales |
+| Revisar todo | ZIP personal sin datos confidenciales, si tu modalidad permite abrirlo |
 
 Usa los nombres de tu copia. El ZIP personal tiene `index.html`; la demostración pública tiene `demo.html`.
 
