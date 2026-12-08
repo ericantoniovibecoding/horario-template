@@ -1,6 +1,6 @@
-const CACHE='horario-template-1';
+const CACHE='horario-template-2';
 const FILES=["./","./index.html","./demo.html","./calendar.html","./assets/css/docs.css","./assets/css/styles.css","./assets/logo/terminal.svg","./src/docs.js","./src/timezone.js","./src/app.js","./src/calendar.js","./src/rest.js","./data/schedule.js","./data/calendar.js","./pwa/manifest.webmanifest","./LICENSE","./README.md","./docs/INSTALACION.md","./docs/HORARIO.md","./docs/CALENDARIO.md","./docs/PERSONALIZACION.md","./docs/CONTROLES.md"];
-const VERSIONED=FILES.filter(p=>/\.(?:css|js|webmanifest)$/.test(p)).map(p=>p+'?v=template-1');
+const VERSIONED=FILES.filter(p=>/\.(?:css|js|webmanifest)$/.test(p)).map(p=>p+'?v=template-2');
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll([...FILES,...VERSIONED])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('horario-template-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;

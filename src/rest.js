@@ -15,7 +15,8 @@ function initRestSchedule() {
   const clock=$('rest-clock'),name=$('rest-name'),bar=$('rest-bar'),track=$('rest-track'),start=$('rest-start'),end=$('rest-end');
   let timer=null;
   function refresh(){
-    const snapshot=restSnapshot(stateAt(new Date()),config.subjects);
+    const snapshot=restSnapshot(stateAt(scheduleNow()),config.subjects);
+    const simulation=$('rest-simulation');if(simulation)simulation.hidden=!simulationClock;
     clock.textContent=snapshot.clock;
     if(name.textContent!==snapshot.name)name.textContent=snapshot.name;
     bar.style.width=snapshot.progress+'%';

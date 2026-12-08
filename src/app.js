@@ -4,7 +4,7 @@ const calendar = typeof SCHOOL_CALENDAR !== 'undefined' ? SCHOOL_CALENDAR : requ
 const DAYS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const SHORT = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 const activeDays = config.activeDays || [0,1,2,3,4];
-const effectiveZone=typeof selectedZone!=='undefined'?selectedZone:(config.timezone==='auto'?Intl.DateTimeFormat().resolvedOptions().timeZone:effectiveZone);
+const effectiveZone=typeof selectedZone!=='undefined'?selectedZone:(config.timezone==='auto'?Intl.DateTimeFormat().resolvedOptions().timeZone:config.timezone);
 const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:effectiveZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const dateFmt = new Intl.DateTimeFormat('es-ES',{timeZone:effectiveZone,weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const seconds = t => {const [h,m]=t.split(':').map(Number);return h*3600+m*60;};
@@ -32,7 +32,36 @@ function shortcutAction(event,page,view='day'){
   }
   return lookup({d:'day-view',s:'week-view',h:'today',r:'rest',c:'calendar'});
 }
-if(typeof module!=='undefined')module.exports={stateAt,duration,localParts,dayOff,shortcutAction};
+
+let simulationClock=null;
+// El reloj virtual no modifica la hora del dispositivo ni los datos del horario.
+function simulationStart(code,reference=new Date()){
+  if(!Object.prototype.hasOwnProperty.call(config.subjects,code))return null;
+  const DAY=86400000,today=localParts(reference).dayStamp;
+  const first=calendar.courseStart||calendar.sourceStart;
+  const last=calendar.courseEnd||calendar.sourceEnd;
+  const start=first?Date.parse(first+'T00:00:00Z'):today-366*DAY;
+  const end=last?Date.parse(last+'T00:00:00Z'):today+366*DAY;
+  const anchor=Math.max(start,Math.min(end,today));
+  function occurrence(t){
+    if(dayOff(t))return null;
+    const day=(new Date(t).getUTCDay()+6)%7;
+    if(!activeDays.includes(day))return null;
+    const slot=config.slots.find(s=>s.days[day]===code);
+    if(!slot)return null;
+    // Empezar a mitad de una franja permite ver el progreso desde el principio.
+    return new Date(localInstant(t,Math.floor((seconds(slot.start)+seconds(slot.end))/2)));
+  }
+  for(let t=anchor;t<=end;t+=DAY){const date=occurrence(t);if(date)return date;}
+  for(let t=anchor-DAY;t>=start;t-=DAY){const date=occurrence(t);if(date)return date;}
+  return null;
+}
+function simulatedDate(clock,real=new Date()){
+  return clock?new Date(clock.virtualStart+Math.max(0,real.getTime()-clock.realStart)*clock.speed):real;
+}
+function scheduleNow(real=new Date()){return simulatedDate(simulationClock,real);}
+
+if(typeof module!=='undefined')module.exports={stateAt,duration,localParts,dayOff,shortcutAction,simulationStart,simulatedDate,scheduleNow};
 if(typeof document!=='undefined'&&document.getElementById('clock')){
 const $=id=>document.getElementById(id);let state,selected=null,view='day',lastRender='',lastPicker='',lastStatus='',lastNext='',lastSelection='',installEvent=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -56,13 +85,13 @@ $('day-view').setAttribute('aria-pressed',String(view==='day'));$('week-view').s
 const target=$('schedule');const previousWeek=view==='week'?target.querySelector('.week-wrap'):null;const previousScroll=previousWeek?.scrollLeft??0;const weekHadFocus=previousWeek===document.activeElement;target.replaceChildren();const selection=view+':'+stamp;if(lastSelection&&lastSelection!==selection)fade(target);lastSelection=selection;$('legend').hidden=view!=='week';
 if(view==='day'){const count=activeDays.includes(day)&&!selectedOff?config.slots.filter(s=>s.days[day]&&s.days[day]!=='REC').length:0;put('schedule-caption',`${DAYS[day]}${isToday?' · Hoy':!thisWeek?' · '+new Intl.DateTimeFormat('es-ES',{timeZone:'UTC',day:'numeric',month:'short'}).format(new Date(stamp)):''}${selectedOff?.name===''?'':' · '+count+' clases'}`);if(selectedOff||!activeDays.includes(day)||!config.slots.some(s=>s.days[day])){const el=node('div','empty');el.append(node('strong','',selectedOff?.name??'No hay clases'),node('div','',selectedOff?.kind==='holiday'&&!isToday?'No hay clases.':selectedOff?.message??'Sin clases programadas.'));target.append(el);return;}config.slots.forEach((s,i)=>{const row=node('div','slot');row.append(timecell(s),lesson(s.days[day],isToday&&state.current?.index===i));target.append(row);});}
 else{const weekFmt=new Intl.DateTimeFormat('es-ES',{timeZone:'UTC',day:'numeric',month:'short'});put('schedule-caption',thisWeek?'Semana':`Semana · ${weekFmt.format(new Date(weekStart))} – ${weekFmt.format(new Date(weekStart+6*86400000))}`);const wrap=node('div','week-wrap');wrap.tabIndex=0;wrap.setAttribute('aria-label','Horario semanal, desplazable horizontalmente');const table=node('table','week-table');const head=node('thead'),hr=node('tr');hr.append(node('th','','Hora'));activeDays.forEach(i=>{const th=node('th',thisWeek&&state.day===i?'today-head':'',SHORT[i]);th.scope='col';th.title=DAYS[i]+(thisWeek&&state.day===i?' · Hoy':'');th.setAttribute('aria-label',th.title);hr.append(th);});head.append(hr);table.append(head);const body=node('tbody');config.slots.forEach((s,i)=>{const tr=node('tr');const th=node('th');th.scope='row';th.append(timecell(s));tr.append(th);activeDays.forEach(j=>{const c=s.days[j];const td=node('td');const off=dayOff(weekStart+j*86400000);if(off){if(i===0){const el=node('div','lesson');el.append(node('div','lesson-name',off.name));td.append(el);}else td.append(lesson(null,false));}else td.append(lesson(c,thisWeek&&state.day===j&&state.current?.index===i));tr.append(td);});body.append(tr);});table.append(body);wrap.append(table);target.append(wrap);if(weekHadFocus)wrap.focus({preventScroll:true});wrap.scrollLeft=previousScroll;const legend=$('legend');legend.replaceChildren();Object.entries(config.subjects).forEach(([code,s])=>{const el=node('span','legend-item',`${code==='REC'?'':code+' · '}${s.name}`);legend.append(el);});}}
-function tick(date=new Date()){state=stateAt(date);if(selected===state.dayStamp)selected=null;put('clock',state.clock);put('date',dateFmt.format(date).replace(/^./,x=>x.toUpperCase()));put('greeting',state.off?state.off.kind==='pending'?'Próximo curso':state.off.kind==='vacation'?'Tiempo de descanso':'Tu día libre':!activeDays.includes(state.day)&&state.day>=5?'Tu fin de semana':'Tu horario de hoy');const c=state.current,n=state.next;const statusKey=[state.mode,state.dayStamp,c?.index,state.off?.name].join(':');const nextKey=[n?.code,n?.index,n?state.dayStamp+n.offset*86400000:null].join(':');if(lastStatus&&lastStatus!==statusKey){fade(document.querySelector('.now-content'));motion($('now-card'),[{borderColor:'transparent',boxShadow:'0 0 18px #d3d3d333'},{borderColor:'transparent',boxShadow:'0 8px 24px #00000030'}],{duration:650,easing:'ease-out'});}if(lastNext&&lastNext!==nextKey)fade(document.querySelector('.next-content'));lastStatus=statusKey;lastNext=nextKey;put('status',c?(state.mode==='break'?'Recreo':'En clase'):state.off?.kind==='vacation'?'Vacaciones':state.off?.kind==='holiday'?'Día libre':state.off?.kind==='pending'?(state.off.name?'Sin datos':''):'Sin clase');put('period',c?`Franja ${c.index+1} de ${config.slots.length}`:'');put('now-label','Ahora');put('now-name',c?config.subjects[c.code].name:(state.off?.name??idleModes[state.mode]?.[0]??''));put('now-time',c?`${c.start} – ${c.end}${c.code==='REC'?'':' · '+c.code}`:(state.off?.message??idleModes[state.mode]?.[1]??''));
+function tick(date=scheduleNow()){state=stateAt(date);if(selected===state.dayStamp)selected=null;put('clock',state.clock);put('date',dateFmt.format(date).replace(/^./,x=>x.toUpperCase()));put('greeting',state.off?state.off.kind==='pending'?'Próximo curso':state.off.kind==='vacation'?'Tiempo de descanso':'Tu día libre':!activeDays.includes(state.day)&&state.day>=5?'Tu fin de semana':'Tu horario de hoy');const c=state.current,n=state.next;const statusKey=[state.mode,state.dayStamp,c?.index,state.off?.name].join(':');const nextKey=[n?.code,n?.index,n?state.dayStamp+n.offset*86400000:null].join(':');if(lastStatus&&lastStatus!==statusKey){fade(document.querySelector('.now-content'));motion($('now-card'),[{borderColor:'transparent',boxShadow:'0 0 18px #d3d3d333'},{borderColor:'transparent',boxShadow:'0 8px 24px #00000030'}],{duration:650,easing:'ease-out'});}if(lastNext&&lastNext!==nextKey)fade(document.querySelector('.next-content'));lastStatus=statusKey;lastNext=nextKey;put('status',c?(state.mode==='break'?'Recreo':'En clase'):state.off?.kind==='vacation'?'Vacaciones':state.off?.kind==='holiday'?'Día libre':state.off?.kind==='pending'?(state.off.name?'Sin datos':''):'Sin clase');put('period',c?`Franja ${c.index+1} de ${config.slots.length}`:'');put('now-label','Ahora');put('now-name',c?config.subjects[c.code].name:(state.off?.name??idleModes[state.mode]?.[0]??''));put('now-time',c?`${c.start} – ${c.end}${c.code==='REC'?'':' · '+c.code}`:(state.off?.message??idleModes[state.mode]?.[1]??''));
 $('progress').hidden=!c;$('progress-label').hidden=!c;$('percent').hidden=!c;$('elapsed-label').parentElement.hidden=!c;const percent=Math.max(0,Math.min(100,Math.floor(state.progress)));const bar=$('bar');const newPeriod=bar.dataset.period!==statusKey;if(newPeriod){bar.style.transition='none';bar.style.width=`${state.progress}%`;bar.dataset.period=statusKey;void bar.offsetWidth;bar.style.removeProperty('transition');}else{bar.style.width=`${state.progress}%`;}$('progress').setAttribute('aria-valuenow',String(percent));put('percent',`${percent}%`);put('progress-label',state.mode==='break'?'Progreso':'Progreso');put('elapsed-label',state.mode==='break'?'Transcurrido':'Transcurrido');put('elapsed',c?duration(state.elapsed):'—');put('count-label',c?(state.mode==='break'?'Restante':'Restante'):'Próxima clase en');put('countdown',c?duration(state.remaining):n?duration(n.remaining):'—');
 put('next-label',n?.code==='REC'?'Próximo recreo':'Próxima clase');put('next-name',n?config.subjects[n.code].name:'Sin próximas clases registradas');put('next-time',n?`${n.offset===0?'Hoy':n.offset===1?'Mañana':DAYS[n.day]+' '+new Intl.DateTimeFormat('es-ES',{timeZone:'UTC',day:'numeric',month:'long'}).format(new Date(state.dayStamp+n.offset*86400000))} · ${n.start} – ${n.end}${n.code==='REC'?'':' · '+n.code}`:'Sin fecha registrada');put('next-count',n?duration(n.remaining):'—');renderSchedule();}
 $('day-view').addEventListener('click',()=>{view='day';renderSchedule();});$('week-view').addEventListener('click',()=>{view='week';renderSchedule();});
 document.addEventListener('keydown',event=>{
   // Los diálogos conservan sus propios atajos S/N y Escape.
-  if($('rest-warning')?.open||$('rest-screen')?.open)return;
+  if($('rest-warning')?.open||$('rest-screen')?.open||$('simulation-dialog')?.open)return;
   const action=shortcutAction(event,'schedule',view);
   if(!action)return;
   event.preventDefault();
@@ -75,6 +104,34 @@ document.addEventListener('keydown',event=>{
   const next=action==='day-prev'?stamp-86400000:action==='day-next'?stamp+86400000:stamp+(Number(action.slice(4))-1-day)*86400000;
   selected=next===state.dayStamp?null:next;view='day';renderSchedule();
 });
+
+const simButton=$('simulation-button'),simDialog=$('simulation-dialog');
+if(simButton&&simDialog){
+  const simSubject=$('simulation-subject'),simSpeed=$('simulation-speed'),simError=$('simulation-error'),simNotice=$('simulation-notice');
+  for(const [code,subject] of Object.entries(config.subjects)){
+    const option=node('option','',subject.name);option.value=code;simSubject.append(option);
+  }
+  function updateSimulation(){
+    const active=!!simulationClock;
+    simButton.textContent=active?'Salir de simulación':'Simulación';
+    simButton.setAttribute('aria-pressed',String(active));
+    simNotice.hidden=!active;
+    simNotice.textContent=active?'SIMULACIÓN · '+simulationClock.speed+'× · Hora ficticia':'';
+    selected=null;view='day';lastRender='';tick();
+  }
+  simButton.addEventListener('click',()=>{
+    if(simulationClock){simulationClock=null;updateSimulation();return;}
+    simError.hidden=true;simDialog.showModal();
+  });
+  $('simulation-cancel').addEventListener('click',()=>simDialog.close());
+  $('simulation-start').addEventListener('click',()=>{
+    const real=new Date(),date=simulationStart(simSubject.value,real);
+    if(!date){simError.textContent='No hay franjas disponibles para esta asignatura.';simError.hidden=false;return;}
+    simulationClock={realStart:real.getTime(),virtualStart:date.getTime(),speed:simSpeed.value==='60'?60:1};
+    simDialog.close();updateSimulation();
+  });
+  simDialog.addEventListener('close',()=>simButton.focus({preventScroll:true}));
+}
 // Sin botón de instalación propio: se mantiene la instalación nativa del navegador.
 if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Modo sin conexión no disponible',e)));
 

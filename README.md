@@ -8,6 +8,7 @@ Horario interactivo con estética CMD. HTML, CSS y JavaScript, sin dependencias.
 - Calendario y cuentas atrás.
 - Zona horaria automática y manual.
 - Modo reposo, atajos y PWA sin conexión.
+- Simulación de clases a velocidad normal o rápida.
 
 ## Documentación
 
