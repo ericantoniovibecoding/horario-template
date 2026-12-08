@@ -20,6 +20,7 @@ Descomprime el ZIP y cambia `data/schedule.js` y `data/calendar.js`. Los demás 
 - [Publicación privada](docs/VERCEL.md)
 - [Personalizar con IA](docs/IA.md)
 - [Pruebas en local](docs/INSTALACION.md)
+- [Acceso rápido desde Chrome](docs/ACCESO_RAPIDO.md)
 
 ## Uso personal
 

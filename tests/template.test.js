@@ -23,4 +23,7 @@ assert.equal(markdownToHtml('[Calendario](CALENDARIO.md)').includes('href="#cale
 assert.equal(markdownToHtml('[ZIP](../descargas/horario-personal.zip)').includes('href="descargas/horario-personal.zip"'),true);
 assert.equal(markdownToHtml('[ZIP](../descargas/horario-personal.zip)').includes(' download>'),true);
 assert.equal(markdownToHtml('[Guía](HORARIO.md)').includes(' download>'),false);
-console.log('20 comprobaciones superadas.');
+assert.equal(markdownToHtml('[Acceso](ACCESO_RAPIDO.md)').includes('href="#acceso-rapido"'),true);
+assert.equal(markdownToHtml('![Ejemplo](capturas/chrome-01-estrella.svg)').includes('src="docs/capturas/chrome-01-estrella.svg"'),true);
+assert.equal(markdownToHtml('![Ejemplo](https://example.com/image.svg)').includes('<img'),false);
+console.log('23 comprobaciones superadas.');

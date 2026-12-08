@@ -57,7 +57,7 @@ No basta con esconder un botón o poner una contraseña en JavaScript: los archi
 
 ## 5. Actualizar y usar desde el móvil
 
-Cuando la protección esté comprobada, sube los cambios de asignaturas y calendario a la rama principal. Vercel creará un nuevo despliegue si la integración está configurada. Comprueba que la protección se mantiene. Guarda la dirección principal como favorito.
+Cuando la protección esté comprobada, sube los cambios de asignaturas y calendario a la rama principal. Vercel creará un nuevo despliegue si la integración está configurada. Comprueba que la protección se mantiene. Guarda la dirección principal como favorito. Sigue [Acceso rápido desde Chrome](ACCESO_RAPIDO.md) para tenerlo en la barra de marcadores y abrirlo sin entrar en el panel de Vercel.
 
 La aplicación puede conservar archivos en el navegador para trabajar sin conexión. Cerrar sesión en Vercel no borra lo que ya se descargó. En un equipo compartido, evita instalar la PWA y elimina los datos del sitio al terminar.
 
