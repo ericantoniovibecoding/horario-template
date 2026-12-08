@@ -14,7 +14,7 @@ timezone: "auto",
 
 También puedes establecer una zona concreta, por ejemplo `Europe/Madrid` o `America/Mexico_City`. Utiliza un identificador de zona horaria válido, no una diferencia fija de horas: así se tienen en cuenta los cambios de hora.
 
-Desde la barra superior del horario puedes elegir otra zona. La preferencia se guarda en el navegador. Selecciona Automática para volver a la detección local.
+Desde la barra superior del horario puedes elegir otra zona. La preferencia se guarda en el navegador, de modo que puede tener prioridad sobre lo que cambies en el archivo. Selecciona Automática para utilizar de nuevo la zona horaria del navegador. Si quieres que nadie pueda cambiar esa zona desde la pantalla, sigue el apartado siguiente.
 
 ![Selector de zona horaria con una zona manual seleccionada](capturas/06-zona.png)
 
@@ -84,7 +84,7 @@ Este fragmento muestra las variables iniciales. El archivo también contiene reg
 
 ## 3. Nombre, iconos y PWA
 
-Cambia el título visible y la etiqueta `title` de `index.html` y `calendar.html` en tu copia personal. En la demostración pública, el horario se llama `demo.html`.
+Si quieres que aparezca tu propio nombre para el horario, abre `index.html` y utiliza Ctrl + F para buscar Horario CMD. Cambia el título visible y el texto de la etiqueta `title`. Haz lo mismo en `calendar.html` para mantener los nombres relacionados. En la demostración pública, el horario se llama `demo.html`.
 
 | Archivo | Qué editar |
 | --- | --- |

@@ -4,7 +4,7 @@ Este método te permite tener tu proyecto guardado en un repositorio privado y p
 
 **Qué necesitas:** una cuenta de GitHub, el ZIP personal y acceso a la conexión de GitHub en ChatGPT. Recomiendo ChatGPT Plus si vas a trabajar con el código con frecuencia. La disponibilidad del conector depende del plan y de la experiencia que uses; compruébala antes de pagar. Los planes de pago también tienen límites.
 
-Las ilustraciones indican dónde actuar. Las capturas reales muestran el horario de demostración, con datos ficticios.
+Las capturas de esta guía son de la demostración pública. Tu copia tendrá el mismo horario, pero sin el blog ni el botón Simulación.
 
 ## 1. Crea primero tu repositorio privado
 
@@ -14,9 +14,7 @@ Entra en [GitHub: crear repositorio](https://github.com/new). Un repositorio es 
 - Selecciona **Private** para que no sea público.
 - Pulsa Create repository.
 
-![Ilustración: crear un repositorio privado](capturas/paso-github.svg)
-
-Comprueba que aparece Private junto al nombre. No uses el repositorio público de la plantilla para tus datos personales.
+Comprueba que aparece Private junto al nombre. De momento puede estar vacío: en el siguiente paso vas a subir el horario. No utilices el repositorio público de la plantilla para tus datos personales. Si ya tienes un repositorio privado con la aplicación, puedes utilizar ese.
 
 ## 2. Descarga el horario y súbelo a tu repositorio
 
@@ -24,11 +22,9 @@ Comprueba que aparece Private junto al nombre. No uses el repositorio público d
 
 En Descargas, haz clic derecho sobre el ZIP y pulsa Extraer todo. El archivo comprimido contiene únicamente la aplicación, sin blog ni simulación.
 
-![Ilustración: extraer la plantilla](capturas/paso-extraer.svg)
+Abre tu repositorio privado. Si está vacío, busca el enlace para subir archivos. Si ya tiene archivos, pulsa Add file → Upload files. En el Explorador de Windows abre la carpeta extraída y selecciona su contenido. Arrástralo a GitHub y pulsa **Commit changes** para guardarlo.
 
-Abre tu repositorio privado. Busca Upload files (subir archivos) y arrastra el contenido de la carpeta extraída. Conserva todas las subcarpetas y pulsa Commit changes para guardar. No subas el ZIP como único archivo.
-
-![Ilustración: index.html debe quedar en la raíz del repositorio](capturas/paso-subir.svg)
+Revisa la primera pantalla del repositorio. Deben aparecer `index.html`, `calendar.html` y las carpetas `data`, `src`, `assets` y `pwa`. No subas el ZIP como único archivo ni metas toda la aplicación dentro de otra carpeta.
 
 Deja las clases de ejemplo por ahora. Así puedes probar la conexión y la privacidad sin compartir tu horario real.
 
@@ -36,9 +32,7 @@ Deja las clases de ejemplo por ahora. Así puedes probar la conexión y la priva
 
 Abre ChatGPT y entra en Configuración. Busca GitHub entre las aplicaciones o complementos y pulsa Conectar si la opción aparece. GitHub te pedirá autorización.
 
-![Ilustración: autorizar únicamente tu repositorio](capturas/paso-conector.svg)
-
-Selecciona solo el repositorio privado que acabas de crear. Vuelve al chat y pide que lo consulte. Puedes copiar este mensaje y cambiar el nombre por el tuyo:
+Selecciona solo el repositorio privado que acabas de crear y confirma los permisos. Vuelve a ChatGPT y abre un chat que tenga acceso a GitHub. No hace falta copiar todos los archivos al mensaje: primero comprueba que la conexión puede leer el proyecto. Puedes copiar este mensaje y cambiar el nombre por el tuyo:
 
 ```text
 Consulta mi repositorio privado [usuario/repo].
@@ -69,13 +63,13 @@ Dime qué has cambiado y cómo comprobarlo.
 
 Puedes pedir que cambie el nombre, las asignaturas, la zona horaria o los atajos. Para más ejemplos, consulta [Prompts de referencia](IA.md).
 
-La conexión habitual de GitHub permite leer el código. Para guardar cambios directamente necesitas una herramienta con permisos de escritura, como Codex. Si solo tienes lectura, guarda los archivos que te entregue ChatGPT y súbelos tú.
+La conexión habitual de GitHub permite leer el código. Para guardar cambios directamente necesitas una herramienta con permisos de escritura, como Codex. Si solo tienes lectura, guarda los archivos que te entregue ChatGPT y súbelos tú. Por ejemplo, si devuelve un nuevo `schedule.js`, sustituye `data/schedule.js` dentro de tu copia privada. No cambies la visibilidad del repositorio para resolver problemas de permisos.
 
 ## 5. Revisa los cambios
 
-No hace falta aceptar todo lo que propone la IA. Si prepara una rama, revisa los archivos modificados antes de incorporarlos a main, que es la versión principal.
+En GitHub, abre la propuesta de cambios si ChatGPT o Codex la ha creado. Revisa los archivos modificados antes de incorporarlos a `main`, que es la versión principal del proyecto. Si has recibido archivos completos, puedes subirlos a sus rutas originales mediante Upload files y confirmar el cambio.
 
-![Ilustración: guardar los archivos que devuelve ChatGPT](capturas/paso-guardar.svg)
+Para probarlo en tu ordenador, descarga tu repositorio privado con Code → Download ZIP, extráelo y abre `index.html`. Conserva una copia del estado anterior por si quieres deshacer alguna modificación.
 
 Abre el horario y comprueba la vista semanal, el calendario y el reloj. Si un cambio no funciona, pide que revise el problema sin modificar otras funciones. [Cómo probarlo en tu ordenador](INSTALACION.md).
 
@@ -83,9 +77,9 @@ Abre el horario y comprueba la vista semanal, el calendario y el reloj. Si un ca
 
 ## 6. Publica el horario y mantenlo privado
 
-Para abrirlo desde el móvil y el ordenador, conecta el repositorio a Vercel siguiendo [Publicación privada](VERCEL.md). La conexión de GitHub con ChatGPT no publica la web por sí sola.
+Para abrirlo desde el móvil y el ordenador, entra en Vercel, conecta GitHub e importa tu repositorio privado. Sigue [Publicación privada](VERCEL.md) para configurar el proyecto y proteger el acceso. La conexión de GitHub con ChatGPT sirve para trabajar con el código; Vercel es lo que permite acceder al horario desde el navegador.
 
-![Ilustración: proteger el acceso a la web](capturas/paso-proteccion.svg)
+Cuando lo tengas publicado, abre su dirección en una ventana de incógnito. Si la web muestra los datos sin pedir autorización, todavía no está protegida.
 
 Comprueba con datos ficticios que la web solicita iniciar sesión antes de añadir tus datos reales. Evita compartir contraseñas, tokens o documentos que identifiquen a otras personas.
 

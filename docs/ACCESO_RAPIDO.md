@@ -26,7 +26,7 @@ También puedes abrir el menú de los tres puntos de Chrome, entrar en Marcadore
 
 ![Ilustración: marcador Mi horario visible debajo de la barra de direcciones](capturas/chrome-03-barra.svg)
 
-Ya puedes abrir tu horario pulsando ese marcador. Puedes arrastrarlo hacia la izquierda para tenerlo más a mano.
+Ya puedes abrir tu horario pulsando ese marcador. Puedes arrastrarlo hacia la izquierda para tenerlo más a mano. Cierra la pestaña del horario y pulsa el marcador para comprobar que te lleva directamente a tu aplicación, no al panel de Vercel.
 
 ## 4. Mantén el acceso privado
 

@@ -4,6 +4,8 @@ Además de los botones, puedes utilizar el teclado para navegar por el horario y
 
 ## 1. Horario
 
+Los atajos funcionan mientras la página del horario está activa. Puedes hacer clic en una zona vacía y pulsar las teclas sin tener que buscar cada botón con el ratón.
+
 | Tecla | Acción |
 | --- | --- |
 | D / S | Día / semana |
@@ -67,7 +69,7 @@ return lookup({
 });
 ```
 
-Por ejemplo, para usar T además de H para volver a hoy, añade `t: 'today'` al mapa. Para sustituir H por T, quita la entrada de H. Si también quieres aceptar Mayús + T, añade `'t'` a la lista de letras permitidas en la condición `event.shiftKey` de esa misma función.
+Por ejemplo, para usar T además de H para volver a hoy, añade `t: 'today'` al mapa, separándolo de las demás entradas mediante una coma. Guarda el archivo y recarga el horario antes de pulsar T. Para sustituir H por T, quita la entrada de H. Si también quieres aceptar Mayús + T, añade `'t'` a la lista de letras permitidas en la condición `event.shiftKey` de esa misma función.
 
 El nombre de la acción debe coincidir con uno de los que ya procesa el evento `keydown`. No cambies los identificadores de los botones HTML.
 

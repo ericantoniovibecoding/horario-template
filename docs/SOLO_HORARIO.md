@@ -6,11 +6,7 @@ El ZIP personal contiene la aplicación, sin el blog ni los tutoriales. Descárg
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-En Windows, abre Descargas, haz clic derecho en el ZIP y selecciona Extraer todo → Extraer. Abre la carpeta nueva. No necesitas abrir ningún archivo dentro del ZIP comprimido.
-
-![Ilustración: extraer el ZIP desde el Explorador de Windows](capturas/paso-extraer.svg)
-
-![Ilustración: los archivos de configuración dentro de data](capturas/paso-carpeta.svg)
+En Windows, abre Descargas, haz clic derecho en el ZIP y selecciona Extraer todo → Extraer. Puedes elegir dónde guardar la carpeta. Una vez extraída, ábrela y busca `index.html`. Haz doble clic sobre ese archivo para ver el horario. No necesitas abrir ni editar archivos dentro del ZIP comprimido.
 
 El horario será la página principal y el calendario se abrirá en otra pestaña. No incluye la documentación de esta web.
 

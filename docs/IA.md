@@ -4,9 +4,7 @@ Puedes usar una IA para adaptar el horario sin tener que escribir todo el códig
 
 ## 1. Qué archivos enviar
 
-Un prompt es el mensaje que escribes para explicar a ChatGPT lo que quieres. Copia uno de los ejemplos y cambia los textos entre corchetes por tus datos.
-
-![Ilustración: adjuntar un archivo y escribir un prompt](capturas/paso-adjuntar.svg)
+Un prompt es simplemente el mensaje que escribes para explicar a ChatGPT lo que quieres. Copia uno de los ejemplos y cambia los textos entre corchetes por tus preferencias. Si tienes GitHub conectado, indica el repositorio privado; si trabajas sin conector, adjunta el ZIP o los archivos de la tabla. Pide solo los cambios que quieras realizar.
 
 | Cambio | Archivos que necesita la IA |
 | --- | --- |

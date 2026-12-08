@@ -8,9 +8,7 @@ No hace falta tocar el JavaScript que calcula la clase actual o la siguiente. Si
 
 En tu editor, pulsa Ctrl + F y busca `subjects`. No necesitas conocer JavaScript para cambiar un nombre: sustituye solamente el texto entre las comillas de `name`.
 
-![Ilustración: ejemplo de cómo cambiar Informática por Tecnología](capturas/paso-asignaturas.svg)
-
-Busca el objeto `subjects`. Cada asignatura tiene un código único y un nombre. Puedes cambiar el nombre o añadir códigos nuevos.
+En `subjects`, cada asignatura tiene un código y un nombre. El código es una abreviatura que el horario utiliza para relacionar las clases con su nombre. Por ejemplo, MAT significa Matemáticas. Puedes cambiar el texto de `name` sin cambiar el código, o añadir códigos nuevos si necesitas más asignaturas.
 
 ```js
 subjects: {
@@ -36,9 +34,7 @@ El array `slots` contiene las franjas, ordenadas por hora de inicio. Cada elemen
 
 En este ejemplo, de lunes a viernes hay una clase de 08:00 a 09:00.
 
-![Ilustración: cada código corresponde a un día de la semana](capturas/paso-franja.svg)
-
-El lunes corresponde a la primera posición del array; el viernes, a la quinta. Usa horas de 24 horas y evita solapar franjas.
+En la lista `days`, la primera posición corresponde al lunes, la segunda al martes, la tercera al miércoles, la cuarta al jueves y la quinta al viernes. Así, en el ejemplo, el lunes hay Matemáticas y el martes Informática. Usa horas de 24 horas (por ejemplo, 13:30) y evita poner dos franjas a la misma hora.
 
 Con `activeDays: [0,1,2,3,4]` las clases se muestran de lunes a viernes. Si una franja queda libre, puedes usar `null` en la posición correspondiente.
 

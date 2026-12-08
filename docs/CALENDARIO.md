@@ -4,9 +4,7 @@ Abre `data/calendar.js` de tu copia personal y sustituye las fechas del [ejemplo
 
 ## 1. Fechas del curso
 
-Abre la carpeta data y el archivo calendar.js. Busca las fechas que se muestran en este ejemplo. Cambia solo los textos entre comillas y guarda con Ctrl + S.
-
-![Ilustración: dónde encontrar las fechas y las vacaciones](capturas/paso-calendario.svg)
+En tu editor, abre la carpeta `data` y el archivo `calendar.js`. Al principio encontrarás cuatro fechas. Cambia los textos entre comillas por las fechas de tu curso. Por ejemplo, el 15 de septiembre de 2026 se escribe `2026-09-15`. Guarda con Ctrl + S.
 
 ```js
 sourceStart: "2026-09-01",
@@ -35,7 +33,7 @@ holidays: {
 },
 ```
 
-Usa `holidays` para días sueltos. Tanto las vacaciones como los festivos bloquean las clases en el horario y cambian el estado de la pantalla principal.
+Si tienes varios periodos de vacaciones, añade un bloque por cada periodo dentro de `breaks`, separado por una coma. Usa `holidays` para días sueltos, como un festivo local. Tanto las vacaciones como los festivos bloquean las clases en el horario y cambian el estado de la pantalla principal.
 
 ![Día de vacaciones seleccionado y cuenta atrás del periodo](capturas/04-vacaciones.png)
 

@@ -6,6 +6,8 @@ No necesitas instalar paquetes de JavaScript ni compilar el proyecto. Con los ar
 
 Descomprime el ZIP personal y abre la carpeta con tu editor. El archivo `index.html` es el horario y `calendar.html` el calendario. No hay un blog que configurar.
 
+Para una primera prueba, haz doble clic en `index.html` desde el Explorador. El navegador abrirá el archivo. Si quieres comprobar la instalación de la aplicación o su funcionamiento sin conexión, utiliza el servidor local del siguiente apartado.
+
 ## Ejecutar un servidor
 
 Si tienes Python instalado, abre la carpeta en el Explorador de Windows. Haz clic en la barra donde aparece la ruta de la carpeta, escribe `cmd` y pulsa Enter. Se abrirá una ventana de comandos en esa misma carpeta. Escribe este comando y pulsa Enter:
@@ -13,8 +15,6 @@ Si tienes Python instalado, abre la carpeta en el Explorador de Windows. Haz cli
 ```bash
 python -m http.server 8000 --bind 127.0.0.1
 ```
-
-![Ilustración: terminal abierta y dirección que debes escribir en Chrome](capturas/paso-local.svg)
 
 Abre `http://localhost:8000` en el navegador. Si has iniciado el servidor en la carpeta correcta, aparecerá directamente el horario. El servidor solo escucha en tu equipo. Pulsa Ctrl + C en la terminal para cerrarlo. Si Windows no reconoce python, prueba con `py` en lugar de `python` si tienes el lanzador instalado. Si no tienes Python, puedes abrir index.html para una primera vista, aunque algunas funciones no estarán disponibles.
 
