@@ -62,6 +62,6 @@ Pulsa Semana para comprobar todas las asignaturas de lunes a viernes. Es la form
 
 ## Recomendación
 
-Comprueba primero un día completo y después el resto de la semana. Usa Simulación si estás fuera del horario lectivo; no hace falta cambiar la hora del ordenador. Si añades tu horario real, mantenlo en tu copia privada, no en la demostración pública.
+Comprueba primero un día completo y después el resto de la semana. Si estás fuera del horario lectivo, puedes comprobar las franjas en la vista semanal de tu copia. La demo pública permite simular clases con datos ficticios. Si añades tu horario real, mantenlo en tu copia privada, no en la demostración pública.
 
 [Volver](../README.md)

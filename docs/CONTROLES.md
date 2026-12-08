@@ -37,9 +37,9 @@ La pantalla muestra solo la hora, la asignatura actual y una barra de progreso. 
 
 Pulsa Esc o Salir del modo reposo para volver al horario.
 
-## 4. Simulación
+## 4. Simulación (solo en la demo pública)
 
-Si abres el horario fuera de las horas de clase, puedes probarlo mediante el botón **Simulación** de la barra superior.
+La simulación no está incluida en el ZIP personal. En la demostración pública puedes probar el horario fuera de las horas de clase mediante el botón **Simulación** de la barra superior.
 
 Elige una asignatura y una velocidad. A 1× el tiempo avanza normalmente; a 60×, cada segundo equivale a un minuto de clase.
 
@@ -73,7 +73,7 @@ El nombre de la acción debe coincidir con uno de los que ya procesa el evento `
 
 ## 6. Crear un atajo para un botón nuevo
 
-Por ejemplo, puedes añadir P para abrir o cerrar la simulación. Hazlo solo si conservas el botón de simulación.
+Por ejemplo, en la demo pública puedes añadir P para abrir o cerrar la simulación. Este ejemplo solo funciona si existe el botón correspondiente; no lo añadas al ZIP personal.
 
 En el mapa anterior añade:
 
@@ -90,7 +90,7 @@ if (action === 'simulation') {
 }
 ```
 
-Si has quitado la simulación de tu copia personal, omite ese atajo. El diálogo de configuración se cierra con Escape. El `return` evita que la acción termine en la lógica de cambio de día.
+En la copia personal, omite ese atajo: la simulación no está incluida. El diálogo de configuración se cierra con Escape. El `return` evita que la acción termine en la lógica de cambio de día.
 
 ## 7. Atajos del calendario y reposo
 

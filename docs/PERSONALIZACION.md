@@ -42,7 +42,7 @@ Cambia el título visible y la etiqueta `title` de `index.html` y `calendar.html
 | `pwa/manifest.webmanifest` | Nombre de la aplicación instalada |
 | `sw.js` | Versión de caché y archivos sin conexión |
 
-Si cambias archivos, sustituye la versión `personal-1` por `personal-2` en los dos HTML y en `sw.js`, tanto en el nombre de caché como en las referencias `?v=...`. Mantén el prefijo `horario-personal-` para que se limpien las cachés antiguas. Recarga la página para comprobar los cambios.
+Si cambias archivos, sustituye la versión `personal-2` por `personal-3` en los dos HTML y en `sw.js`, tanto en el nombre de caché como en las referencias `?v=...`. Mantén el prefijo `horario-personal-` para que se limpien las cachés antiguas. Recarga la página para comprobar los cambios.
 
 ## Si no aparece un cambio
 

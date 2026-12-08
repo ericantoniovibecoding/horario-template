@@ -26,6 +26,6 @@ Descomprime el ZIP y cambia `data/schedule.js` y `data/calendar.js`. Los demás 
 
 Recomiendo una copia privada en GitHub y Vercel con autenticación para todos los despliegues. Un repositorio privado por sí solo no protege la web.
 
-La aplicación incluye vistas diaria y semanal, cuentas atrás, zona horaria configurable, calendario, reposo, atajos, simulación y PWA.
+La copia personal incluye vistas diaria y semanal, cuentas atrás, zona horaria configurable, calendario, reposo, atajos y PWA. La simulación se mantiene únicamente en la demostración pública.
 
 [Web de documentación](https://ericantoniovibecoding.github.io/horario-template/) · [Licencia MIT](LICENSE)

@@ -99,7 +99,9 @@ Mantén el aviso, S/N y Escape. Usa el mismo reloj que
 el horario y no dejes temporizadores activos al salir.
 ```
 
-### Quitar simulación
+### Quitar simulación de una copia antigua
+
+El ZIP actual ya no incluye la simulación. Este prompt sirve únicamente para versiones anteriores o copias de la demo pública.
 
 ```text
 En mi copia personal, elimina el botón, el aviso y el

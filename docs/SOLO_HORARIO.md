@@ -54,7 +54,20 @@ El manifiesto y la caché ya apuntan a `index.html`. No tienes que renombrar arc
 
 Sigue [Asignaturas y horas](HORARIO.md) y [Calendario escolar](CALENDARIO.md). Después, revisa [Personalización](PERSONALIZACION.md) si quieres cambiar el nombre, el diseño o la zona horaria.
 
-El botón Simulación se conserva para probar el horario fuera de clase. Si prefieres quitarlo, tienes un prompt en [Personalizar con IA](IA.md).
+## Diferencias entre la demo y tu horario personal
+
+| Función | Demo pública | ZIP personal |
+| --- | --- | --- |
+| Horario diario y semanal | Sí | Sí |
+| Calendario y cuentas atrás | Sí | Sí |
+| Zona horaria | Sí | Sí |
+| Modo reposo | Sí | Sí |
+| Atajos de teclado | Sí | Sí |
+| PWA | Sí | Sí |
+| Simulación | Sí | No |
+| Enlace a documentación | Sí | No |
+
+La simulación sirve para enseñar cómo funciona el horario aunque no haya clases en ese momento. La copia personal utiliza siempre la hora real. No tienes que quitar ningún botón ni modificar el código para eliminar la simulación: el ZIP ya viene preparado.
 
 Prueba la aplicación siguiendo [Pruebas en local](INSTALACION.md). Cuando esté a tu gusto, usa [Publicación privada](VERCEL.md).
 

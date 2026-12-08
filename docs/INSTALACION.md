@@ -22,7 +22,7 @@ Abre `http://localhost:8000` en el navegador. Si has iniciado el servidor en la 
 
 - Comprueba todas las asignaturas en la vista semanal.
 - Selecciona un festivo y una fecha normal en el calendario.
-- Prueba Simulación, el modo reposo y los atajos.
+- Prueba el modo reposo y los atajos. La simulación está reservada a la demo pública.
 - Si cambias la zona horaria, comprueba también la fecha y la siguiente clase.
 
 Si abres el HTML como archivo local, algunas funciones, como el service worker, no estarán disponibles. Para probar la PWA utiliza localhost o HTTPS.
