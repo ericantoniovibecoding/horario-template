@@ -34,6 +34,20 @@ Con `activeDays: [0,1,2,3,4]` las clases se muestran de lunes a viernes. Si una 
 
 Para el recreo, añade una franja con el código `REC` en los días que corresponda.
 
+Si tus clases duran 55 minutos, no tienes que conservar las horas del ejemplo. Puedes cambiar una franja a `08:00` – `08:55` y la siguiente a `08:55` – `09:50`. La barra de progreso se calcula a partir de esas horas.
+
+## Ejemplo de una franja libre
+
+```js
+{
+  start: "11:00",
+  end: "12:00",
+  days: ["INF", null, "MAT", "INF", "MAT"]
+}
+```
+
+El martes queda libre en esa hora. Mantén la posición de cada día aunque no tenga clase. Si quieres incluir el sábado, añade el índice `5` en `activeDays` y la sexta posición a cada franja.
+
 ## 3. Comprobar el resultado
 
 Guarda el archivo y recarga `demo.html`. La vista Día muestra las franjas de la fecha elegida. La asignatura activa se marca cuando coincide con el reloj de la aplicación.
@@ -43,5 +57,9 @@ Guarda el archivo y recarga `demo.html`. La vista Día muestra las franjas de la
 Pulsa Semana para comprobar todas las asignaturas de lunes a viernes. Es la forma más rápida de detectar un código mal colocado o una hora incorrecta.
 
 ![Vista semanal del horario de ejemplo](capturas/03-semana.png)
+
+## Recomendación
+
+Comprueba primero un día completo y después el resto de la semana. Usa Simulación si estás fuera del horario lectivo; no hace falta cambiar la hora del ordenador. Si añades tu horario real, mantenlo en tu copia privada, no en la demostración pública.
 
 [Volver](../README.md)

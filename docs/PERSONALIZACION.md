@@ -44,4 +44,10 @@ Cambia el título visible y la etiqueta `title` de `demo.html` y `calendar.html`
 
 Al cambiar recursos, actualiza la versión de caché y las referencias `?v=...` de los HTML. Recarga la página para comprobar los cambios.
 
+## Si no aparece un cambio
+
+Comprueba que has guardado el archivo y que estás abriendo la copia correcta. En una web publicada, revisa que el último despliegue haya terminado. Prueba Ctrl + F5 o una ventana privada para descartar una versión antigua en caché.
+
+Si compartes el ordenador, recuerda que la PWA puede guardar archivos del horario para usarlos sin conexión. No instales una copia con datos personales en un dispositivo compartido; borra sus datos del navegador si dejas de utilizarlo.
+
 [Volver](../README.md)

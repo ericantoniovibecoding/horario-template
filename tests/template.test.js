@@ -14,4 +14,5 @@ assert.equal(shortcutAction({key:'ArrowRight'},'calendar'),'month-next');
 assert.equal(stateAt(new Date('2026-12-25T12:00:00Z')).mode,'vacation');
 assert.equal(markdownToHtml('![Horario](capturas/02-dia.png)').includes('src="docs/capturas/02-dia.png"'),true);
 assert.equal(markdownToHtml('![Horario](javascript:alert(1))').includes('<img'),false);
-console.log('11 comprobaciones superadas.');
+assert.equal(markdownToHtml('[Horario privado](VERCEL.md)').includes('href="#vercel"'),true);
+console.log('12 comprobaciones superadas.');

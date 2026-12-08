@@ -17,9 +17,14 @@ Horario interactivo con estética CMD. HTML, CSS y JavaScript, sin dependencias.
 - [Calendario](docs/CALENDARIO.md)
 - [Personalización](docs/PERSONALIZACION.md)
 - [Controles](docs/CONTROLES.md)
+- [Horario privado con Vercel](docs/VERCEL.md)
 
 [Web de documentación](https://ericantoniovibecoding.github.io/horario-template/) · [Horario de prueba](https://ericantoniovibecoding.github.io/horario-template/demo.html)
 
-La demostración usa datos ficticios. Las guías explican cómo editar los archivos y comprobar el resultado con ejemplos de la propia aplicación.
+La demostración usa datos ficticios. Las guías explican cómo adaptar el proyecto a tu horario.
+
+## Recomendación
+
+Si vas a poner tus clases reales, crea un repositorio privado separado y publica tu copia en Vercel con acceso restringido. Un repositorio privado no convierte automáticamente la web en privada. Consulta la [guía de Vercel](docs/VERCEL.md) antes de subir datos personales.
 
 [Licencia MIT](LICENSE).

@@ -47,8 +47,14 @@ events: {
 
 Los eventos no suspenden las clases automáticamente. Si no hay clases ese día, regístralo también como festivo o vacaciones según corresponda.
 
+Puedes escribir varios textos en una misma fecha, separados por comas. Por ejemplo, `"2027-03-15": ["Entrega de calificaciones", "Reunión"]`. No hace falta crear dos entradas con la misma fecha.
+
 ![Evento académico seleccionado en el calendario](capturas/05-eventos.png)
 
 Abre Calendario desde el horario y selecciona cualquier fecha para ver su información. La cuenta atrás aparece automáticamente para fechas futuras o periodos activos.
+
+## Al cambiar de curso
+
+Actualiza las cuatro fechas del inicio del archivo y sustituye los festivos, vacaciones y eventos del curso anterior. Comprueba los periodos con el calendario oficial de tu centro; las fechas de ejemplo no son un calendario escolar real. Evita publicar el documento original de tu centro o nombres de personas en una copia pública.
 
 [Volver](../README.md)

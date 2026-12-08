@@ -47,6 +47,8 @@ Elige una asignatura y una velocidad. A 1× el tiempo avanza normalmente; a 60×
 
 La prueba comienza a mitad de una franja y continúa por el horario de ejemplo. También funciona en reposo. El calendario de la otra pestaña conserva la fecha real.
 
-Pulsa **Salir de simulación** para recuperar el reloj real.
+Pulsa **Salir de simulación** para recuperar el reloj real. La simulación no cambia los datos del archivo ni la hora de tu dispositivo. Si recargas la página, volverás al funcionamiento normal.
+
+Para el uso diario no necesitas activar nada: deja que el horario detecte la hora automáticamente. La simulación sirve sobre todo para comprobar cambios o enseñar cómo funciona el proyecto.
 
 [Volver](../README.md)
