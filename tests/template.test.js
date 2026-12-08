@@ -15,4 +15,6 @@ assert.equal(stateAt(new Date('2026-12-25T12:00:00Z')).mode,'vacation');
 assert.equal(markdownToHtml('![Horario](capturas/02-dia.png)').includes('src="docs/capturas/02-dia.png"'),true);
 assert.equal(markdownToHtml('![Horario](javascript:alert(1))').includes('<img'),false);
 assert.equal(markdownToHtml('[Horario privado](VERCEL.md)').includes('href="#vercel"'),true);
-console.log('12 comprobaciones superadas.');
+assert.equal(markdownToHtml('[Solo el horario](SOLO_HORARIO.md)').includes('href="#solo-horario"'),true);
+assert.equal(markdownToHtml('[Controles](CONTROLES.md)').includes('href="#controles"'),true);
+console.log('14 comprobaciones superadas.');

@@ -47,6 +47,8 @@ La PWA requiere HTTPS o localhost; no basta con abrir el HTML como archivo local
 | `demo.html` | Pantalla del horario |
 | `src/` | Lógica; normalmente no hace falta editarla |
 
+Si quieres una web personal sin el blog, consulta [Usar solo el horario](SOLO_HORARIO.md).
+
 Empieza por los dos archivos de datos. Cuando el horario funcione, cambia el nombre y el diseño. Es más fácil encontrar un fallo si haces los cambios por separado.
 
 [Volver](../README.md)

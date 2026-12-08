@@ -18,6 +18,7 @@ Horario interactivo con estética CMD. HTML, CSS y JavaScript, sin dependencias.
 - [Personalización](docs/PERSONALIZACION.md)
 - [Controles](docs/CONTROLES.md)
 - [Horario privado con Vercel](docs/VERCEL.md)
+- [Usar solo el horario](docs/SOLO_HORARIO.md)
 
 [Web de documentación](https://ericantoniovibecoding.github.io/horario-template/) · [Horario de prueba](https://ericantoniovibecoding.github.io/horario-template/demo.html)
 

@@ -34,7 +34,7 @@ Para esta plantilla no hace falta instalar un framework ni compilar el proyecto.
 | Output Directory | Raíz (`.`) |
 | Production Branch | `main` |
 
-Pulsa Deploy. Cuando termine, tendrás un dominio de Vercel. En el enlace principal aparecerá la documentación; añade `/demo.html` para entrar directamente al horario.
+Pulsa Deploy. Cuando termine, tendrás un dominio de Vercel. En el enlace principal aparecerá la documentación; añade `/demo.html` para entrar directamente al horario. Si prefieres que el dominio abra el horario sin blog ni tutoriales, sigue [Usar solo el horario](SOLO_HORARIO.md) antes de desplegar tu copia.
 
 ## 4. Limitar el acceso a tu cuenta
 
@@ -62,7 +62,7 @@ Abre una ventana de incógnito donde no hayas iniciado sesión en Vercel. Visita
 
 Todas deben pedir autenticación o denegar el acceso. Si alguna muestra información sin iniciar sesión, revisa Deployment Protection antes de introducir datos reales. Haz la misma comprobación con otros dominios vinculados al proyecto y con sus despliegues anteriores.
 
-Después inicia sesión con tu cuenta autorizada y verifica que el horario funciona. Guarda el enlace terminado en `/demo.html` como favorito.
+Después inicia sesión con tu cuenta autorizada y verifica que el horario funciona. Guarda el enlace terminado en `/demo.html` como favorito. Si has renombrado la página a `index.html`, comprueba la raíz en lugar de `/demo.html` y guarda el dominio principal.
 
 ## 6. Actualizar y usar sin conexión
 
