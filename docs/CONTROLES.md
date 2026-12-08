@@ -1,6 +1,6 @@
 # Controles
 
-Además de los botones, puedes utilizar el teclado para navegar por el horario y el calendario.
+Además de los botones, puedes utilizar el teclado para navegar por el horario y el calendario. Haz clic en una zona vacía del horario y pulsa una tecla de la tabla. No necesitas instalar nada. Por ejemplo, D abre el día y S la semana.
 
 ## 1. Horario
 

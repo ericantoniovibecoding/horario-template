@@ -1,75 +1,93 @@
-# Personalizar con ChatGPT y GitHub
+# Personaliza el horario con ChatGPT y GitHub
 
-Si quieres pedir cambios a ChatGPT sin adjuntar los mismos archivos cada vez, puedes conectar GitHub. Este método resulta útil cuando vas a mantener el horario durante todo el curso.
+Esta opción sirve si quieres pedir cambios varias veces sin tener que adjuntar los mismos archivos. GitHub guarda tu código; la conexión de ChatGPT permite consultarlo. No es lo mismo que publicar una web.
 
-La conexión normal de GitHub en ChatGPT permite consultar los archivos autorizados. Para editar y enviar cambios directamente al repositorio, utiliza Codex u otro flujo que disponga de escritura. Comprueba qué acciones ofrece tu cuenta; conectar GitHub no garantiza que puedas publicar cambios desde el chat.
+**Qué necesitas:** una cuenta de GitHub, una cuenta de ChatGPT con acceso a la conexión y el ZIP personal. Si no aparece GitHub en tu cuenta, sigue [el método sin conector](CHATGPT_ARCHIVOS.md).
 
-## 1. Prepara un repositorio privado
+Las imágenes de los pasos son ilustraciones orientativas. Las capturas del horario muestran la demostración real con datos ficticios.
+
+## 1. Prepara los archivos
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-Descomprime el ZIP. En GitHub, crea un repositorio privado, por ejemplo `mi-horario`. Sube los archivos con sus carpetas, de forma que `index.html` quede en la raíz. No subas el ZIP como único archivo ni hagas un fork público para poner tus datos.
+En Descargas, haz clic derecho en el ZIP y elige Extraer todo. Conserva una copia de la carpeta original.
 
-Al principio deja los datos ficticios. Mantén una copia de seguridad local. Si vas a publicar el horario, sigue después [Publicación privada](VERCEL.md).
+![Ilustración: extraer la plantilla descargada](capturas/paso-extraer.svg)
 
-## 2. Conecta GitHub a ChatGPT
+## 2. Crea un repositorio privado
 
-En ChatGPT abre Configuración → Complementos y busca GitHub. Si está disponible, selecciona la opción de conectar o instalar. GitHub te pedirá autorización: concede acceso únicamente a tu repositorio personal.
+Un repositorio es una carpeta de archivos guardada en GitHub. Entra en [Crear repositorio](https://github.com/new), escribe un nombre como `mi-horario`, selecciona **Private** (privado) y pulsa Create repository.
 
-Vuelve a ChatGPT y selecciona GitHub en una experiencia compatible. Si no aparece el repositorio, comprueba en GitHub que lo has autorizado con la cuenta correcta. La disponibilidad depende del plan y la modalidad de uso.
+![Ilustración: nombre del repositorio y opción Private](capturas/paso-github.svg)
 
-Consulta la [guía oficial de OpenAI](https://help.openai.com/es-es/articles/11145903-connecting-github-to-chatgpt). Si tu cuenta no permite conectarlo, puedes seguir [ChatGPT sin GitHub](CHATGPT_ARCHIVOS.md).
+En el repositorio nuevo, busca la opción de subir archivos (Add file → Upload files, o el enlace de subida de la pantalla inicial). Arrastra el contenido de la carpeta extraída, incluyendo sus subcarpetas, no el ZIP. Pulsa Commit changes para guardar. Comprueba que `index.html` está en la primera pantalla del repositorio, no dentro de otra carpeta.
 
-## 3. Comprueba que puede leer el proyecto
+![Ilustración: estructura de archivos que debe aparecer en el repositorio](capturas/paso-subir.svg)
 
-Empieza con un mensaje sencillo:
+De momento deja los datos ficticios. No subas el PDF original de tu centro ni hagas público el repositorio.
+
+## 3. Conecta GitHub a ChatGPT
+
+Abre ChatGPT. En Configuración, busca las aplicaciones o complementos y localiza GitHub. Pulsa la opción de conectar, si está disponible. GitHub abrirá una pantalla de autorización.
+
+![Ilustración: buscar GitHub y autorizar únicamente el repositorio personal](capturas/paso-conector.svg)
+
+Selecciona únicamente tu repositorio privado. No concedas acceso a todos tus proyectos si no lo necesitas. Regresa al chat y utiliza GitHub en una experiencia compatible. Los nombres de los botones pueden cambiar; consulta la [ayuda oficial de OpenAI](https://help.openai.com/es-es/articles/11145903-connecting-github-to-chatgpt).
+
+La conexión habitual permite leer el código. Para editarlo y guardar cambios directamente en GitHub necesitas una herramienta con escritura, como Codex, si está disponible. No hace falta tener escritura para seguir el tutorial.
+
+## 4. Comprueba la conexión
+
+Copia este mensaje en ChatGPT y sustituye `[usuario/repo]` por el nombre que aparece en tu repositorio.
 
 ```text
-Consulta únicamente mi repositorio privado [usuario/repo].
-Lee data/schedule.js y data/calendar.js.
-Dime qué asignaturas, franjas y fechas de ejemplo contiene.
-Todavía no hagas cambios ni publiques nada.
+Lee únicamente mi repositorio privado [usuario/repo].
+Abre data/schedule.js y data/calendar.js.
+Dime qué asignaturas y fechas de ejemplo aparecen.
+No modifiques nada todavía.
 ```
 
-Sustituye `[usuario/repo]` por el nombre exacto de tu repositorio. Si la herramienta no puede acceder, no lo hagas público para resolverlo.
+Si ChatGPT no encuentra la carpeta, revisa los permisos y la cuenta de GitHub. No cambies el repositorio a público.
 
-## 4. Pide la personalización
+## 5. Pídele que adapte tu horario
 
-Prepara una tabla con las asignaturas y horas que quieras usar y una lista de fechas del curso. No adjuntes documentos completos con datos personales innecesarios. Puedes usar nombres genéricos mientras pruebas.
+Prepara las clases en una tabla sencilla con día, inicio, fin y asignatura. Añade las fechas de vacaciones y festivos que hayas comprobado. Comparte solo la información necesaria; puedes usar ejemplos inventados para la primera prueba.
 
 ```text
-Trabaja solo en [usuario/repo], mi copia privada.
-Adapta data/schedule.js a la tabla que te paso
-y data/calendar.js a las fechas confirmadas.
-Respeta el formato de los dos archivos y la lógica existente.
-No inventes fechas ni asignaturas.
-Conserva el diseño, la zona horaria, el reposo,
-los atajos y la PWA. No añadas simulación ni blog.
-Comprueba las franjas, los códigos y los periodos de vacaciones.
-Si hay dudas, indícalas antes de hacer cambios.
+Trabaja solo en mi repositorio privado [usuario/repo].
+Cambia data/schedule.js con las clases de mi tabla
+y data/calendar.js con las fechas que te doy.
+No inventes clases, festivos ni vacaciones.
+Mantén el diseño y las funciones del horario.
+No añadas el blog ni la simulación.
+Si solo tienes permiso de lectura, devuelve los dos
+archivos completos. Si tienes escritura, prepara
+los cambios en una rama para que los revise.
 
-Horario: [tabla de clases]
-Calendario: [fechas confirmadas]
+Horario: [pega tu tabla]
+Calendario: [pega las fechas confirmadas]
 ```
 
-![Vista semanal que debes comprobar después de los cambios](capturas/03-semana.png)
+![Captura real de la vista semanal que debes revisar](capturas/03-semana.png)
 
-Puedes pedir que cambie el nombre, el diseño, los atajos o que deje una zona horaria fija. En [Prompts de referencia](IA.md) tienes ejemplos para cada función.
+Para pedir otros cambios (zona fija, diseño o atajos), utiliza [Prompts de referencia](IA.md).
 
-## 5. Guarda los cambios según el acceso
+## 6. Guarda y revisa
 
-Si ChatGPT solo tiene lectura, pídele los archivos completos modificados. Guárdalos en las rutas correspondientes de tu copia local y sube los cambios a tu repositorio privado.
+Si ChatGPT te devuelve código, abre el archivo correspondiente de tu carpeta local, sustituye su contenido y guarda. Después sube el archivo modificado a la misma ruta de tu repositorio privado.
 
-Si utilizas Codex con escritura, pídele que prepare una rama o una propuesta de cambios. Revisa las diferencias, comprueba los datos y prueba la aplicación antes de aceptar la integración en `main`.
+Si estás usando Codex con escritura, revisa la propuesta de cambios antes de incorporarla a `main` (la rama principal). No aceptes cambios que no hayas entendido. Comprueba que solo se han modificado los archivos previstos.
 
-No incluyas tokens ni contraseñas en los prompts. No autorices cambios de visibilidad del repositorio. Si actualizas código o datos, comprueba también la versión de la caché.
+Sigue [Pruebas en local](INSTALACION.md) para comprobar las clases y el calendario. Si cambias archivos, recuerda revisar la versión de caché.
 
-## 6. Publica y comprueba
+## 7. Publica el horario con privacidad
 
-Sigue [Pruebas en local](INSTALACION.md) y después [Publicación privada](VERCEL.md). La integración de GitHub con Vercel es distinta de la conexión de ChatGPT: puedes tener una sin la otra.
+Sigue [Publicación privada](VERCEL.md). La conexión GitHub–Vercel sirve para alojar tu web; la de GitHub–ChatGPT sirve para trabajar con el código. Son conexiones distintas.
 
-Vercel debe proteger el dominio y los archivos de datos con autenticación. Compruébalo antes de subir información real. Guarda el enlace de producción como marcador siguiendo [Acceso rápido desde Chrome](ACCESO_RAPIDO.md).
+Comprueba la protección de Vercel con datos ficticios antes de introducir datos reales. Luego guarda el enlace en [Marcadores de Chrome](ACCESO_RAPIDO.md).
 
-Puedes desconectar GitHub de ChatGPT al terminar desde Configuración → Complementos.
+## Si algo no funciona
+
+Si GitHub no aparece en ChatGPT, puedes utilizar el [método sin conector](CHATGPT_ARCHIVOS.md) sin perder tus archivos. Si el código no se modifica, comprueba si tu herramienta tiene escritura. No envíes contraseñas ni tokens para intentar resolver el problema.
 
 [Elegir otro método](../README.md)

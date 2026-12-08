@@ -8,13 +8,15 @@ Descomprime el ZIP personal y abre la carpeta con tu editor. El archivo `index.h
 
 ## Ejecutar un servidor
 
-Si tienes Python instalado, abre una terminal en esa carpeta y ejecuta:
+Si tienes Python instalado, abre la carpeta en el Explorador de Windows. Haz clic en la barra donde aparece la ruta de la carpeta, escribe `cmd` y pulsa Enter. Se abrirá una ventana de comandos en esa misma carpeta. Escribe este comando y pulsa Enter:
 
 ```bash
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abre `http://localhost:8000` en el navegador. Si has iniciado el servidor en la carpeta correcta, aparecerá directamente el horario. El servidor solo escucha en tu equipo. Pulsa Ctrl + C en la terminal para cerrarlo.
+![Ilustración: terminal abierta y dirección que debes escribir en Chrome](capturas/paso-local.svg)
+
+Abre `http://localhost:8000` en el navegador. Si has iniciado el servidor en la carpeta correcta, aparecerá directamente el horario. El servidor solo escucha en tu equipo. Pulsa Ctrl + C en la terminal para cerrarlo. Si Windows no reconoce python, prueba con `py` en lugar de `python` si tienes el lanzador instalado. Si no tienes Python, puedes abrir index.html para una primera vista, aunque algunas funciones no estarán disponibles.
 
 ![Vista diaria del horario de ejemplo](capturas/02-dia.png)
 

@@ -8,7 +8,13 @@ Este paso es el mismo tanto si editas a mano como si usas ChatGPT. El repositori
 
 Descarga el [ZIP del horario personal](SOLO_HORARIO.md), si todavía no lo tienes. En [GitHub](https://github.com/new), crea un repositorio nuevo con un nombre genérico, como `mi-horario`, y selecciona Private.
 
-Sube los archivos descomprimidos con sus carpetas, no el ZIP como único archivo. El `index.html` debe estar en la raíz del repositorio. No necesitas subir el blog, los tutoriales ni el PDF original del centro. Conserva la licencia MIT.
+![Ilustración: crear un repositorio y elegir Private](capturas/paso-github.svg)
+
+Busca Add file → Upload files, o el enlace de subida del repositorio vacío. Arrastra los archivos descomprimidos con sus carpetas, no el ZIP. Pulsa Commit changes para guardarlos.
+
+![Ilustración: comprobar que index.html está en la raíz](capturas/paso-subir.svg)
+
+El `index.html` debe estar en la raíz del repositorio. No necesitas subir el blog, los tutoriales ni el PDF original del centro. Conserva la licencia MIT.
 
 Te recomiendo empezar con los datos ficticios, configurar la privacidad y comprobarla antes de subir tu horario real.
 
@@ -24,6 +30,8 @@ Entra en [Vercel](https://vercel.com/) y conecta tu cuenta de GitHub. Crea un pr
 | Output Directory | Raíz (`.`) |
 | Production Branch | `main` |
 
+![Ilustración: importar el repositorio y comprobar los ajustes de despliegue](capturas/paso-vercel.svg)
+
 Pulsa Deploy. El dominio abrirá directamente el horario, porque el ZIP ya tiene el `index.html` preparado.
 
 ## 3. Proteger el acceso
@@ -34,6 +42,8 @@ En Vercel, abre tu proyecto y entra en Security → Deployment Protection.
 - Guarda la configuración.
 - No compartas enlaces de acceso ni añadas usuarios que no necesiten ver el horario.
 - Revisa que no existan excepciones públicas o accesos de automatización que omitan la protección.
+
+![Ilustración: seleccionar autenticación para todos los despliegues](capturas/paso-proteccion.svg)
 
 Consulta las condiciones de All Deployments con Vercel Authentication en el [anuncio oficial de Vercel y su captura](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan). Si tu panel no ofrece esa opción, no publiques información personal hasta encontrar una protección que cubra producción.
 

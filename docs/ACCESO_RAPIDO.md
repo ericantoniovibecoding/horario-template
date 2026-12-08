@@ -14,7 +14,7 @@ Pulsa la estrella situada al final de la barra de direcciones. También puedes p
 
 ## 2. Guarda el marcador
 
-Ponle un nombre corto, por ejemplo Mi horario. En la carpeta de destino, elige Barra de marcadores y pulsa Listo o Guardar, según la versión de Chrome.
+En la ventana pequeña que aparece al pulsar la estrella, ponle un nombre corto, por ejemplo Mi horario. En la carpeta de destino, elige Barra de marcadores y pulsa Listo o Guardar, según la versión de Chrome.
 
 ![Ilustración: nombre, carpeta y botón para guardar el marcador](capturas/chrome-02-guardar.svg)
 

@@ -1,81 +1,101 @@
-# Personalizar con ChatGPT sin conector
+# Personaliza el horario con ChatGPT sin conector
 
-No hace falta conectar GitHub para pedir ayuda con el horario. En esta ruta trabajas con archivos de tu ordenador: ChatGPT propone los cambios y tú decides qué guardar.
+Esta es una forma sencilla de usar ChatGPT sin conectar GitHub. Solo le envías el archivo que quieres cambiar, copias el resultado y lo guardas en tu ordenador.
 
-## 1. Descarga y prepara los archivos
+**Qué necesitas:** el ZIP personal, un editor de texto y acceso a ChatGPT. No necesitas GitHub para hacer los cambios en local.
+
+Las imágenes de los pasos son ilustraciones orientativas. Las capturas del horario muestran la demostración real con datos ficticios.
+
+## 1. Descarga la plantilla
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-Descomprime la carpeta y guarda una copia sin modificar. El archivo `index.html` ya es el horario, no la documentación.
+En Descargas, haz clic derecho sobre el ZIP y pulsa Extraer todo. Conserva otra copia de la carpeta antes de modificarla.
 
-Para cambiar las clases, necesitas `data/schedule.js`. Para vacaciones y eventos, `data/calendar.js`. No hace falta enviar todos los archivos de la aplicación para esos cambios.
+![Ilustración: extraer los archivos antes de editarlos](capturas/paso-extraer.svg)
 
-## 2. Adjunta el archivo y pide el cambio
+Dentro de la carpeta `data` hay dos archivos importantes: `schedule.js` contiene las clases y `calendar.js` las fechas. No tienes que enviar todo el proyecto para cambiar las asignaturas.
 
-Abre ChatGPT y utiliza la opción de adjuntar archivos, si está disponible. Si no admite el archivo JavaScript, copia su contenido en el mensaje y señala su nombre y ruta.
+![Ilustración: encontrar schedule.js y calendar.js en la carpeta data](capturas/paso-carpeta.svg)
 
-Para empezar con las asignaturas, adjunta `data/schedule.js` y añade una tabla de clases.
+## 2. Envía el archivo de las clases
+
+Abre un chat nuevo. Si aparece el botón + o el icono para adjuntar archivos, pulsa y selecciona `data/schedule.js`. Si no acepta archivos JavaScript, abre el archivo con un editor, copia su contenido y pégalo en el chat indicando su ruta.
+
+![Ilustración: adjuntar schedule.js y escribir una petición en ChatGPT](capturas/paso-adjuntar.svg)
+
+Copia este mensaje y añade una tabla de clases debajo. Puedes empezar con datos inventados para comprobar cómo funciona.
 
 ```text
-Te adjunto data/schedule.js de una plantilla de horario.
-Sustituye las asignaturas y las franjas por las de mi tabla.
-Mantén subjects, slots, activeDays y timezone.
+Te envío data/schedule.js de una plantilla de horario.
+Cambia las asignaturas y horas por las de mi tabla.
+Mantén el formato del archivo y las funciones existentes.
 Usa REC para el recreo y null cuando no haya clase.
-No cambies otros archivos ni inventes datos.
-Devuelve el archivo completo, listo para sustituir al original.
+No inventes datos ni cambies otros archivos.
+Devuélveme el archivo completo.
 
 Mi tabla:
-[días, horas y asignaturas]
+[día | hora de inicio | hora de fin | asignatura]
 ```
 
-![Ejemplo del horario semanal](capturas/03-semana.png)
+No envíes nombres de alumnos, identificadores, direcciones ni archivos con información privada innecesaria.
 
-Para el calendario, adjunta `data/calendar.js` y las fechas confirmadas:
+## 3. Guarda el resultado
+
+Si ChatGPT te ofrece un archivo, revisa su contenido antes de utilizarlo. Si te devuelve un bloque de código, pulsa Copiar en ese bloque. Abre el archivo original `data/schedule.js` en tu editor. Pulsa Ctrl + A para seleccionar todo el contenido, Ctrl + V para pegar el nuevo código y Ctrl + S para guardar.
+
+![Ilustración: sustituir el contenido del archivo correcto y guardarlo](capturas/paso-guardar.svg)
+
+No pegues la explicación de ChatGPT dentro del archivo. Si lo descargas en vez de copiarlo, asegúrate de reemplazar el archivo original y de que no tenga una extensión añadida como `schedule.js.txt`.
+
+![Captura real del horario semanal de ejemplo](capturas/03-semana.png)
+
+## 4. Haz lo mismo con el calendario
+
+Adjunta ahora `data/calendar.js` y una lista de fechas confirmadas. Puedes copiar este mensaje.
 
 ```text
-Adapta data/calendar.js a estas fechas.
-Mantén sourceStart, sourceEnd, courseStart y courseEnd.
-Registra vacaciones en breaks, festivos en holidays
-y eventos en events. No inventes fechas ni días libres.
-Devuelve el archivo completo.
+Te envío data/calendar.js.
+Adáptalo al inicio y fin de curso, las vacaciones,
+los festivos y los eventos que te indico.
+Conserva el formato de fechas AAAA-MM-DD.
+No inventes fechas ni suspendas clases por un evento
+si no te lo he indicado. Devuelve el archivo completo.
 
-Fechas: [lista de fechas confirmadas]
+Fechas: [pega las fechas confirmadas]
 ```
 
-![Ejemplo del calendario y la cuenta atrás de vacaciones](capturas/04-vacaciones.png)
+Guarda la respuesta en `data/calendar.js`, siguiendo el paso anterior.
 
-Evita enviar nombres de alumnos, identificadores, direcciones o documentos con información que no haga falta. Puedes utilizar datos ficticios para probar la aplicación y añadir los reales tú después.
+![Captura real del calendario de la demostración](capturas/04-vacaciones.png)
 
-## 3. Cambia las funciones que necesites
+## 5. Pide otras personalizaciones
 
-| Qué quieres hacer | Qué debes adjuntar |
+Si quieres modificar una función, envía los archivos que corresponden. Esta tabla indica cuáles.
+
+| Qué quieres hacer | Qué debes enviar |
 | --- | --- |
-| Fijar una zona y quitar el selector | `data/schedule.js`, `src/timezone.js`, `index.html`, `calendar.html` |
-| Cambiar el diseño | HTML correspondientes y `assets/css/styles.css` |
-| Añadir atajos | `src/app.js`, `src/calendar.js`, `src/rest.js` y HTML correspondientes |
-| Cambiar el reposo | `src/app.js`, `src/rest.js`, `index.html` y CSS si cambia el diseño |
+| Quitar el selector y fijar una zona horaria | `data/schedule.js`, `src/timezone.js`, `index.html`, `calendar.html` |
+| Cambiar colores | `assets/css/styles.css` |
+| Cambiar el título | `index.html`, `calendar.html`, `pwa/manifest.webmanifest` |
+| Cambiar los atajos | `src/app.js`, `src/calendar.js`, `src/rest.js` y los HTML afectados |
+| Cambiar el reposo | `src/app.js`, `src/rest.js`, `index.html`, CSS si cambia el diseño |
 | Actualizar la caché | `sw.js`, los dos HTML y la lista de archivos modificados |
 
-Consulta [Prompts de referencia](IA.md) para copiar el mensaje que corresponda. Si necesitas modificar varias funciones, hazlo de una en una.
+En [Prompts de referencia](IA.md) puedes copiar el mensaje de cada función.
 
-## 4. Guarda el código devuelto
+## 6. Abre y comprueba el horario
 
-Si ChatGPT te devuelve un archivo completo, comprueba que su nombre corresponde al original. Abre tu archivo con un editor, reemplaza su contenido y guárdalo. No pegues la explicación ni los delimitadores de Markdown del bloque de código dentro del archivo.
+Para una primera vista, haz doble clic en `index.html`. Para probarlo correctamente sigue [Pruebas en local](INSTALACION.md), que explica cómo abrirlo con un servidor local.
 
-Por ejemplo, guarda las nuevas asignaturas en `data/schedule.js`, no en `index.html`. Comprueba que no se ha creado una extensión como `schedule.js.txt`.
+![Ilustración: abrir la dirección local en Chrome](capturas/paso-local.svg)
 
-Cuando el cambio afecte a varios archivos, pide que indique la ruta de cada uno. Conserva la copia de seguridad por si necesitas volver atrás.
+Comprueba las clases de lunes a viernes, el calendario y la hora. Si algo falla, vuelve a la copia original del archivo que modificaste. Pide a ChatGPT que revise el archivo y el error concreto, sin enviar datos innecesarios.
 
-## 5. Comprueba el resultado
+## 7. Si quieres tenerlo en Internet
 
-Abre el horario siguiendo [Pruebas en local](INSTALACION.md). Si algo no funciona, adjunta solo los archivos afectados y el error de la consola del navegador, eliminando datos privados de la captura.
+No necesitas conectar GitHub a ChatGPT para publicar tu horario. Puedes subir tú los archivos a un repositorio privado y seguir [Publicación privada](VERCEL.md). Usa datos ficticios hasta comprobar la autenticación.
 
-No des por hecho que la IA ha ejecutado la web: revisa las asignaturas, el calendario y las funciones en tu navegador.
-
-## 6. Publica si lo necesitas
-
-No utilizar el conector de ChatGPT no impide publicar el horario. Puedes subir tú los archivos a un repositorio privado de GitHub e importarlo en Vercel siguiendo [Publicación privada](VERCEL.md).
-
-Configura la autenticación y comprueba el acceso desde una ventana privada antes de incorporar datos reales. Después, usa [Acceso rápido desde Chrome](ACCESO_RAPIDO.md).
+Después podrás abrirlo directamente desde un [marcador de Chrome](ACCESO_RAPIDO.md).
 
 [Elegir otro método](../README.md)

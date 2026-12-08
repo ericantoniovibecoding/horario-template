@@ -6,7 +6,13 @@ El ZIP personal contiene la aplicación, sin el blog ni los tutoriales. Descárg
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-Descomprime el ZIP en una carpeta nueva. El horario será la página principal y el calendario se abrirá en otra pestaña. No incluye la documentación de esta web.
+En Windows, abre Descargas, haz clic derecho en el ZIP y selecciona Extraer todo → Extraer. Abre la carpeta nueva. No necesitas abrir ningún archivo dentro del ZIP comprimido.
+
+![Ilustración: extraer el ZIP desde el Explorador de Windows](capturas/paso-extraer.svg)
+
+![Ilustración: los archivos de configuración dentro de data](capturas/paso-carpeta.svg)
+
+El horario será la página principal y el calendario se abrirá en otra pestaña. No incluye la documentación de esta web.
 
 Si ya tienes una copia, no hace falta volver a descargarla. Edita sus archivos `data/schedule.js` y `data/calendar.js`. Puedes consultar los ejemplos originales de [horario](../data/schedule.js) y [calendario](../data/calendar.js) sin sustituir tus datos por ellos.
 

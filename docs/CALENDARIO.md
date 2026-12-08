@@ -4,6 +4,10 @@ Abre `data/calendar.js` de tu copia personal y sustituye las fechas del [ejemplo
 
 ## 1. Fechas del curso
 
+Abre la carpeta data y el archivo calendar.js. Busca las fechas que se muestran en este ejemplo. Cambia solo los textos entre comillas y guarda con Ctrl + S.
+
+![Ilustración: dónde encontrar las fechas y las vacaciones](capturas/paso-calendario.svg)
+
 ```js
 sourceStart: "2026-09-01",
 sourceEnd: "2027-07-31",

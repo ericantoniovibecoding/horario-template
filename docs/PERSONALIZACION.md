@@ -4,6 +4,8 @@ Puedes adaptar el nombre, los colores y la zona horaria sin cambiar la lógica d
 
 ## 1. Zona horaria
 
+Para empezar, abre data/schedule.js y busca timezone con Ctrl + F. No tienes que modificar nada más si solo quieres cambiar la zona inicial.
+
 En `data/schedule.js`, deja `timezone: "auto"` para utilizar la zona configurada en el navegador. No se solicita acceso al GPS.
 
 ```js
