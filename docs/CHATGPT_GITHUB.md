@@ -52,6 +52,10 @@ Si no aparece el conector, revisa [la ayuda oficial de OpenAI](https://help.open
 
 Cuando ChatGPT haya encontrado el proyecto, ya puedes explicarle cómo quieres tu horario. No necesitas adjuntar otra vez los archivos que puede leer. Empieza con un cambio sencillo y comprueba el resultado antes de pedir otro.
 
+Antes de enviar el mensaje, adjunta dos fotos legibles: una de tu horario semanal, donde se vean los días, horas y asignaturas, y otra de tu calendario completo del centro, con todos los meses, festivos, vacaciones y la leyenda de colores. Si tiene varias páginas, adjunta todas las necesarias. Oculta nombres, identificadores, nombre del centro y otros datos que no hagan falta para configurar las clases y fechas. Si no puedes adjuntar las fotos, escribe los datos.
+
+![Ejemplo: adjunta la foto del horario y la del calendario completo antes de enviar el mensaje](capturas/ui-chat-fotos.svg)
+
 ```text
 Trabaja únicamente en mi repositorio privado [usuario/repo].
 Quiero adaptar las clases y el calendario a mis datos.
@@ -59,8 +63,14 @@ Mantén el diseño y las funciones originales.
 No añadas simulación ni documentación.
 No inventes fechas ni asignaturas.
 
-Estos son los cambios que quiero:
-[explica tus clases, fechas y preferencias]
+Mi horario: (Enviar foto de tu horario)
+Mi calendario: (Enviar foto de tu calendario completo del centro)
+Otras preferencias: [nombre, diseño, zona horaria o atajos]
+
+Lee las fotos para configurar data/schedule.js y data/calendar.js.
+Respeta los días, horas, asignaturas y fechas señalados.
+Revisa la leyenda del calendario. No inventes días libres.
+Si una fecha o asignatura no se lee bien, pregúntame.
 
 Si tienes escritura, prepara los cambios en una rama.
 Si solo puedes leer, devuélveme los archivos completos.

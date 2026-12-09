@@ -8,8 +8,8 @@ Un prompt es simplemente el mensaje que escribes para explicar a ChatGPT lo que 
 
 | Cambio | Archivos que necesita la IA |
 | --- | --- |
-| Asignaturas y horas | `data/schedule.js` |
-| Vacaciones y eventos | `data/calendar.js` |
+| Asignaturas y horas | `data/schedule.js` y foto del horario |
+| Vacaciones y eventos | `data/calendar.js` y foto del calendario completo del centro |
 | Zona horaria | `data/schedule.js`, `src/timezone.js`; `index.html` y `calendar.html` si quieres quitar el selector |
 | Nombre o diseño | `index.html`, `calendar.html`, `assets/css/styles.css`, manifiesto si cambia el nombre |
 | Atajos | `src/app.js`, `src/calendar.js`, `src/rest.js` y HTML correspondiente |
@@ -18,14 +18,15 @@ Un prompt es simplemente el mensaje que escribes para explicar a ChatGPT lo que 
 
 Usa los nombres de tu copia. El ZIP personal tiene `index.html`; la demostración pública tiene `demo.html`.
 
-Puedes añadir una tabla de clases escrita por ti, una captura recortada del horario o las fechas del calendario del centro. Elimina nombres de alumnos, identificadores, direcciones y cualquier dato innecesario. No envíes credenciales, tokens ni claves.
+Antes de enviar el mensaje, adjunta dos fotos legibles: una de tu horario semanal, donde se vean los días, horas y asignaturas, y otra de tu calendario completo del centro, con todos los meses, festivos, vacaciones y la leyenda de colores. Si tiene varias páginas, adjunta todas las necesarias. Oculta nombres, identificadores, nombre del centro y otros datos que no hagan falta para configurar las clases y fechas. Si no puedes adjuntar las fotos, escribe los datos. No envíes credenciales, tokens ni claves.
 
 ## 2. Cambiar las clases
 
-Adjunta `data/schedule.js` y escribe tu horario debajo de este prompt.
+Adjunta `data/schedule.js` (o indica su ruta si usas GitHub) y una foto legible del horario. Si no puedes enviar imágenes, escribe una tabla con las clases.
 
 ```text
-Adapta data/schedule.js a la tabla que te paso.
+Adapta data/schedule.js a la foto de mi horario.
+Lee todos los días, horas y asignaturas.
 Conserva subjects, slots, activeDays y timezone.
 Usa un código por asignatura, horas de 24 horas y REC
 para el recreo. Deja null en las franjas sin clase.
@@ -34,27 +35,30 @@ No cambies los demás archivos. Devuelve el archivo completo.
 Si un dato no está claro, pregúntame antes de inventarlo.
 
 Mi horario:
-[pegar tabla con días, horas y asignaturas]
+(Enviar foto de tu horario)
 ```
 
 ![Vista semanal para comprobar las asignaturas](capturas/03-semana.png)
 
 ## 3. Adaptar el calendario
 
-Adjunta `data/calendar.js` y las fechas del calendario oficial, sin datos personales.
+Adjunta `data/calendar.js` (o indica su ruta si usas GitHub) y una foto del calendario completo del centro. Deben verse todos los meses y la leyenda; incluye las demás páginas si las hay. Oculta los datos que identifiquen al centro o a otras personas.
 
 ```text
-Actualiza data/calendar.js usando solo las fechas que te paso.
+Actualiza data/calendar.js con las fechas de la foto.
+Revisa todos los meses y la leyenda de colores.
+Usa solo las fechas confirmadas.
 Define sourceStart, sourceEnd, courseStart y courseEnd.
 Registra vacaciones en breaks, festivos en holidays
 y eventos académicos en events.
 No inventes fechas ni suspendas clases por un evento
 si el documento no lo indica.
-Mantén el formato AAAA-MM-DD. Señala cualquier duda.
+Mantén el formato AAAA-MM-DD. Si una fecha o color
+no se distingue bien, pregúntame antes de inventarlo.
 Devuelve el archivo completo sin modificar el motor.
 
 Fechas:
-[pegar fechas confirmadas]
+(Enviar foto de tu calendario completo del centro)
 ```
 
 ![Detalle de las vacaciones en el calendario](capturas/04-vacaciones.png)

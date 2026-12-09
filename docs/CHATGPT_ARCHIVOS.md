@@ -30,7 +30,13 @@ Si no acepta el ZIP o no puede abrirlo, extráelo y adjunta los archivos necesar
 
 ## 3. Dile cómo quieres tu horario
 
-Escribe lo que quieres cambiar con tus propias palabras. Puedes usar este mensaje para empezar. Si la IA necesita más información, pídele que te pregunte antes de inventarla.
+Además del ZIP que has enviado en el paso anterior, prepara las fotos para que ChatGPT pueda adaptar el horario a tus datos.
+
+Antes de enviar el mensaje, adjunta dos fotos legibles: una de tu horario semanal, donde se vean los días, horas y asignaturas, y otra de tu calendario completo del centro, con todos los meses, festivos, vacaciones y la leyenda de colores. Si tiene varias páginas, adjunta todas las necesarias. Oculta nombres, identificadores, nombre del centro y otros datos que no hagan falta para configurar las clases y fechas. Si no puedes adjuntar las fotos, escribe los datos.
+
+![Ejemplo: adjunta la foto del horario y la del calendario completo antes de enviar el mensaje](capturas/ui-chat-fotos.svg)
+
+Copia este mensaje y adjunta las fotos antes de enviarlo.
 
 ```text
 Te envío el ZIP de una plantilla de horario escolar.
@@ -40,12 +46,16 @@ ni el modo simulación.
 
 Quiero cambiar:
 - Nombre: [nombre que quieras]
-- Asignaturas y horas: [tabla de clases]
-- Calendario: [fechas confirmadas]
+- Asignaturas y horas: (Enviar foto de tu horario)
+- Calendario: (Enviar foto de tu calendario completo del centro)
 - Zona horaria: [tu zona o automática]
 - Otros cambios: [diseño, botones o atajos]
 
-No inventes datos. Conserva las carpetas y las rutas.
+Lee las fotos y respeta los días, horas y asignaturas.
+Revisa todos los meses y la leyenda del calendario.
+Usa solo las fechas confirmadas. Si algo no se lee,
+pregúntame antes de inventar datos.
+Conserva las carpetas y las rutas.
 Si puedes crear archivos, devuélveme un ZIP completo
 con los cambios y explica cómo abrirlo.
 Si no, devuelve los archivos modificados completos.
@@ -69,7 +79,7 @@ Haz doble clic en index.html dentro de la carpeta extraída.
 
 ![Abre index.html en la carpeta nueva, no dentro del ZIP](capturas/ui-chat-abrir.svg)
 
- Pulsa Semana para comprobar todas las clases. Después abre Calendario y revisa las fechas de vacaciones o festivos.
+Pulsa Semana para comprobar todas las clases. Después abre Calendario y revisa las fechas de vacaciones o festivos.
 
 ![Captura real: vista semanal de ejemplo](capturas/03-semana.png)
 
@@ -91,6 +101,6 @@ Comprueba la autenticación con datos de ejemplo antes de subir los reales.
 
 ![Ejemplo de protección de todos los despliegues en Vercel](capturas/ui-vercel-privacidad.svg)
 
- Una vez publicado, [guárdalo en los marcadores de Chrome](ACCESO_RAPIDO.md).
+Una vez publicado, [guárdalo en los marcadores de Chrome](ACCESO_RAPIDO.md).
 
 [Elegir otro método](../README.md)
