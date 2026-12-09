@@ -67,9 +67,10 @@ def check_preview_animation(browser, url):
                         fixed:fixed.every((el,i)=>rect(el).every((v,j)=>Math.abs(v-baseline[i][j])<.1)),
                         fits:document.documentElement.scrollWidth<=window.innerWidth});
                 }
-                return {running, styles, onlyImages, samples};
+                return {running, styles, onlyImages, samples, targets:targets.map(el=>el?.outerHTML?.slice(0,200)), viewport:window.innerWidth, scrollWidth:document.documentElement.scrollWidth};
             }""")
             assert result["running"] and result["onlyImages"], result
+            assert result["viewport"] <= width and result["scrollWidth"] <= width, result
             assert result["styles"] == [
                 ["home-preview-float", "5.6s", "0s", "ease-in-out"],
                 ["home-preview-float", "5.6s", "-2s", "ease-in-out"]

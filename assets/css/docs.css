@@ -1298,6 +1298,7 @@ body:not(.view-home) .step-content> :is(p,ul,ol):last-child{margin-bottom:0}
 .view-home .home-dashboard :is(.home-copy,.home-art,.route-card,.terminal-window,.terminal-cursor,.identity-cursor){
  animation:none;
 }
+.view-home .topbar .identity-cursor{animation:none;opacity:1}
 .view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"]){
  /* Espacio para el giro, el desplazamiento y el halo dentro del marco fijo. */
  box-sizing:border-box;
