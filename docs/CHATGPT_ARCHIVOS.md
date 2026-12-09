@@ -2,7 +2,9 @@
 
 Este método es para quien quiere enviar la plantilla completa a ChatGPT y pedirle que la adapte. No necesitas conectar GitHub ni saber editar código para empezar.
 
-**Qué necesitas:** el ZIP personal y una cuenta de ChatGPT. Puedes probar con el plan gratuito. Si vas a hacer muchos cambios, un plan como Plus puede ser más cómodo por sus límites de uso más altos, aunque no es ilimitado ni obligatorio.
+**Qué necesitas:** el ZIP personal y una cuenta de ChatGPT. Puedes probar con el plan gratuito.
+
+Si vas a hacer muchos cambios, un plan como Plus puede ser más cómodo por sus límites de uso más altos, aunque no es ilimitado ni obligatorio.
 
 Si llegas al límite gratuito, guarda los archivos que ya tienes y continúa cuando se restablezca el acceso. También puedes hacer los cambios en pequeñas partes o seguir el tutorial manual. No necesitas pagar para usar el horario una vez descargado.
 
@@ -33,7 +35,9 @@ Si no acepta el ZIP o no puede abrirlo, extráelo y adjunta los archivos necesar
 
 Además del ZIP que has enviado en el paso anterior, prepara las fotos para que ChatGPT pueda adaptar el horario a tus datos.
 
-Antes de enviar el mensaje, adjunta dos fotos legibles: una de tu horario semanal, donde se vean los días, horas y asignaturas, y otra de tu calendario completo del centro, con todos los meses, festivos, vacaciones y la leyenda de colores. Si tiene varias páginas, adjunta todas las necesarias. Oculta nombres, identificadores, nombre del centro y otros datos que no hagan falta para configurar las clases y fechas. Si no puedes adjuntar las fotos, escribe los datos.
+Antes de enviar el mensaje, adjunta dos fotos legibles: una de tu horario semanal, donde se vean los días, horas y asignaturas, y otra de tu calendario completo del centro, con todos los meses, festivos, vacaciones y la leyenda de colores. Si tiene varias páginas, adjunta todas las necesarias.
+
+Oculta nombres, identificadores, nombre del centro y otros datos que no hagan falta para configurar las clases y fechas. Si no puedes adjuntar las fotos, escribe los datos.
 
 ![Ejemplo: adjunta la foto del horario y la del calendario completo antes de enviar el mensaje](capturas/ui-chat-fotos.svg)
 

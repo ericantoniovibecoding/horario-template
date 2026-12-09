@@ -38,21 +38,28 @@ function stepHref(page,route,routeStep,step=1){
  if(routes.includes(page)||!route)return '#'+page.id+(step>1?'~'+step:'');
  return '#'+page.id+'~'+route.id+'~'+routeStep+(step>1?'~'+step:'');
 }
+function introModel(intro){
+ const heading=intro.match(/<h1>[\s\S]*?<\/h1>/)?.[0]||'';
+ const rest=intro.replace(heading,'').trim();
+ const requirements=rest.match(/<p><strong>Qué necesitas:<\/strong>[\s\S]*?<\/p>/)?.[0]||'';
+ const description=rest.replace(requirements,'').trim();
+ return {heading,requirements,description};
+}
 function stepModel(html,requested){
  const {intro,steps}=splitSteps(html);
  if(!steps.length)return {intro,steps:[{id:'paso-1',title:'Información',body:''}],step:1,total:1};
  return {intro,steps,step:Math.max(1,Math.min(steps.length,requested)),total:steps.length};
 }
-if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel};
+if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel,introModel};
 if(typeof document!=='undefined'){
- const $=id=>document.getElementById(id);let request=0;const sidebar=$('sidebar'),toggle=$('nav-toggle');
+ const $=id=>document.getElementById(id);let request=0;let previousProgress=null;const sidebar=$('sidebar'),toggle=$('nav-toggle');
  function closeMenu(){sidebar.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
  toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-22',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-23',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -90,7 +97,7 @@ if(typeof document!=='undefined'){
   body.setAttribute('aria-busy',String(!!guide));
   $('crumb').textContent=guide?.title||'Inicio';document.title=(guide?.title||'Documentación')+' · Horario Template';closeMenu();
   window.scrollTo(0,0);
-  if(!guide){body.replaceChildren();return;}
+  if(!guide){body.replaceChildren();previousProgress=null;return;}
   const isRoute=routes.includes(guide);
   const back=route&&!isRoute?stepHref(route,route,routeStep,routeStep):'#inicio';
   $('back-method').href=back;
@@ -106,14 +113,21 @@ if(typeof document!=='undefined'){
    const href=n=>stepHref(guide,route,parentStep,n);
    if(requested!==step)history.replaceState(null,'',href(step));
    $('article-number').textContent='PASO '+step+' DE '+total;
-   const heading=intro.match(/<h1>[\s\S]*?<\/h1>/)?.[0]||'';
-   body.innerHTML='<div class="route-intro">'+(step===1?intro:heading)+'</div><div class="tutorial-progress"><div class="progress-label"><span>Paso '+step+' de '+total+'</span><span>'+Math.round(step/total*100)+'%</span></div><progress max="'+total+'" value="'+step+'" aria-label="Posición en el tutorial"></progress></div><section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><h2>'+selected.title+'</h2><div class="step-content">'+selected.body+'</div></section>';
+   const {heading,requirements,description}=introModel(intro);
+   const percent=step/total*100;
+   const from=previousProgress?.id===guide.id?previousProgress.percent:0;
+   previousProgress={id:guide.id,percent};
+   const progress='<div class="tutorial-progress"><div class="progress-label"><span>Paso '+step+' de '+total+'</span><span>'+Math.round(percent)+'%</span></div><div class="progress-track" role="progressbar" aria-label="Posición en el tutorial" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+step+'"><span class="progress-fill" style="--progress-from:'+from+'%;--progress-to:'+percent+'%"></span></div></div>';
+   const introPanel=step===1&&(description||requirements)?'<details class="intro-panel"><summary>Antes de empezar <span>Información y requisitos</span></summary><div class="intro-content">'+(requirements?'<section class="requirements"><h2>Requisitos</h2>'+requirements+'</section>':'')+(description?'<section class="intro-description"><h2>Sobre este tutorial</h2>'+description+'</section>':'')+'</div></details>':'';
+   body.innerHTML='<header class="reader-heading"><div class="reader-kicker">DOCUMENTACIÓN / GUÍA PASO A PASO</div>'+ (heading||'<h1>'+guide.title+'</h1>')+progress+'</header>'+introPanel+'<section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(step).padStart(2,'0')+'</span><h2>'+selected.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+selected.body+'</div></section>';
    const label=document.createElement('p');label.className='nav-label';label.textContent='PASOS · '+guide.title;menu.append(label);
    const list=document.createElement('ol');list.className='step-indicators';
    steps.forEach((s,i)=>{
     const li=document.createElement('li');
     const plain=document.createElement('span');plain.innerHTML=s.title;
-    li.textContent=plain.textContent||('Paso '+(i+1));
+    const number=document.createElement('span');number.className='step-index';number.textContent=String(i+1).padStart(2,'0');
+    const name=document.createElement('span');name.className='step-name';name.textContent=(plain.textContent||('Paso '+(i+1))).replace(/^\d+\.\s*/,'');
+    li.append(number,name);
     if(i===step-1){li.className='current';li.setAttribute('aria-current','step');}
     else if(i<step-1)li.className='visited';
     list.append(li);
@@ -133,6 +147,7 @@ if(typeof document!=='undefined'){
    });
    if(step>1)nav.append(makeLink('← Anterior',href(step-1),'step-prev'));
    else nav.append(makeLink(route&&!isRoute?'← Volver a mi paso':'← Cambiar método',back,'step-prev'));
+   const position=document.createElement('span');position.className='nav-position';position.textContent=step+' / '+total;nav.append(position);
    if(step<total)nav.append(makeLink('Siguiente →',href(step+1),'step-next'));
    else nav.append(makeLink(route&&!isRoute?'Volver a mi paso →':'Finalizar →',back,'step-next'));
   }catch{if(current!==request)return;body.setAttribute('aria-busy','false');body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';nav.append(makeLink('← Volver',back,'step-prev'));}

@@ -1,10 +1,14 @@
 # Con conector: ChatGPT y GitHub
 
-Con este método, tu horario se queda guardado en un repositorio privado de GitHub. Si utilizas una herramienta de ChatGPT con permiso para escribir en GitHub, puedes pedirle que modifique los archivos directamente en tu repositorio, sin descargarlos ni subirlos cada vez. Es especialmente cómodo para hacer ajustes durante el curso.
+Con este método, tu horario se queda guardado en un repositorio privado de GitHub. Si utilizas una herramienta de ChatGPT con permiso para escribir en GitHub, puedes pedirle que modifique los archivos directamente en tu repositorio, sin descargarlos ni subirlos cada vez.
+
+Es especialmente cómodo para hacer ajustes durante el curso.
 
 La conexión normal de GitHub en ChatGPT permite consultar archivos. Para editarlos y guardar cambios directamente, utiliza Codex u otra integración que realmente tenga permisos de escritura. Puedes comprobarlo en el paso 3.
 
-**Qué necesitas:** una cuenta de GitHub, el ZIP personal y acceso a la conexión de GitHub en ChatGPT. Para modificar el repositorio directamente, necesitas además una experiencia con escritura habilitada. Recomiendo ChatGPT Plus si vas a trabajar con el código con frecuencia. La disponibilidad del conector depende del plan y de la experiencia que uses; compruébala antes de pagar. Los planes de pago también tienen límites.
+**Qué necesitas:** una cuenta de GitHub, el ZIP personal y acceso a la conexión de GitHub en ChatGPT. Para modificar el repositorio directamente, necesitas además una experiencia con escritura habilitada.
+
+Recomiendo ChatGPT Plus si vas a trabajar con el código con frecuencia. La disponibilidad del conector depende del plan y de la experiencia que uses; compruébala antes de pagar. Los planes de pago también tienen límites.
 
 Las imágenes de GitHub, ChatGPT y Vercel son ilustraciones de las pantallas, con datos ficticios. Los nombres y la posición de los botones pueden variar. Las capturas del horario sí son de la demostración real.
 
@@ -68,7 +72,9 @@ Cuando tu herramienta tenga acceso de escritura al repositorio, basta con explic
 
 Indica siempre el nombre de tu repositorio privado. Pide primero los cambios en una rama de trabajo (una copia de la versión principal) para poder revisarlos antes de publicarlos. Si ya tienes un cambio aprobado, puedes pedir que lo incorpore a la rama principal.
 
-Antes de enviar el mensaje, adjunta dos fotos legibles: una de tu horario semanal, donde se vean los días, horas y asignaturas, y otra de tu calendario completo del centro, con todos los meses, festivos, vacaciones y la leyenda de colores. Si tiene varias páginas, adjunta todas las necesarias. Oculta nombres, identificadores, nombre del centro y otros datos que no hagan falta para configurar las clases y fechas. Si no puedes adjuntar las fotos, escribe los datos.
+Antes de enviar el mensaje, adjunta dos fotos legibles: una de tu horario semanal, donde se vean los días, horas y asignaturas, y otra de tu calendario completo del centro, con todos los meses, festivos, vacaciones y la leyenda de colores. Si tiene varias páginas, adjunta todas las necesarias.
+
+Oculta nombres, identificadores, nombre del centro y otros datos que no hagan falta para configurar las clases y fechas. Si no puedes adjuntar las fotos, escribe los datos.
 
 ![Ejemplo: adjunta la foto del horario y la del calendario completo antes de enviar el mensaje](capturas/ui-chat-fotos.svg)
 
