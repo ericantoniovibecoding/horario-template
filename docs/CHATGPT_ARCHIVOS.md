@@ -1,129 +1,151 @@
-# Sin conector: ChatGPT y archivos
+# ChatGPT sin GitHub
 
-Este método es para quien quiere enviar la plantilla completa a ChatGPT y pedirle que la adapte. No necesitas conectar GitHub ni saber editar código para empezar.
+Dificultad: Intermedia. Envía la plantilla a ChatGPT y guarda el resultado en tu ordenador. No necesitas una cuenta de GitHub.
 
-**Qué necesitas:** el ZIP personal y una cuenta de ChatGPT. Puedes probar con el plan gratuito.
+**Qué necesitas:** ChatGPT con carga de archivos disponible, un navegador y, preferiblemente, un ordenador. La creación y descarga de ZIP depende de las herramientas disponibles en tu cuenta.
 
-Si vas a hacer muchos cambios, un plan como Plus puede ser más cómodo por sus límites de uso más altos, aunque no es ilimitado ni obligatorio.
-
-Si llegas al límite gratuito, guarda los archivos que ya tienes y continúa cuando se restablezca el acceso. También puedes hacer los cambios en pequeñas partes o seguir el tutorial manual. No necesitas pagar para usar el horario una vez descargado.
-
-Las imágenes de GitHub, ChatGPT y Vercel son ilustraciones de las pantallas, con datos ficticios. Los nombres y la posición de los botones pueden variar. Las capturas del horario sí son de la demostración real.
-
-Si quieres conocer primero la plantilla y las fotos que debes preparar, consulta la [guía general de personalización](GUIA_CHATGPT.md).
-## 1. Descarga el ZIP personal
+## 1. Descarga la plantilla
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-Guárdalo en Descargas y conserva el original. El ZIP es una carpeta comprimida que contiene el horario, el calendario y sus funciones. No es necesario extraerlo antes de intentar enviárselo a ChatGPT. Si quieres conocer la aplicación, puedes extraer una copia y abrir `index.html`.
+Un ZIP es una carpeta comprimida con todos los archivos de la aplicación. Guárdalo en Descargas. No borres el original: será tu copia de seguridad.
 
-![Vista diaria de la demostración que sirve de referencia](capturas/02-dia.png)
+![Captura real: así se ve el horario de ejemplo](capturas/02-dia.png)
 
-## 2. Envía el ZIP a ChatGPT
+El ZIP ya incluye horario, calendario y diseño. No incluye documentación ni simulación.
 
-Abre un chat nuevo en ChatGPT. Pulsa el botón + o la opción de adjuntar archivos que aparezca junto al cuadro de texto. En la ventana de selección, entra en Descargas y elige `horario-personal.zip`. Si tu modalidad admite el ZIP, pide primero que lo abra y compruebe su contenido.
+## 2. Adjunta el ZIP a ChatGPT
 
-![Ejemplo del cuadro de ChatGPT con horario-personal.zip adjunto](capturas/ui-chat-zip.svg)
-
-Antes de pedir cambios, puedes escribir: «Revisa esta plantilla y dime si puedes leer sus archivos». Así sabrás si ChatGPT tiene acceso al proyecto completo.
-
-Si no acepta el ZIP o no puede abrirlo, extráelo y adjunta los archivos necesarios. Para clases y fechas bastan data/schedule.js y data/calendar.js. Si tampoco acepta esos archivos, puedes pegar su código indicando la ruta. No hace falta enviar documentos personales completos.
-
-![Si no se admite el ZIP, selecciona los archivos schedule.js y calendar.js](capturas/ui-chat-archivos.svg)
-
-## 3. Personaliza el horario con un mensaje
-
-Además del ZIP que has enviado en el paso anterior, prepara las fotos para que ChatGPT pueda adaptar el horario a tus datos.
-
-Antes de enviar el mensaje, adjunta dos fotos legibles: una de tu horario semanal, donde se vean los días, horas y asignaturas, y otra de tu calendario completo del centro, con todos los meses, festivos, vacaciones y la leyenda de colores. Si tiene varias páginas, adjunta todas las necesarias.
-
-Oculta nombres, identificadores, nombre del centro y otros datos que no hagan falta para configurar las clases y fechas. Si no puedes adjuntar las fotos, escribe los datos.
-
-![Ejemplo: adjunta la foto del horario y la del calendario completo antes de enviar el mensaje](capturas/ui-chat-fotos.svg)
-
-Copia este mensaje y adjunta las fotos antes de enviarlo.
+- Abre una conversación nueva.
+- Pulsa + o la opción de adjuntar archivos junto al cuadro de texto.
+- Selecciona horario-personal.zip en Descargas.
+- Copia este mensaje y envíalo.
 
 ```text
-Te envío el ZIP de una plantilla de horario escolar.
-Revisa los archivos y personaliza el horario a mi gusto.
-Mantén las funciones que ya tiene y no añadas el blog
-ni el modo simulación.
-
-Quiero cambiar:
-- Nombre: [nombre que quieras]
-- Asignaturas y horas: (Enviar foto de tu horario)
-- Calendario: (Enviar foto de tu calendario completo del centro)
-- Zona horaria: [tu zona o automática]
-- Otros cambios: [diseño, botones o atajos]
-
-Lee las fotos y respeta los días, horas y asignaturas.
-Revisa todos los meses y la leyenda del calendario.
-Usa solo las fechas confirmadas. Si algo no se lee,
-pregúntame antes de inventar datos.
-Conserva las carpetas y las rutas.
-Si puedes crear archivos, devuélveme un ZIP completo
-con los cambios y explica cómo abrirlo.
-Si no, devuelve los archivos modificados completos.
+Abre el ZIP que te adjunto.
+Comprueba si contiene index.html, calendar.html,
+data/schedule.js y data/calendar.js.
+Dime si puedes leer y devolver archivos modificados.
+No cambies nada todavía.
 ```
 
-No tienes que rellenar todos los puntos. Puedes pedir solo un cambio.
+Si ChatGPT confirma que puede abrir el ZIP, continúa con el paso 4. Si no puede, sigue el paso siguiente.
 
-### Cómo pedir cualquier otro cambio
+[Información oficial sobre archivos y ZIP](https://help.openai.com/es-es/articles/8555545-uploading-files-and-audio-to-chatgpt).
 
-Una vez que las clases y fechas estén correctas, puedes pedir cambios en el diseño, la zona horaria, los botones, el modo reposo o los atajos. Haz un cambio cada vez para poder comprobarlo. No tienes que volver a enviar las fotos si no estás modificando los datos.
+## 3. Si el ZIP no funciona
+
+No todas las modalidades pueden abrir archivos comprimidos.
+
+- En Windows, haz clic derecho en el ZIP y elige Extraer todo. En macOS, haz doble clic.
+- Abre la carpeta extraída y entra en data.
+- Adjunta schedule.js y calendar.js en lugar del ZIP.
+
+Si tampoco admite los archivos JS, abre cada uno en un editor de texto y copia su contenido en el chat, indicando el nombre y la ruta. Para cambiar colores, adjunta también assets/css/styles.css.
+
+No hace falta enviar la plantilla completa para cambiar únicamente clases y fechas. Si alcanzas un límite de uso, guarda tus avances o continúa con [Por mi cuenta](MANUAL.md).
+
+## 4. Prepara tus clases y fechas
+
+Escribe las asignaturas, las horas de cada día y el recreo. Para el calendario, anota las fechas de inicio y fin del curso, vacaciones, festivos y eventos.
+
+También puedes usar imágenes legibles. Oculta nombres, identificadores, nombre del centro y otra información que no sea necesaria. Si la leyenda del calendario está en otra página, inclúyela sin datos personales.
+
+[Guía general](GUIA_CHATGPT.md).
+
+## 5. Pide los cambios del horario
+
+Copia el siguiente mensaje y sustituye los corchetes por tus datos o adjunta una imagen revisada.
 
 ```text
-Quiero cambiar únicamente esta función:
-[explica qué quieres modificar]
-
-Conserva las clases, el calendario y las demás funciones.
-Revisa la versión actual de mis archivos antes de cambiarla.
-Explícame qué has cambiado y cómo puedo probarlo.
-Si hay algo que no puedes comprobar, indícalo.
+Personaliza data/schedule.js de la plantilla.
+Mis clases y horas son: [datos o imagen].
+Incluye el recreo y respeta los días y las horas.
+Conserva el diseño y las funciones originales.
+Si hay datos dudosos, pregúntame.
+Devuélveme el archivo completo actualizado,
+sin añadir documentación ni simulación.
 ```
 
-Por ejemplo, puedes escribir «quiero que el reloj utilice siempre la hora de Canarias», «cambia el color de fondo» o «añade un atajo para volver a hoy». Para corregir un fallo, describe qué botón pulsaste, qué pasó y qué esperabas.
+![Captura real: vista semanal con clases ficticias](capturas/03-semana.png)
 
-En [Prompts de referencia](IA.md) hay mensajes más específicos.
+## 6. Pide los cambios del calendario
 
-## 4. Descarga el resultado o guarda los archivos
+```text
+Actualiza data/calendar.js de la misma plantilla.
+Curso: [inicio y fin].
+Vacaciones y festivos: [fechas].
+Eventos: [fechas y descripción].
+Respeta las fechas confirmadas y su significado.
+No suspendas clases por un evento normal.
+No inventes información ni cambies las asignaturas.
+Devuélveme el archivo completo actualizado.
+```
 
-Si ChatGPT genera un ZIP nuevo, utiliza el enlace de descarga que aparezca en la conversación. En Descargas, haz clic derecho sobre el archivo y elige Extraer todo. Selecciona una carpeta diferente de la original, por ejemplo `horario-personal-editado`. Así podrás conservar las dos versiones hasta comprobar que todo funciona.
+![Captura real: calendario con vacaciones ficticias](capturas/04-vacaciones.png)
 
-![Ejemplo de enlace al ZIP actualizado, si ChatGPT puede generarlo](capturas/ui-chat-descarga.svg)
+Si quieres cambiar el nombre, los colores o la zona horaria, pide un cambio adicional por separado. [Más prompts](IA.md).
 
-Si devuelve código en vez de un ZIP, fíjate en el nombre del archivo. Por ejemplo, para cambiar las asignaturas debe indicarte `data/schedule.js`. Abre ese archivo dentro de tu carpeta, selecciona todo con Ctrl + A, pega el código con Ctrl + V y guarda con Ctrl + S. Si te entrega un archivo descargable, puedes sustituir el original directamente. Respeta los nombres de los archivos y sus carpetas.
+## 7. Descarga el resultado
 
-El horario debe seguir teniendo index.html en la raíz. No copies las explicaciones de ChatGPT dentro de los archivos.
+Si enviaste la plantilla completa, copia este mensaje cuando hayas confirmado tus datos:
 
-## 5. Abre tu horario y comprueba el resultado
+```text
+Reúne los cambios confirmados en un ZIP completo.
+Conserva index.html, calendar.html, LICENSE,
+las carpetas y las rutas de la plantilla original.
+No incluyas el blog ni la simulación.
+Comprueba los archivos que puedas comprobar.
+Dame un enlace de descarga si puedes crear el ZIP.
+Si no, entrégame los archivos modificados completos
+e indica sus rutas exactas.
+```
 
-Haz doble clic en index.html dentro de la carpeta extraída.
+Si aparece una descarga, guarda el ZIP nuevo y extráelo en una carpeta diferente, por ejemplo horario-editado. No sobrescribas el original.
 
-![Abre index.html en la carpeta nueva, no dentro del ZIP](capturas/ui-chat-abrir.svg)
+Si solo recibes archivos o código, pasa al siguiente paso.
 
-Pulsa Semana para comprobar todas las clases. Después abre Calendario y revisa las fechas de vacaciones o festivos.
+## 8. Guarda los archivos por separado (si no hay ZIP)
 
-![Captura real: vista semanal de ejemplo](capturas/03-semana.png)
+- Extrae una copia del ZIP original en una carpeta nueva.
+- Si recibiste schedule.js como descarga, reemplaza solo el archivo data/schedule.js.
+- Si recibiste código completo, abre el archivo correspondiente con un editor, selecciona todo, pega únicamente el código y guarda.
+- Repite el proceso con data/calendar.js o cualquier otro archivo que hayas pedido cambiar.
 
-![Captura real: calendario de ejemplo](capturas/04-vacaciones.png)
+No copies explicaciones ni las marcas de los bloques de código. Conserva los nombres y las extensiones. index.html debe quedar en la raíz de la carpeta.
 
-Si el resultado no coincide con lo que pediste, vuelve al chat y explica exactamente qué día, hora o función aparece mal. No hace falta empezar de cero. Para probar todas las funciones, incluida la instalación sin conexión, consulta [Pruebas en local](INSTALACION.md).
+Si ya descargaste un ZIP completo, puedes saltarte este paso.
 
-## 6. Pide nuevos cambios si lo necesitas
+## 9. Abre y comprueba tu horario
 
-Puedes volver al mismo chat y pedir otra modificación. Si la conversación no tiene la última versión, envía el ZIP actualizado o los archivos que acabas de cambiar. Así evitarás que la IA trabaje sobre una versión antigua.
+Haz doble clic en index.html dentro de la carpeta extraída, no dentro del ZIP.
 
-No envíes nombres de alumnos, identificadores, direcciones ni contraseñas. Usa datos ficticios para las primeras pruebas. Si aparece un error, explica qué botón has pulsado y qué resultado esperabas.
+- Pulsa Semana y comprueba los cinco días y las horas.
+- Abre Calendario y revisa los festivos y vacaciones.
+- Comprueba el reloj y las cuentas atrás.
 
-## 7. Úsalo en privado desde otros dispositivos
+![Captura real: vista semanal de la demostración](capturas/03-semana.png)
 
-No necesitas conectar GitHub a ChatGPT para publicar tu horario. Puedes subir tú la carpeta a un repositorio privado y conectarla a Vercel siguiendo [Publicación privada](VERCEL.md).
+La copia personal usa la hora real y no incluye simulación. Para probar instalación y funcionamiento sin conexión, sigue [Pruebas en local](INSTALACION.md).
 
-Comprueba la autenticación con datos de ejemplo antes de subir los reales.
+## 10. Corrige errores y pide otros cambios
 
-![Ejemplo de protección de todos los despliegues en Vercel](capturas/ui-vercel-privacidad.svg)
+Si algo no coincide, describe un problema cada vez:
 
-Una vez publicado, [guárdalo en los marcadores de Chrome](ACCESO_RAPIDO.md).
+```text
+En mi horario aparece este problema: [qué ocurre].
+Debería aparecer: [resultado esperado].
+Revisa los archivos actuales.
+Corrige solo ese problema y conserva lo demás.
+Devuélveme el archivo actualizado e indica su ruta.
+```
+
+Si abres la versión antigua, comprueba el nombre de la carpeta. Si el horario no carga, recupera el archivo original y vuelve a introducir el último cambio. Si empiezas otro chat, adjunta la versión más reciente.
+
+## 11. Úsalo desde otros dispositivos (opcional)
+
+No necesitas publicar el horario para utilizarlo en tu ordenador. Si quieres acceder desde el móvil, sigue [Publicación privada](VERCEL.md). No hace falta conectar GitHub a ChatGPT para hacerlo.
+
+Comprueba la protección de acceso con datos ficticios antes de utilizar datos reales. No publiques tu horario escolar en una web abierta.
 
 [Elegir otro método](../README.md)
