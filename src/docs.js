@@ -1,7 +1,7 @@
 'use strict';
 function markdownToHtml(markdown){
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const inline=s=>{let out='',at=0;for(const m of s.matchAll(/`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g)){out+=esc(s.slice(at,m.index));if(m[1])out+='<code>'+esc(m[1])+'</code>';else if(m[2]){let dest=m[3];const links={"MANUAL.md":"#manual","CHATGPT_GITHUB.md":"#chatgpt-github","CHATGPT_ARCHIVOS.md":"#chatgpt-archivos","SOLO_HORARIO.md":"#solo-horario","HORARIO.md":"#horario","CALENDARIO.md":"#calendario","PERSONALIZACION.md":"#personalizacion","CONTROLES.md":"#controles","VERCEL.md":"#vercel","IA.md":"#ia","INSTALACION.md":"#instalacion","ACCESO_RAPIDO.md":"#acceso-rapido","../README.md":"#inicio","../data/schedule.js":"data/schedule.js","../data/calendar.js":"data/calendar.js","../descargas/horario-personal.zip":"descargas/horario-personal.zip"};if(Object.prototype.hasOwnProperty.call(links,dest))dest=links[dest];const safe=/^(?:#[A-Za-z0-9_-]+|https:\/\/[^\s]+|[A-Za-z0-9_./-]+)$/.test(dest)&&!dest.startsWith('//');out+=safe?'<a href="'+esc(dest)+'"'+(dest==='descargas/horario-personal.zip'?' download':'')+'>'+esc(m[2])+'</a>':esc(m[2]);}else out+='<strong>'+esc(m[4])+'</strong>';at=m.index+m[0].length;}return out+esc(s.slice(at));};
+ const inline=s=>{let out='',at=0;for(const m of s.matchAll(/`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g)){out+=esc(s.slice(at,m.index));if(m[1])out+='<code>'+esc(m[1])+'</code>';else if(m[2]){let dest=m[3];const links={"GUIA_CHATGPT.md":"#guia-chatgpt","MANUAL.md":"#manual","CHATGPT_GITHUB.md":"#chatgpt-github","CHATGPT_ARCHIVOS.md":"#chatgpt-archivos","SOLO_HORARIO.md":"#solo-horario","HORARIO.md":"#horario","CALENDARIO.md":"#calendario","PERSONALIZACION.md":"#personalizacion","CONTROLES.md":"#controles","VERCEL.md":"#vercel","IA.md":"#ia","INSTALACION.md":"#instalacion","ACCESO_RAPIDO.md":"#acceso-rapido","../README.md":"#inicio","../data/schedule.js":"data/schedule.js","../data/calendar.js":"data/calendar.js","../descargas/horario-personal.zip":"descargas/horario-personal.zip"};if(Object.prototype.hasOwnProperty.call(links,dest))dest=links[dest];const safe=/^(?:#[A-Za-z0-9_-]+|https:\/\/[^\s]+|[A-Za-z0-9_./-]+)$/.test(dest)&&!dest.startsWith('//');out+=safe?'<a href="'+esc(dest)+'"'+(dest==='descargas/horario-personal.zip'?' download':'')+'>'+esc(m[2])+'</a>':esc(m[2]);}else out+='<strong>'+esc(m[4])+'</strong>';at=m.index+m[0].length;}return out+esc(s.slice(at));};
  const lines=markdown.replace(/\r/g,'').split('\n');let i=0,out=[];const row=s=>s.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
  while(i<lines.length){const line=lines[i];if(!line.trim()){i++;continue;}if(line.startsWith('```')){i++;let code=[];while(i<lines.length&&!lines[i].startsWith('```'))code.push(lines[i++]);i++;out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');continue;}
  const image=line.match(/^!\[([^\]]+)\]\((capturas\/[a-z0-9-]+\.(?:png|svg))\)$/);
@@ -12,7 +12,7 @@ function markdownToHtml(markdown){
  out.push('<p>'+inline(line)+'</p>');i++;
  }return out.join('\n');
 }
-const guides=[{"id":"solo-horario","n":"01","title":"Prepara tu horario","desc":"Archivos necesarios y descarga del horario.","path":"docs/SOLO_HORARIO.md"},{"id":"horario","n":"02","title":"Asignaturas y horas","desc":"Asigna las materias a cada día y hora.","path":"docs/HORARIO.md"},{"id":"calendario","n":"03","title":"Calendario escolar","desc":"Vacaciones, festivos y eventos.","path":"docs/CALENDARIO.md"},{"id":"personalizacion","n":"04","title":"Personalización","desc":"Nombre, diseño y zona horaria.","path":"docs/PERSONALIZACION.md"},{"id":"controles","n":"05","title":"Controles","desc":"Atajos, modo reposo y simulación.","path":"docs/CONTROLES.md"},{"id":"vercel","n":"06","title":"Publicación privada","desc":"Aloja tu horario en Vercel con acceso restringido.","path":"docs/VERCEL.md"},{"id":"ia","n":"07","title":"Prompts de referencia","desc":"Archivos, prompts y conexión con GitHub.","path":"docs/IA.md"},{"id":"instalacion","n":"08","title":"Pruebas en local","desc":"Comprueba los cambios antes de publicarlos.","path":"docs/INSTALACION.md"},{"id":"acceso-rapido","n":"09","title":"Acceso rápido","desc":"Abre tu horario desde los marcadores de Chrome.","path":"docs/ACCESO_RAPIDO.md"}];
+const guides=[{"id":"guia-chatgpt","n":"00","title":"Guía general","desc":"Información, fotos y mensaje inicial.","path":"docs/GUIA_CHATGPT.md"},{"id":"solo-horario","n":"01","title":"Prepara tu horario","desc":"Archivos necesarios y descarga del horario.","path":"docs/SOLO_HORARIO.md"},{"id":"horario","n":"02","title":"Asignaturas y horas","desc":"Asigna las materias a cada día y hora.","path":"docs/HORARIO.md"},{"id":"calendario","n":"03","title":"Calendario escolar","desc":"Vacaciones, festivos y eventos.","path":"docs/CALENDARIO.md"},{"id":"personalizacion","n":"04","title":"Personalización","desc":"Nombre, diseño y zona horaria.","path":"docs/PERSONALIZACION.md"},{"id":"controles","n":"05","title":"Controles","desc":"Atajos, modo reposo y simulación.","path":"docs/CONTROLES.md"},{"id":"vercel","n":"06","title":"Publicación privada","desc":"Aloja tu horario en Vercel con acceso restringido.","path":"docs/VERCEL.md"},{"id":"ia","n":"07","title":"Prompts de referencia","desc":"Archivos, prompts y conexión con GitHub.","path":"docs/IA.md"},{"id":"instalacion","n":"08","title":"Pruebas en local","desc":"Comprueba los cambios antes de publicarlos.","path":"docs/INSTALACION.md"},{"id":"acceso-rapido","n":"09","title":"Acceso rápido","desc":"Abre tu horario desde los marcadores de Chrome.","path":"docs/ACCESO_RAPIDO.md"}];
 const routes=[{"id":"manual","n":"A","title":"Por mi cuenta","desc":"Edita los archivos con tu editor. No necesitas usar IA.","path":"docs/MANUAL.md"},{"id":"chatgpt-github","n":"B","title":"ChatGPT con GitHub","desc":"Pide cambios directamente en tu repositorio con una integración de escritura.","path":"docs/CHATGPT_GITHUB.md"},{"id":"chatgpt-archivos","n":"C","title":"ChatGPT sin GitHub","desc":"Envía el ZIP a ChatGPT y pídele los cambios.","path":"docs/CHATGPT_ARCHIVOS.md"}];
 const pages=[...routes,...guides];
 function splitSteps(html){
@@ -52,7 +52,7 @@ if(typeof document!=='undefined'){
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-21',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-22',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -62,7 +62,7 @@ if(typeof document!=='undefined'){
    const code=pre.querySelector('code');if(!code)return;
    const wrapper=document.createElement('div');wrapper.className='code-block';
    const toolbar=document.createElement('div');toolbar.className='code-toolbar';
-   const label=document.createElement('span');label.textContent='Texto para copiar';
+   const label=document.createElement('span');label.textContent='> texto para copiar';
    const button=document.createElement('button');button.type='button';button.textContent='Copiar';
    const status=document.createElement('span');status.className='copy-status';status.setAttribute('role','status');
    button.addEventListener('click',async()=>{
@@ -86,6 +86,8 @@ if(typeof document!=='undefined'){
   const menu=$('step-menu'),body=$('article-body'),nav=$('article-nav');
   menu.hidden=true;menu.replaceChildren();nav.replaceChildren();
   $('home').hidden=!!guide;$('article').hidden=!guide;
+  document.body.classList.toggle('view-home',!guide);
+  body.setAttribute('aria-busy',String(!!guide));
   $('crumb').textContent=guide?.title||'Inicio';document.title=(guide?.title||'Documentación')+' · Horario Template';closeMenu();
   window.scrollTo(0,0);
   if(!guide){body.replaceChildren();return;}
@@ -121,8 +123,10 @@ if(typeof document!=='undefined'){
     if(target&&guides.includes(target)&&route)a.setAttribute('href',stepHref(target,route,parentStep));
     if(a.getAttribute('href')==='#inicio'&&route&&!isRoute){a.setAttribute('href',back);a.textContent='Volver a mi paso';}
    });
+   document.querySelectorAll('[data-help]').forEach(a=>{const target=pages.find(p=>p.id===a.dataset.help);if(target)a.href=stepHref(target,route,parentStep);});
    addCopyButtons(body);
    body.classList.add('article-enter');
+   body.setAttribute('aria-busy','false');
    body.querySelectorAll('.doc-shot img').forEach(img=>{
     const failed=()=>{img.parentElement.hidden=true;img.closest('figure').querySelector('.shot-fallback').hidden=false;};
     img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();
@@ -131,7 +135,7 @@ if(typeof document!=='undefined'){
    else nav.append(makeLink(route&&!isRoute?'← Volver a mi paso':'← Cambiar método',back,'step-prev'));
    if(step<total)nav.append(makeLink('Siguiente →',href(step+1),'step-next'));
    else nav.append(makeLink(route&&!isRoute?'Volver a mi paso →':'Finalizar →',back,'step-next'));
-  }catch{if(current!==request)return;body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';nav.append(makeLink('← Volver',back,'step-prev'));}
+  }catch{if(current!==request)return;body.setAttribute('aria-busy','false');body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';nav.append(makeLink('← Volver',back,'step-prev'));}
   window.scrollTo(0,0);
  }
  addCopyButtons($('home'));

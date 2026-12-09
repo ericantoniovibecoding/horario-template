@@ -12,7 +12,7 @@ Descomprime el ZIP y cambia `data/schedule.js` y `data/calendar.js`. Los demás 
 
 ## Personaliza el horario con ChatGPT
 
-La [guía general del blog](https://ericantoniovibecoding.github.io/horario-template/) explica qué puedes modificar, qué fotos preparar y qué mensaje enviar. Elige uno de estos dos métodos:
+En la [pantalla de inicio](https://ericantoniovibecoding.github.io/horario-template/) eliges el método. La [guía general de personalización](docs/GUIA_CHATGPT.md) explica qué puedes modificar, qué fotos preparar y qué mensaje enviar. Elige uno de estos dos métodos:
 
 - [Con conector: ChatGPT y GitHub](docs/CHATGPT_GITHUB.md).
 - [Sin conector: enviar ZIP o archivos a ChatGPT](docs/CHATGPT_ARCHIVOS.md).

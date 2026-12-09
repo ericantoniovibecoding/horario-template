@@ -8,6 +8,7 @@ Si llegas al límite gratuito, guarda los archivos que ya tienes y continúa cua
 
 Las imágenes de GitHub, ChatGPT y Vercel son ilustraciones de las pantallas, con datos ficticios. Los nombres y la posición de los botones pueden variar. Las capturas del horario sí son de la demostración real.
 
+Si quieres conocer primero la plantilla y las fotos que debes preparar, consulta la [guía general de personalización](GUIA_CHATGPT.md).
 ## 1. Descarga el ZIP personal
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)

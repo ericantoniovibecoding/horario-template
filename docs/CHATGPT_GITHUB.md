@@ -8,6 +8,7 @@ La conexión normal de GitHub en ChatGPT permite consultar archivos. Para editar
 
 Las imágenes de GitHub, ChatGPT y Vercel son ilustraciones de las pantallas, con datos ficticios. Los nombres y la posición de los botones pueden variar. Las capturas del horario sí son de la demostración real.
 
+Si quieres conocer primero la plantilla y las fotos que debes preparar, consulta la [guía general de personalización](GUIA_CHATGPT.md).
 ## 1. Crea primero tu repositorio privado
 
 Entra en [GitHub: crear repositorio](https://github.com/new). Un repositorio es como una carpeta de tu proyecto guardada en Internet.
