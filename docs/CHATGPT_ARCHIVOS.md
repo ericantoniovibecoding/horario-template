@@ -6,7 +6,7 @@ Este método es para quien quiere enviar la plantilla completa a ChatGPT y pedir
 
 Si llegas al límite gratuito, guarda los archivos que ya tienes y continúa cuando se restablezca el acceso. También puedes hacer los cambios en pequeñas partes o seguir el tutorial manual. No necesitas pagar para usar el horario una vez descargado.
 
-Las capturas de esta guía son de la demostración pública. Tu copia tendrá el mismo horario, pero sin el blog ni el botón Simulación.
+Las imágenes de GitHub, ChatGPT y Vercel son ilustraciones de las pantallas, con datos ficticios. Los nombres y la posición de los botones pueden variar. Las capturas del horario sí son de la demostración real.
 
 ## 1. Descarga el ZIP personal
 
@@ -20,9 +20,13 @@ Guárdalo en Descargas y conserva el original. El ZIP es una carpeta comprimida 
 
 Abre un chat nuevo en ChatGPT. Pulsa el botón + o la opción de adjuntar archivos que aparezca junto al cuadro de texto. En la ventana de selección, entra en Descargas y elige `horario-personal.zip`. Si tu modalidad admite el ZIP, pide primero que lo abra y compruebe su contenido.
 
+![Ejemplo del cuadro de ChatGPT con horario-personal.zip adjunto](capturas/ui-chat-zip.svg)
+
 Antes de pedir cambios, puedes escribir: «Revisa esta plantilla y dime si puedes leer sus archivos». Así sabrás si ChatGPT tiene acceso al proyecto completo.
 
 Si no acepta el ZIP o no puede abrirlo, extráelo y adjunta los archivos necesarios. Para clases y fechas bastan data/schedule.js y data/calendar.js. Si tampoco acepta esos archivos, puedes pegar su código indicando la ruta. No hace falta enviar documentos personales completos.
+
+![Si no se admite el ZIP, selecciona los archivos schedule.js y calendar.js](capturas/ui-chat-archivos.svg)
 
 ## 3. Dile cómo quieres tu horario
 
@@ -53,13 +57,19 @@ No tienes que rellenar todos los puntos. Puedes pedir solo un cambio, por ejempl
 
 Si ChatGPT genera un ZIP nuevo, utiliza el enlace de descarga que aparezca en la conversación. En Descargas, haz clic derecho sobre el archivo y elige Extraer todo. Selecciona una carpeta diferente de la original, por ejemplo `horario-personal-editado`. Así podrás conservar las dos versiones hasta comprobar que todo funciona.
 
+![Ejemplo de enlace al ZIP actualizado, si ChatGPT puede generarlo](capturas/ui-chat-descarga.svg)
+
 Si devuelve código en vez de un ZIP, fíjate en el nombre del archivo. Por ejemplo, para cambiar las asignaturas debe indicarte `data/schedule.js`. Abre ese archivo dentro de tu carpeta, selecciona todo con Ctrl + A, pega el código con Ctrl + V y guarda con Ctrl + S. Si te entrega un archivo descargable, puedes sustituir el original directamente. Respeta los nombres de los archivos y sus carpetas.
 
 El horario debe seguir teniendo index.html en la raíz. No copies las explicaciones de ChatGPT dentro de los archivos.
 
 ## 5. Abre tu horario y comprueba el resultado
 
-Haz doble clic en index.html dentro de la carpeta extraída. Pulsa Semana para comprobar todas las clases. Después abre Calendario y revisa las fechas de vacaciones o festivos.
+Haz doble clic en index.html dentro de la carpeta extraída.
+
+![Abre index.html en la carpeta nueva, no dentro del ZIP](capturas/ui-chat-abrir.svg)
+
+ Pulsa Semana para comprobar todas las clases. Después abre Calendario y revisa las fechas de vacaciones o festivos.
 
 ![Captura real: vista semanal de ejemplo](capturas/03-semana.png)
 
@@ -77,6 +87,10 @@ No envíes nombres de alumnos, identificadores, direcciones ni contraseñas. Usa
 
 No necesitas conectar GitHub a ChatGPT para publicar tu horario. Puedes subir tú la carpeta a un repositorio privado y conectarla a Vercel siguiendo [Publicación privada](VERCEL.md).
 
-Comprueba la autenticación con datos de ejemplo antes de subir los reales. Una vez publicado, [guárdalo en los marcadores de Chrome](ACCESO_RAPIDO.md).
+Comprueba la autenticación con datos de ejemplo antes de subir los reales.
+
+![Ejemplo de protección de todos los despliegues en Vercel](capturas/ui-vercel-privacidad.svg)
+
+ Una vez publicado, [guárdalo en los marcadores de Chrome](ACCESO_RAPIDO.md).
 
 [Elegir otro método](../README.md)

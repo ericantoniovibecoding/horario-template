@@ -4,7 +4,7 @@ Este método te permite tener tu proyecto guardado en un repositorio privado y p
 
 **Qué necesitas:** una cuenta de GitHub, el ZIP personal y acceso a la conexión de GitHub en ChatGPT. Recomiendo ChatGPT Plus si vas a trabajar con el código con frecuencia. La disponibilidad del conector depende del plan y de la experiencia que uses; compruébala antes de pagar. Los planes de pago también tienen límites.
 
-Las capturas de esta guía son de la demostración pública. Tu copia tendrá el mismo horario, pero sin el blog ni el botón Simulación.
+Las imágenes de GitHub, ChatGPT y Vercel son ilustraciones de las pantallas, con datos ficticios. Los nombres y la posición de los botones pueden variar. Las capturas del horario sí son de la demostración real.
 
 ## 1. Crea primero tu repositorio privado
 
@@ -13,6 +13,8 @@ Entra en [GitHub: crear repositorio](https://github.com/new). Un repositorio es 
 - Escribe un nombre, por ejemplo mi-horario.
 - Selecciona **Private** para que no sea público.
 - Pulsa Create repository.
+
+![Ejemplo de formulario: selecciona Private antes de crear el repositorio](capturas/ui-github-privado.svg)
 
 Comprueba que aparece Private junto al nombre. De momento puede estar vacío: en el siguiente paso vas a subir el horario. No utilices el repositorio público de la plantilla para tus datos personales. Si ya tienes un repositorio privado con la aplicación, puedes utilizar ese.
 
@@ -26,11 +28,15 @@ Abre tu repositorio privado. Si está vacío, busca el enlace para subir archivo
 
 Revisa la primera pantalla del repositorio. Deben aparecer `index.html`, `calendar.html` y las carpetas `data`, `src`, `assets` y `pwa`. No subas el ZIP como único archivo ni metas toda la aplicación dentro de otra carpeta.
 
+![Ejemplo de GitHub: Add file, Upload files e index.html en la raíz](capturas/ui-github-archivos.svg)
+
 Deja las clases de ejemplo por ahora. Así puedes probar la conexión y la privacidad sin compartir tu horario real.
 
 ## 3. Conecta GitHub a ChatGPT
 
 Abre ChatGPT y entra en Configuración. Busca GitHub entre las aplicaciones o complementos y pulsa Conectar si la opción aparece. GitHub te pedirá autorización.
+
+![Ejemplo de conexión: autoriza únicamente el repositorio de tu horario](capturas/ui-github-conectar.svg)
 
 Selecciona solo el repositorio privado que acabas de crear y confirma los permisos. Vuelve a ChatGPT y abre un chat que tenga acceso a GitHub. No hace falta copiar todos los archivos al mensaje: primero comprueba que la conexión puede leer el proyecto. Puedes copiar este mensaje y cambiar el nombre por el tuyo:
 
@@ -69,6 +75,8 @@ La conexión habitual de GitHub permite leer el código. Para guardar cambios di
 
 En GitHub, abre la propuesta de cambios si ChatGPT o Codex la ha creado. Revisa los archivos modificados antes de incorporarlos a `main`, que es la versión principal del proyecto. Si has recibido archivos completos, puedes subirlos a sus rutas originales mediante Upload files y confirmar el cambio.
 
+![Ejemplo de revisión: Files changed muestra los archivos modificados](capturas/ui-github-revisar.svg)
+
 Para probarlo en tu ordenador, descarga tu repositorio privado con Code → Download ZIP, extráelo y abre `index.html`. Conserva una copia del estado anterior por si quieres deshacer alguna modificación.
 
 Abre el horario y comprueba la vista semanal, el calendario y el reloj. Si un cambio no funciona, pide que revise el problema sin modificar otras funciones. [Cómo probarlo en tu ordenador](INSTALACION.md).
@@ -80,6 +88,8 @@ Abre el horario y comprueba la vista semanal, el calendario y el reloj. Si un ca
 Para abrirlo desde el móvil y el ordenador, entra en Vercel, conecta GitHub e importa tu repositorio privado. Sigue [Publicación privada](VERCEL.md) para configurar el proyecto y proteger el acceso. La conexión de GitHub con ChatGPT sirve para trabajar con el código; Vercel es lo que permite acceder al horario desde el navegador.
 
 Cuando lo tengas publicado, abre su dirección en una ventana de incógnito. Si la web muestra los datos sin pedir autorización, todavía no está protegida.
+
+![Ejemplo de Vercel: Vercel Authentication y All Deployments](capturas/ui-vercel-privacidad.svg)
 
 Comprueba con datos ficticios que la web solicita iniciar sesión antes de añadir tus datos reales. Evita compartir contraseñas, tokens o documentos que identifiquen a otras personas.
 
