@@ -575,3 +575,21 @@ body:has(.license-dialog[open]) { overflow:hidden; }
 .license-terminal-scroll:focus-visible { outline:2px solid #82ee9c; outline-offset:-3px; }
 .license-terminal .license-text { margin:0; border:0; border-radius:0; padding:12px 15px 18px; background:transparent; color:#b0ffc1; font-size:12px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
 @media(max-width:480px) { .license-terminal-bar { padding:9px 10px; gap:8px; } .license-terminal-command { padding:10px 11px 0; } .license-terminal .license-text { padding:10px 11px 14px; font-size:11px; } .license-terminal-scroll { max-height:40dvh; } }
+
+/* Marca CMD compacta: el cursor parpadea, no el nombre ni el chevrón. */
+.identity-brand, body:not(.view-home) .brand.identity-brand { gap:8px; }
+.identity-brand .identity-logo.identity-prompt,
+body:not(.view-home) .brand.identity-brand .identity-logo.identity-prompt {
+ display:grid; place-items:center; flex:none;
+ width:28px; height:28px; border-radius:7px;
+ border:1px solid #3c5745; background:linear-gradient(145deg,#192b20,#101714);
+ color:#82ee9c; box-shadow:none;
+}
+.identity-prompt svg { width:20px; height:20px; display:block; }
+.identity-brand:hover .identity-logo.identity-prompt { border-color:#82ee9c; box-shadow:0 0 12px #82ee9c20; }
+@keyframes identity-blink { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
+@media (prefers-reduced-motion:no-preference) {
+ .identity-cursor { animation:identity-blink 1.2s steps(1,end) 4; }
+ .identity-brand:hover .identity-cursor { animation:identity-blink 1.2s steps(1,end) 4; }
+}
+@media (prefers-reduced-motion:reduce) { .identity-cursor { animation:none; opacity:1; } }
