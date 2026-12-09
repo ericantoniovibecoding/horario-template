@@ -655,3 +655,27 @@ body:not(.view-home) .footer { margin-top:14px; }
  body:not(.view-home) .article-nav { padding:8px 0; gap:6px; }
  body:not(.view-home) .article-nav a { min-width:0; overflow-wrap:anywhere; }
 }
+
+/* v32: lectura abierta, sin tarjetas ni bordes alrededor de las explicaciones. */
+body:not(.view-home) .tutorial-step {
+ border:0; border-radius:0; background:transparent; box-shadow:none;
+ padding:16px 0 20px;
+}
+body:not(.view-home) .step-heading { border:0; padding:0; margin-bottom:18px; }
+body:not(.view-home) .intro-panel {
+ border:0; border-radius:0; background:transparent; box-shadow:none;
+ margin:0 0 12px;
+}
+body:not(.view-home) .intro-panel summary { padding:10px 0; }
+body:not(.view-home) .intro-content { padding:0 0 14px; }
+body:not(.view-home) .intro-content .requirements {
+ border:0; border-radius:0; background:transparent; padding:0;
+}
+body:not(.view-home) .reader-heading .tutorial-progress {
+ border:0; border-radius:0; background:transparent; padding:10px 0;
+}
+body:not(.view-home) .step-content .doc-shot > a { border:0; background:transparent; }
+body:not(.view-home) .step-content .doc-shot > a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:740px) {
+ body:not(.view-home) .tutorial-step { padding:12px 0 16px; }
+}
