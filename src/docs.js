@@ -103,7 +103,7 @@ if(typeof document!=='undefined'){
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-35',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-36',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
