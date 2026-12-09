@@ -168,15 +168,21 @@ try:
         select.select_option("1")
         page.locator(".step-selector-track[aria-valuenow='1']").wait_for()
         # El lector permanece abierto y aprovecha el ancho en PC, tablet y móvil.
-        for width, height in [(1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 568)]:
+        for width, height in [(1920, 1080), (1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 568)]:
             page.set_viewport_size({"width": width, "height": height})
             assert select.is_visible(), f"Selector oculto a {width}px"
-            for selector in [".tutorial-step", ".step-selector-panel", ".intro-panel"]:
+            for selector in [".tutorial-step", ".intro-panel"]:
                 panel = page.locator(selector)
                 assert panel.evaluate("el => getComputedStyle(el).borderTopWidth === '0px'"), f"Borde en {selector}"
                 assert panel.evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)'"), f"Fondo en {selector}"
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Desbordamiento a {width}px"
-            assert page.locator(".tutorial-step").evaluate("el => el.getBoundingClientRect().width / innerWidth >= .85")
+            assert page.locator(".tutorial-step").evaluate("el => el.getBoundingClientRect().width >= Math.min(innerWidth * .85, 1450)")
+            assert page.locator("body").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(24, 24, 24)"
+            assert page.locator(".step-selector-panel").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(34, 34, 34)"
+            assert "Mono" in page.locator(".reader-heading h1").evaluate("el => getComputedStyle(el).fontFamily")
+            assert page.locator(".step-selector-track").get_attribute("aria-valuetext") == "Paso 1 de 6"
+            assert page.locator(".step-illustrated img").first.evaluate("el => getComputedStyle(el).height !== '0px' && el.getBoundingClientRect().width <= el.parentElement.getBoundingClientRect().width + 1")
+            print(f"Lector CMD: {width}px, navegación, tema, imagen y ancho: OK", flush=True)
             assert page.locator(".step-illustrated").evaluate("el => getComputedStyle(el).display") == ("grid" if width >= 1000 else "block")
         page.set_viewport_size({"width": 1440, "height": 900})
         capture("10-ruta-tutorial")
@@ -198,13 +204,22 @@ try:
         assert prompt.locator(".copy-label").inner_text() == "Prompt para ChatGPT"
         expected = prompt.locator("pre code").text_content()
         page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async value => {window.__copiedPrompt = value;}}})")
-        for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568)]:
+        for width, height in [(1920, 1080), (1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 568)]:
             page.set_viewport_size({"width": width, "height": height})
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             assert prompt.locator(".copy-button").is_visible()
             prompt.locator(".copy-button").click()
             assert prompt.locator(".copy-button").inner_text() == "Copiado"
             assert page.evaluate("window.__copiedPrompt") == expected
+            assert prompt.locator(".copy-button").evaluate("el => el.getBoundingClientRect().height >= 44")
+            assert prompt.locator("pre code").evaluate("el => getComputedStyle(el).whiteSpace === 'pre-wrap'")
+        # El navegador con movimiento reducido desactiva todas las animaciones del lector.
+        assert page.locator(".tutorial-step").evaluate("el => getComputedStyle(el).animationName") == "none"
+        assert page.locator(".step-selector-track > span").evaluate("el => getComputedStyle(el).animationName") == "none"
+        page.emulate_media(reduced_motion="no-preference")
+        assert page.locator(".tutorial-step").evaluate("el => getComputedStyle(el).animationDuration") == "0.2s"
+        assert page.locator(".step-selector-track > span").evaluate("el => getComputedStyle(el).animationDuration") == "0.22s"
+        page.emulate_media(reduced_motion="reduce")
         page.set_viewport_size({"width": 1440, "height": 900})
         load("/demo.html")
         # El horario de demostración utiliza el CMD original sin afectar al calendario.

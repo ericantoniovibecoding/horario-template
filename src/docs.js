@@ -283,7 +283,7 @@ if(typeof document!=='undefined'){
    const progressLabel=document.createElement('span');progressLabel.textContent='Paso '+step+' de '+total;
    const count=document.createElement('strong');count.textContent=Math.round(percent)+'%';
    progressRow.append(progressLabel,count);panel.append(progressRow);
-   const track=document.createElement('div');track.className='step-selector-track';track.setAttribute('role','progressbar');track.setAttribute('aria-label','Posición en el tutorial');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(total));track.setAttribute('aria-valuenow',String(step));
+   const track=document.createElement('div');track.className='step-selector-track';track.setAttribute('role','progressbar');track.setAttribute('aria-label','Posición en el tutorial');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(total));track.setAttribute('aria-valuenow',String(step));track.setAttribute('aria-valuetext','Paso '+step+' de '+total);
    const fill=document.createElement('span');fill.style.width=percent+'%';fill.style.setProperty('--step-from',from+'%');track.append(fill);panel.append(track);
    const selectLabel=document.createElement('label');selectLabel.className='step-selector-label';selectLabel.htmlFor='tutorial-step-select';selectLabel.textContent='Seleccionar paso';panel.append(selectLabel);
    const select=document.createElement('select');select.id='tutorial-step-select';select.className='step-selector-select';
