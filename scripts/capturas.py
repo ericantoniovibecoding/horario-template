@@ -38,6 +38,9 @@ def check_preview_glow(browser, url):
             assert page.locator(".home-github-signature").is_visible()
             assert page.locator(".home-github-signature").evaluate("el => el.getBoundingClientRect().right <= document.querySelector('.topbar-actions').getBoundingClientRect().left")
             assert page.locator(".home-github-signature").get_attribute("href") == "https://github.com/ericantoniovibecoding"
+            assert page.locator("#home .home-author").count() == 0
+            assert page.locator("#home .home-footline a").count() == 2
+            assert page.locator("#home .home-footline a[data-license]").is_visible()
             links = page.locator(".home-previews .preview-image-link")
             assert links.count() == 2
             download = page.locator(".home-download .download-cta")

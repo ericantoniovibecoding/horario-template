@@ -1319,3 +1319,7 @@ body.view-home .topbar .home-github-signature:focus-visible{outline:2px solid #f
 body.view-home .topbar .topbar-actions{margin-left:auto}
 @media(max-width:480px){body.view-home .topbar .home-github-signature{font-size:11px;gap:5px}}
 @media(prefers-reduced-motion:no-preference){body.view-home .topbar .home-github-signature{transition:color .18s ease}}
+
+/* v66 · Una sola firma en la portada; pie reservado a los enlaces legales. */
+body.view-home #home .home-footline{justify-content:flex-end;text-align:right}
+@media(max-width:649px){body.view-home #home .home-footline{justify-content:center;text-align:center}}
