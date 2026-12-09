@@ -1,99 +1,179 @@
 # Por mi cuenta
 
-El horario ya está preparado para funcionar. Puedes cambiar las clases, las fechas y el diseño tú mismo, sin ChatGPT ni suscripciones. No hace falta aprender a crear una web desde cero: vamos a editar los archivos que trae la plantilla.
+Dificultad: Avanzada. Sigue estos pasos sin inteligencia artificial. No necesitas crear una web desde cero: solo editar algunos archivos de la plantilla.
 
-**Necesitas:** un ordenador y un editor de texto, como Visual Studio Code.
+**Qué necesitas:** un ordenador, un navegador y un editor de texto o código. Los ejemplos son ficticios.
 
-Las capturas de esta guía son de la demostración pública. Tu copia tendrá el mismo tema CMD, paneles rectos y barra de progreso continua, pero sin la documentación ni el botón Simulación.
-
-## 1. Descarga y abre el horario
+## 1. Descarga y extrae el ZIP
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-En Windows, abre la carpeta Descargas. Haz clic derecho en `horario-personal.zip`, selecciona **Extraer todo** y pulsa Extraer. El ordenador creará una carpeta normal con los archivos del horario. Guarda el ZIP original por si necesitas recuperar algún archivo.
+- En Windows, haz clic derecho en el ZIP y selecciona Extraer todo.
+- En macOS, haz doble clic en el ZIP.
+- Guarda la carpeta extraída en un lugar que recuerdes.
+- Conserva el ZIP original como copia de seguridad.
 
-Abre Visual Studio Code (o tu editor de texto habitual), selecciona Archivo → Abrir carpeta y elige la carpeta que acabas de extraer. Si no tienes un editor, puedes usar el Bloc de notas para editar los archivos de texto, pero asegúrate de conservar su extensión `.js`.
+Haz doble clic en index.html para ver el horario antes de editarlo.
 
-En el lado izquierdo del editor verás las carpetas del proyecto. Abre data: ahí encontrarás los dos archivos que necesitas para empezar. El resto de los archivos ya contiene las funciones del horario.
+![Captura real: horario de ejemplo](capturas/02-dia.png)
 
-El ZIP no tiene blog ni simulación. Antes de cambiar nada, puedes abrir `index.html` para conocer la aplicación. Esta es la pantalla que tendrás al personalizarla; en la captura se muestra una clase de ejemplo.
+## 2. Abre un editor de código
 
-![Vista diaria del horario de demostración](capturas/02-dia.png)
+Un editor permite cambiar el texto de los archivos sin modificar su formato. Puedes usar [Visual Studio Code](https://code.visualstudio.com/) o un editor de texto que conserve la extensión del archivo.
 
-[Qué contiene el ZIP](SOLO_HORARIO.md).
+- Abre el editor y selecciona Archivo → Abrir carpeta.
+- Elige la carpeta que extrajiste, no el ZIP.
+- En la lista de archivos, abre data y selecciona schedule.js.
 
-## 2. Pon tus clases
+Usa Ctrl + F (Cmd + F en macOS) para buscar palabras y Ctrl + S (Cmd + S) para guardar.
 
-Abre la carpeta `data` y después el archivo `schedule.js`. Pulsa Ctrl + F y busca `subjects`. Esa parte contiene los nombres de las asignaturas. Cada asignatura tiene un código, como INF, que sirve para identificarla en el horario.
+## 3. Conoce los archivos importantes
 
-Por ejemplo, si quieres que Informática se llame Tecnología, puedes dejar el código INF y cambiar únicamente su nombre:
+| Archivo | Qué puedes cambiar |
+| --- | --- |
+| data/schedule.js | Asignaturas, horas, días y zona horaria |
+| data/calendar.js | Curso, vacaciones, festivos y eventos |
+| assets/css/styles.css | Colores y diseño |
+| index.html | Nombre del horario |
+| calendar.html | Nombre del calendario |
+
+Para empezar, solo necesitas los dos archivos de data. No borres src, pwa, sw.js ni las carpetas originales. Contienen funciones, rutas y configuración necesarias.
+
+[Ver estructura completa](SOLO_HORARIO.md).
+
+## 4. Cambia el nombre de una asignatura
+
+En data/schedule.js, busca subjects. Cada asignatura tiene un código y un nombre. Por ejemplo, INF identifica Informática.
+
+Localiza el nombre de Informática y cambia solo su texto entre comillas, como en este fragmento:
 
 ```js
-INF: {
-  name: "Tecnología"
+"INF": {
+  "name": "Tecnología"
 }
 ```
 
-Estos son fragmentos para editar dentro del archivo, no para sustituirlo entero. No borres las comillas ni las comas que separan las asignaturas. Si añades una asignatura nueva, utiliza su código también en las horas en las que quieras que aparezca.
+No sustituyas el archivo entero por este ejemplo. Conserva la coma que separa esta entrada de las demás. No cambies el código INF si no vas a actualizar también las franjas.
 
-Después, busca `slots`, que es donde se indican las horas y los días. Cada bloque tiene una hora de inicio, una hora de fin y cinco posiciones que corresponden a lunes, martes, miércoles, jueves y viernes.
+Guarda y recarga index.html. Si añades nuevos códigos, consulta [Asignaturas y horas](HORARIO.md).
+
+## 5. Cambia las horas y los días
+
+En el mismo archivo, busca slots. Cada bloque representa una franja. Modifica una franja existente como en este ejemplo:
 
 ```js
 {
-  start: "08:00",
-  end: "09:00",
-  days: [
-    "INF", // lunes
-    null,  // martes
-    "MAT", // miércoles
-    "INF", // jueves
-    "MAT"  // viernes
-  ]
+  "start": "08:00",
+  "end": "08:55",
+  "days": ["INF", "MAT", "LEN", "ING", "CIE"]
 }
 ```
 
-En este ejemplo, el lunes hay Tecnología (código INF), el martes no hay clase y el miércoles hay Matemáticas. Escribe `null` sin comillas cuando una franja esté libre. Mantén todas las posiciones de los días para que no se desordenen.
+start es la hora de inicio; end, la hora de fin. Las cinco posiciones de days corresponden a lunes, martes, miércoles, jueves y viernes.
 
-Guarda con Ctrl + S. Abre el horario y pulsa Semana para revisar los cambios. La vista semanal permite ver si has colocado bien cada asignatura.
+Usa códigos que existan en subjects. Para una hora libre, escribe null sin comillas; para el recreo, usa REC. Mantén las cinco posiciones, respeta las comas y evita horas que se solapen.
 
-![Vista semanal con las asignaturas distribuidas por días](capturas/03-semana.png)
+Guarda y pulsa Semana en el horario.
 
-[Cómo añadir asignaturas y franjas](HORARIO.md).
+![Captura real: vista semanal para revisar las clases](capturas/03-semana.png)
 
-## 3. Pon las fechas de tu curso
+## 6. Configura las fechas del curso
 
-Abre `data/calendar.js`. Cambia las fechas del curso, las vacaciones, los festivos y los eventos. Escribe las fechas como AAAA-MM-DD, por ejemplo 2026-09-15. Busca courseStart y courseEnd para el inicio y fin de curso. Las vacaciones van en breaks, los días festivos en holidays y los avisos en events. No hace falta cambiar el motor del calendario.
+Abre data/calendar.js. Busca las cuatro fechas del inicio. Sustituye sus valores por los de tu curso. Este fragmento utiliza fechas ficticias:
 
-Por ejemplo, si tus vacaciones empiezan el 24 de diciembre y terminan el 6 de enero, añade un periodo en `breaks` con esas fechas y un nombre. Los dos días se incluyen en las vacaciones. Para un solo día sin clase, utiliza `holidays`.
+```js
+"sourceStart": "2026-09-01",
+"sourceEnd": "2027-07-31",
+"courseStart": "2026-09-15",
+"courseEnd": "2027-06-22",
+```
 
-Guarda con Ctrl + S y abre Calendario desde el horario. Selecciona una fecha para comprobar su información. La captura muestra cómo aparece un periodo de vacaciones.
+Las fechas se escriben año-mes-día (AAAA-MM-DD). sourceStart y sourceEnd delimitan los datos disponibles; el inicio y fin de las clases deben estar dentro de ese intervalo.
 
-![Vacaciones seleccionadas en el calendario](capturas/04-vacaciones.png)
+No borres las vacaciones ni los demás datos del archivo al pegar el fragmento.
 
-[Ejemplos de calendario con el código que puedes adaptar](CALENDARIO.md).
+## 7. Añade vacaciones
 
-## 4. Cambia lo que quieras
+En data/calendar.js, busca breaks. Edita un bloque existente o añade otro separado por una coma. Ejemplo de un periodo ficticio:
 
-Cuando hayas terminado con las clases, puedes adaptar el aspecto del horario. No es obligatorio. Los atajos, el reloj y el calendario ya funcionan. Elige únicamente lo que quieras cambiar:
+```js
+{
+  "start": "2026-12-24",
+  "end": "2027-01-06",
+  "name": "Vacaciones de Navidad",
+  "message": "No hay clases."
+}
+```
 
-- [Cambiar nombre, colores o zona horaria](PERSONALIZACION.md).
-- [Quitar el desplegable de zonas horarias](PERSONALIZACION.md).
-- [Cambiar los atajos y usar el reposo](CONTROLES.md).
+Los días de inicio y fin se incluyen. Conserva los corchetes de breaks. Estos periodos indican al horario que no hay clases.
 
-![Captura: selector de zona horaria de la demo](capturas/06-zona.png)
+![Captura real: vacaciones seleccionadas en el calendario](capturas/04-vacaciones.png)
 
-## 5. Comprueba que funciona
+## 8. Añade festivos y eventos
 
-Guarda los archivos con Ctrl + S. En el Explorador de Windows abre la carpeta del horario y haz doble clic en index.html. Se abrirá en el navegador. Pulsa Semana y comprueba las asignaturas de cada día. Abre Calendario y revisa una fecha de vacaciones. Si aparece la versión anterior, guarda y recarga antes de hacer otro cambio.
+Busca holidays para los días sueltos sin clase. Ejemplo de una entrada dentro de ese bloque:
 
-Comprueba también el reloj, las cuentas atrás y el modo reposo. El horario usa la hora real de tu zona; fuera de las clases es normal que indique que no hay clase. Para probar todas las funciones, incluida la instalación sin conexión, sigue [Pruebas en local](INSTALACION.md).
+```js
+"2027-02-12": "Festivo de ejemplo"
+```
 
-Si la página queda en blanco después de editar, revisa las últimas comas y comillas que has cambiado. Puedes recuperar el archivo original del ZIP y volver a introducir ese cambio, sin borrar el resto de tu carpeta.
+Busca events para los avisos o fechas especiales. Ejemplo de una entrada:
 
-## 6. Publícalo de forma privada (opcional)
+```js
+"2027-03-15": ["Entrega de calificaciones"]
+```
 
-Si solo vas a utilizarlo en tu ordenador, puedes quedarte con esa carpeta. No necesitas una cuenta de GitHub. Si quieres abrirlo desde otros dispositivos, sigue [Publicación privada con Vercel](VERCEL.md), donde se explica cómo crear un repositorio privado, publicar y proteger la web. Prueba primero con datos ficticios y comprueba que la web pide iniciar sesión antes de añadir tus datos reales.
+Separa las entradas con comas. Un evento no cancela clases automáticamente; si ese día no hay clase, regístralo también en holidays o breaks.
 
-Cuando esté publicado, [guárdalo en los marcadores de Chrome](ACCESO_RAPIDO.md).
+Guarda, abre Calendario y selecciona las fechas que has cambiado.
+
+[Más ejemplos del calendario](CALENDARIO.md).
+
+## 9. Cambia los colores (opcional)
+
+En tu copia personal, abre assets/css/styles.css y ve al final. Puedes añadir este bloque para probar otros colores:
+
+```css
+:root {
+  --bg: #101820;
+  --panel: #18232d;
+  --ink: #f0f3f5;
+  --muted: #a7b3bd;
+}
+```
+
+bg es el fondo, panel el fondo de los paneles, ink el texto principal y muted el texto secundario. Mantén suficiente contraste para leer bien el horario.
+
+Guarda y recarga. Si no te gusta, elimina únicamente el bloque añadido.
+
+[Más opciones de diseño, nombre y zona horaria](PERSONALIZACION.md).
+
+## 10. Guarda y comprueba el resultado
+
+- Guarda todos los archivos desde el editor.
+- Abre index.html en la carpeta que estás editando.
+- Recarga y revisa Semana.
+- Abre Calendario y comprueba vacaciones, festivos y días normales.
+- Comprueba el reloj y las cuentas atrás.
+
+![Captura real: horario diario con datos ficticios](capturas/02-dia.png)
+
+La copia personal utiliza la hora real, sin simulación. Fuera del horario lectivo es normal que indique que no hay clase. Para probar la PWA y el modo sin conexión, sigue [Pruebas en local](INSTALACION.md).
+
+## 11. Si algo no funciona
+
+- No ves el cambio: guarda, comprueba la carpeta correcta y recarga.
+- Una materia no aparece: comprueba que su código existe en subjects.
+- La página queda en blanco: revisa las comas, comillas y corchetes que acabas de editar.
+- Una fecha no se muestra: revisa el formato año-mes-día y el intervalo del calendario.
+- No puedes arreglarlo: recupera únicamente el archivo afectado del ZIP original y repite el último paso.
+
+Haz cambios de uno en uno. Si modificas varios archivos, guarda una copia anterior. [Personalización y caché](PERSONALIZACION.md).
+
+## 12. Usa tu horario en privado (opcional)
+
+Puedes quedarte con los archivos en tu ordenador, sin crear ninguna cuenta. Si quieres acceder desde otros dispositivos, sigue [Publicación privada](VERCEL.md).
+
+Antes de usar datos reales, comprueba con datos ficticios que el acceso a la web y a los archivos está protegido. No publiques información de tu centro ni de otras personas.
 
 [Elegir otro método](../README.md)
