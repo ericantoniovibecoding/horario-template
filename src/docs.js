@@ -93,12 +93,83 @@ function initLicenseDialog(doc,fetchFile){
  modal.addEventListener('close',()=>{request++;status.hidden=true;if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;});
  return modal;
 }
-if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel,introModel,initLicenseDialog,layoutStep};
+
+function spanishVoice(voices){
+ const es=voices.filter(v=>/^es(?:[-_]|$)/i.test(v.lang));
+ return es.find(v=>/^es[-_]ES$/i.test(v.lang)&&v.localService)||es.find(v=>/^es[-_]ES$/i.test(v.lang))||es.find(v=>v.localService)||es[0];
+}
+function speechChunks(text){
+ const words=text.trim().split(/\s+/).filter(Boolean),chunks=[];let current='';
+ for(const word of words){
+  if(current&&current.length+word.length+1>180){chunks.push(current);current='';}
+  current+=(current?' ':'')+word;
+  if(/[.!?;:]$/.test(word)&&current.length>=70){chunks.push(current);current='';}
+ }
+ if(current)chunks.push(current);
+ return chunks;
+}
+function initStepSpeech(doc,win){
+ const synth=win.speechSynthesis;
+ if(!synth||typeof win.SpeechSynthesisUtterance!=='function')return {mount(){},stop(){}};
+ let active=null;
+ function stop(){
+  if(!active)return;
+  const previous=active;active=null;
+  previous.button.setAttribute('aria-pressed','false');
+  previous.label.textContent='Escuchar';
+  synth.cancel();
+ }
+ synth.getVoices();
+ function mount(root){
+  const header=root.querySelector('.step-heading'),tag=header?.querySelector('.step-tag'),content=root.querySelector('.step-content');
+  if(!tag||!content)return;
+  const copy=content.cloneNode(true);
+  copy.querySelectorAll('pre,figure,.code-toolbar,[hidden]').forEach(node=>node.remove());
+  const blocks=Array.from(copy.querySelectorAll('p,li,h3,h4,th,td')).filter(node=>!node.querySelector('p,li,h3,h4,th,td')).map(node=>node.textContent.trim()).filter(Boolean);
+  const title=header.querySelector('h2')?.textContent.trim()||'';
+  const chunks=[...speechChunks(title),...(blocks.length?blocks:[copy.textContent]).flatMap(speechChunks)];
+  if(!chunks.length)return;
+  const row=doc.createElement('div');row.className='step-heading-tools';
+  tag.replaceWith(row);row.append(tag);
+  const button=doc.createElement('button');button.type='button';button.className='step-listen';button.setAttribute('aria-pressed','false');
+  button.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>';
+  const label=doc.createElement('span');label.textContent='Escuchar';button.append(label);
+  const status=doc.createElement('span');status.className='step-listen-status';status.setAttribute('role','status');
+  row.append(button,status);
+  button.addEventListener('click',()=>{
+   status.textContent='';
+   if(active?.button===button){stop();return;}
+   stop();
+   const voices=synth.getVoices(),voice=spanishVoice(voices);
+   if(voices.length&&!voice){status.textContent='No hay una voz en español disponible.';return;}
+   const session={button,label,utterance:null,index:0};active=session;
+   button.setAttribute('aria-pressed','true');label.textContent='Detener';
+   function next(){
+    if(active!==session)return;
+    if(session.index>=chunks.length){active=null;button.setAttribute('aria-pressed','false');label.textContent='Escuchar';return;}
+    const utterance=new win.SpeechSynthesisUtterance(chunks[session.index++]);
+    session.utterance=utterance;
+    utterance.lang=voice?.lang||'es-ES';
+    if(voice)utterance.voice=voice;
+    utterance.rate=1;
+    utterance.onend=next;
+    utterance.onerror=()=>{if(active!==session)return;stop();status.textContent='No se ha podido reproducir el audio.';};
+    try{synth.speak(utterance);}catch{stop();status.textContent='No se ha podido reproducir el audio.';}
+   }
+   next();
+  });
+ }
+ win.addEventListener('pagehide',stop);
+ return {mount,stop};
+}
+
+if(typeof module!=='undefined')module.exports={spanishVoice,speechChunks,markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel,introModel,initLicenseDialog,layoutStep};
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);let request=0;let previousProgress=null;const sidebar=$('sidebar'),toggle=$('nav-toggle');
  function closeMenu(){sidebar.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
  toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
  const licenseDialog=initLicenseDialog(document,(...args)=>fetch(...args));
+ const stepSpeech=initStepSpeech(document,window);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!licenseDialog?.open)closeMenu();});
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
@@ -127,6 +198,7 @@ if(typeof document!=='undefined'){
   const a=document.createElement('a');a.textContent=text;a.href=href;if(kind)a.className=kind;return a;
  }
  async function render(){
+  stepSpeech.stop();
   const current=++request,{page:guide,route,step:requested,routeStep}=routeView(location.hash);
   const active=route?.id||guide?.id||'inicio';
   document.querySelectorAll('[data-page]').forEach(a=>{
@@ -196,6 +268,7 @@ if(typeof document!=='undefined'){
     if(a.getAttribute('href')==='#inicio'&&route&&!isRoute){a.setAttribute('href',back);a.textContent='Volver a mi paso';}
    });
    document.querySelectorAll('[data-help]').forEach(a=>{const target=pages.find(p=>p.id===a.dataset.help);if(target)a.href=stepHref(target,route,parentStep);});
+   stepSpeech.mount(body);
    addCopyButtons(body);
    body.classList.add('article-enter');
    body.setAttribute('aria-busy','false');

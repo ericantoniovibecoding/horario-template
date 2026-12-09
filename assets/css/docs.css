@@ -1055,3 +1055,11 @@ body:not(.view-home) .sidebar .brand.identity-brand:is(:hover,:focus-visible) .i
 body:not(.view-home) .sidebar .project-meta.identity-meta{padding:10px 4px 14px;gap:8px}
 body:not(.view-home) .sidebar .opensource-status{color:#bcbcbc}
 body:not(.view-home) .sidebar .opensource-status .dot{background:#d2d2d2;box-shadow:0 0 8px #ffffff24}
+
+/* Optional tutorial narration, aligned with the step label. */
+.step-heading-tools{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:4px;}
+.step-heading-tools .step-listen{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:5px 10px;margin-left:auto;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font:500 12px/1.3 var(--mono);cursor:pointer;white-space:nowrap;}
+.step-heading-tools .step-listen:hover,.step-heading-tools .step-listen[aria-pressed="true"]{color:var(--text);border-color:var(--muted);background:var(--panel-raised,var(--panel));}
+.step-heading-tools .step-listen:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.step-listen-status{flex-basis:100%;color:var(--muted);font-size:12px;}
+.step-listen-status:empty{display:none;}
