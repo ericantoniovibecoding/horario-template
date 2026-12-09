@@ -564,3 +564,14 @@ body:has(.license-dialog[open]) { overflow:hidden; }
  .license-text { padding:11px; font-size:11px; }
  .license-footer a { font-size:12px; }
 }
+
+/* Archivo LICENSE en una ventana de terminal de solo lectura. */
+.license-terminal { min-width:0; border:1px solid #3d5947; border-radius:10px; background:#080d0a; overflow:hidden; }
+.license-terminal-bar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 13px; border-bottom:1px solid #34463a; background:#19251e; color:#dce8df; font:500 11px/1.5 "JetBrains Mono",Consolas,monospace; }
+.license-terminal-type { margin-left:auto; color:#9cafa2; font-size:9px; letter-spacing:.04em; }
+.license-terminal-command { padding:12px 15px 0; color:#82ee9c; font:500 12px/1.5 "JetBrains Mono",Consolas,monospace; }
+.license-terminal-command span { color:#b0ffc1; margin-right:6px; }
+.license-terminal-scroll { min-width:0; max-height:min(350px,42dvh); overflow:auto; scrollbar-color:#47654e #080d0a; scrollbar-width:thin; }
+.license-terminal-scroll:focus-visible { outline:2px solid #82ee9c; outline-offset:-3px; }
+.license-terminal .license-text { margin:0; border:0; border-radius:0; padding:12px 15px 18px; background:transparent; color:#b0ffc1; font-size:12px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:480px) { .license-terminal-bar { padding:9px 10px; gap:8px; } .license-terminal-command { padding:10px 11px 0; } .license-terminal .license-text { padding:10px 11px 14px; font-size:11px; } .license-terminal-scroll { max-height:40dvh; } }
