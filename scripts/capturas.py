@@ -41,6 +41,24 @@ def check_preview_glow(browser, url):
             assert page.locator(".home-github-signature").is_visible()
             assert page.locator(".home-github-signature").evaluate("el => el.getBoundingClientRect().right <= document.querySelector('.topbar-actions').getBoundingClientRect().left")
             assert page.locator(".home-github-signature").get_attribute("href") == "https://github.com/ericantoniovibecoding"
+            repo_link = page.locator(".topbar .repo-code-link")
+            assert repo_link.is_visible()
+            assert repo_link.locator("svg").count() == 2
+            assert repo_link.get_attribute("href") == "https://github.com/ericantoniovibecoding/horario-template"
+            page.locator("#nav-toggle").click()
+            menu = page.locator("#resource-menu")
+            assert menu.is_visible()
+            assert menu.locator(".nav-link").count() == 9
+            assert menu.locator("[data-page='inicio'][aria-current='page']").count() == 1
+            assert menu.locator("a[href='#manual']").count() == 1
+            assert menu.evaluate("el => { const r=el.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight+1 }")
+            assert page.locator("#menu-close").is_visible()
+            page.locator("#menu-close").click()
+            assert menu.is_hidden()
+            assert page.locator("#nav-toggle").evaluate("el => el === document.activeElement")
+            page.locator("#nav-toggle").click()
+            page.keyboard.press("Escape")
+            assert menu.is_hidden()
             assert page.locator("#home .home-author").count() == 0
             assert page.locator("#home .home-footline a").count() == 2
             assert page.locator("#home .home-footline a[data-license]").is_visible()

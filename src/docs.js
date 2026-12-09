@@ -188,6 +188,7 @@ if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);let request=0;let previousProgress=null;const resourceMenu=$('resource-menu'),toggle=$('nav-toggle');
  function closeMenu(restoreFocus=false){resourceMenu.hidden=true;toggle.setAttribute('aria-expanded','false');if(restoreFocus)toggle.focus({preventScroll:true});}
  toggle.addEventListener('click',()=>{const open=resourceMenu.hidden;resourceMenu.hidden=!open;toggle.setAttribute('aria-expanded',String(open));});
+ $('menu-close')?.addEventListener('click',()=>closeMenu(true));
  const licenseDialog=initLicenseDialog(document,(...args)=>fetch(...args));
  const stepSpeech=initStepSpeech(document,window);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!licenseDialog?.open&&!resourceMenu.hidden){e.preventDefault();closeMenu(true);}});
@@ -249,7 +250,7 @@ if(typeof document!=='undefined'){
   $('method-label').textContent='MÉTODOS';
   const body=$('article-body'),nav=$('article-nav');
   nav.replaceChildren();
-  document.querySelectorAll('[data-help]').forEach(a=>{a.href='#'+a.dataset.help;});
+  document.querySelectorAll('[data-help]').forEach(a=>{a.href='#'+a.dataset.help;if(a.dataset.help===guide?.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   $('home').hidden=!!guide;$('article').hidden=!guide;
   document.body.classList.toggle('view-home',!guide);
   body.setAttribute('aria-busy',String(!!guide));
