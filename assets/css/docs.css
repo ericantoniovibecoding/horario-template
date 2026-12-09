@@ -1230,3 +1230,51 @@ body:not(.view-home) .footer{border:0;margin-top:24px}
   body:not(.view-home) .inline-step-menu .step-selector-next{font-size:13px}
   body:not(.view-home) .inline-step-menu .step-selector-next::after{content:none}
 }
+
+/* v53 - Editorial tutorial layout and dedicated prompt-copy controls. */
+body:not(.view-home) .article{--reading-width:78ch;--visual-width:1160px}
+body:not(.view-home) .article-head,body:not(.view-home) .reader-heading,body:not(.view-home) .intro-panel,body:not(.view-home) .article-nav{width:100%;max-width:var(--visual-width);margin-inline:auto}
+body:not(.view-home) .reader-heading h1{max-width:36ch;text-wrap:balance}
+body:not(.view-home) .reader-heading{margin-bottom:clamp(20px,3vw,34px)}
+body:not(.view-home) .tutorial-step{padding-top:clamp(12px,2vw,22px)}
+body:not(.view-home) .step-heading,body:not(.view-home) .step-content{width:100%;max-width:var(--reading-width);margin-inline:auto}
+body:not(.view-home) .tutorial-step:has(.step-content>.step-illustrated,.step-content>.doc-shot,.step-content>.table-wrap) :is(.step-heading,.step-content){max-width:var(--visual-width)}
+body:not(.view-home) .step-heading{margin-bottom:clamp(18px,2.4vw,28px)}
+body:not(.view-home) .tutorial-step h2{max-width:38ch;text-wrap:balance}
+body:not(.view-home) .step-content :is(p,li),body:not(.view-home) .intro-content :is(p,li){font-size:clamp(16px,1.3vw,18px);line-height:1.75;color:#e3e3e3}
+body:not(.view-home) .step-content p{margin:0 0 1.05em}
+body:not(.view-home) .step-content :is(ul,ol),body:not(.view-home) .intro-content :is(ul,ol){padding-inline-start:1.4em;margin:.55em 0 1.3em}
+body:not(.view-home) .step-content li,body:not(.view-home) .intro-content li{padding-inline-start:.2em;margin:.45em 0}
+body:not(.view-home) .step-content li::marker{color:#aaa}
+body:not(.view-home) .step-content :is(h3,h4){margin:1.8em 0 .65em;line-height:1.35;text-wrap:balance;color:#f4f4f4}
+body:not(.view-home) .step-content>:is(p,ul,ol,h3,h4,.code-block){max-width:var(--reading-width)}
+body:not(.view-home) .step-content .doc-shot{max-width:min(100%,1040px);margin:clamp(20px,3vw,36px) 0}
+body:not(.view-home) .step-content .doc-shot figcaption{max-width:72ch;margin-top:12px}
+body:not(.view-home) .step-content .step-illustrated .doc-shot{margin:0;max-width:100%}
+body:not(.view-home) .step-content .step-illustrated{margin-bottom:clamp(24px,4vw,40px)}
+body:not(.view-home) .article .code-block{margin:24px 0 30px;padding:clamp(14px,2.4vw,24px);background:#191919;border:0;border-radius:10px;box-shadow:none}
+body:not(.view-home) .article .code-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;min-height:44px;padding:0 0 14px;background:transparent;border:0;border-radius:0}
+body:not(.view-home) .article .copy-label{font:600 13px/1.4 var(--sans);color:#c6c6c6;overflow-wrap:anywhere}
+body:not(.view-home) .article .code-toolbar .copy-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0;padding:8px 13px;font:600 13px/1.35 var(--sans);color:#111;background:#e8e8e8;border:0!important;border-radius:6px;white-space:nowrap;box-shadow:none!important}
+body:not(.view-home) .article .code-toolbar .copy-button:is(:hover,:focus-visible){color:#111;background:#fff;transform:none}
+body:not(.view-home) .article .copy-button svg{width:17px;height:17px;flex:none}
+body:not(.view-home) .article .copy-button.is-copied{color:#f4f4f4;background:#383838}
+body:not(.view-home) .article .copy-status:not(.copy-error){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body:not(.view-home) .article .copy-status.copy-error{grid-column:1/-1;font:400 12px/1.5 var(--sans);color:#ddd}
+body:not(.view-home) .article .code-block pre{margin:0;padding:0;border:0;background:transparent;overflow:visible}
+body:not(.view-home) .article .prompt-block pre code{font:400 clamp(15px,1.3vw,17px)/1.7 var(--sans);color:#eee;white-space:pre-wrap;overflow-wrap:anywhere}
+body:not(.view-home) .article .technical-block pre code{font:400 clamp(13px,1.15vw,15px)/1.75 var(--mono);color:#dedede}
+@media(min-width:1000px){
+ body:not(.view-home) .step-illustrated{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:clamp(24px,4vw,56px)}
+}
+@media(max-width:999px){
+ body:not(.view-home) .step-content .step-illustrated .doc-shot{margin:24px 0 0}
+ body:not(.view-home) .step-content :is(p,ul,ol,h3,h4,.code-block){max-width:100%}
+}
+@media(max-width:640px){
+ body:not(.view-home) .article .code-block{margin:20px 0 24px;padding:14px}
+ body:not(.view-home) .article .code-toolbar{gap:8px;padding-bottom:12px}
+ body:not(.view-home) .article .code-toolbar .copy-button{padding:8px 10px;font-size:12px}
+ body:not(.view-home) .article .prompt-block pre code{font-size:15px;line-height:1.65}
+ body:not(.view-home) .step-content :is(p,li){font-size:16px;line-height:1.7}
+}

@@ -91,6 +91,21 @@ try:
         select.wait_for()
         assert select.locator("option").count() > 1
         assert select.input_value() == "1"
+        # Los prompts conservan el contenido original y el botón se adapta a pantallas pequeñas.
+        load("/#ia~2")
+        prompt = page.locator(".prompt-block").first
+        prompt.wait_for()
+        assert prompt.locator(".copy-label").inner_text() == "Prompt para ChatGPT"
+        expected = prompt.locator("pre code").text_content()
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async value => {window.__copiedPrompt = value;}}})")
+        for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568)]:
+            page.set_viewport_size({"width": width, "height": height})
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            assert prompt.locator(".copy-button").is_visible()
+            prompt.locator(".copy-button").click()
+            assert prompt.locator(".copy-button").inner_text() == "Copiado"
+            assert page.evaluate("window.__copiedPrompt") == expected
+        page.set_viewport_size({"width": 1440, "height": 900})
         load("/demo.html")
         page.locator("#simulation-button").click()
         page.locator("#simulation-subject").select_option("INF")

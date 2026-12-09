@@ -3,7 +3,7 @@ function markdownToHtml(markdown){
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const inline=s=>{let out='',at=0;for(const m of s.matchAll(/`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g)){out+=esc(s.slice(at,m.index));if(m[1])out+='<code>'+esc(m[1])+'</code>';else if(m[2]){let dest=m[3];const links={"GUIA_CHATGPT.md":"#guia-chatgpt","MANUAL.md":"#manual","CHATGPT_GITHUB.md":"#chatgpt-github","CHATGPT_ARCHIVOS.md":"#chatgpt-archivos","SOLO_HORARIO.md":"#solo-horario","HORARIO.md":"#horario","CALENDARIO.md":"#calendario","PERSONALIZACION.md":"#personalizacion","CONTROLES.md":"#controles","VERCEL.md":"#vercel","IA.md":"#ia","INSTALACION.md":"#instalacion","ACCESO_RAPIDO.md":"#acceso-rapido","../README.md":"#inicio","../data/schedule.js":"data/schedule.js","../data/calendar.js":"data/calendar.js","../descargas/horario-personal.zip":"descargas/horario-personal.zip"};if(Object.prototype.hasOwnProperty.call(links,dest))dest=links[dest];const safe=/^(?:#[A-Za-z0-9_-]+|https:\/\/[^\s]+|[A-Za-z0-9_./-]+)$/.test(dest)&&!dest.startsWith('//');out+=safe?'<a href="'+esc(dest)+'"'+(dest==='descargas/horario-personal.zip'?' download':'')+'>'+esc(m[2])+'</a>':esc(m[2]);}else out+='<strong>'+esc(m[4])+'</strong>';at=m.index+m[0].length;}return out+esc(s.slice(at));};
  const lines=markdown.replace(/\r/g,'').split('\n');let i=0,out=[];const row=s=>s.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
- while(i<lines.length){const line=lines[i];if(!line.trim()){i++;continue;}if(line.startsWith('```')){i++;let code=[];while(i<lines.length&&!lines[i].startsWith('```'))code.push(lines[i++]);i++;out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');continue;}
+ while(i<lines.length){const line=lines[i];if(!line.trim()){i++;continue;}if(line.startsWith('```')){const lang=line.slice(3).trim().toLowerCase();const attr=/^[a-z0-9_+-]{1,24}$/.test(lang)?' data-language="'+esc(lang)+'"':'';i++;let code=[];while(i<lines.length&&!lines[i].startsWith('```'))code.push(lines[i++]);i++;out.push('<pre'+attr+'><code>'+esc(code.join('\n'))+'</code></pre>');continue;}
  const image=line.match(/^!\[([^\]]+)\]\((capturas\/[a-z0-9-]+\.(?:png|svg))\)$/);
  if(image){const alt=esc(image[1]),src=esc('docs/'+image[2]);out.push('<figure class="doc-shot"><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img src="'+src+'" alt="'+alt+'" loading="lazy"></a><figcaption>'+alt+'</figcaption><p class="shot-fallback" hidden>Captura no disponible. Puedes comprobar esta parte en la demostración.</p></figure>');i++;continue;}
  const h=line.match(/^(#{1,4}) (.+)$/);if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');i++;continue;}
@@ -181,20 +181,38 @@ if(typeof document!=='undefined'){
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
- function addCopyButtons(root){
+ function addCopyButtons(root,guide){
+  const promptGuide=['ia','chatgpt-github','chatgpt-archivos','guia-chatgpt'].includes(guide?.id);
   root.querySelectorAll('pre').forEach(pre=>{
    if(pre.parentElement?.classList.contains('code-block'))return;
    const code=pre.querySelector('code');if(!code)return;
-   const wrapper=document.createElement('div');wrapper.className='code-block';
+   const original=code.textContent,lang=pre.dataset.language;
+   const isPrompt=promptGuide&&lang==='text';
+   const wrapper=document.createElement('div');wrapper.className='code-block'+(isPrompt?' prompt-block':' technical-block');
    const toolbar=document.createElement('div');toolbar.className='code-toolbar';
-   const label=document.createElement('span');label.textContent='> texto para copiar';
-   const button=document.createElement('button');button.type='button';button.textContent='Copiar';
+   const label=document.createElement('span');label.className='copy-label';
+   label.textContent=isPrompt?'Prompt para ChatGPT':({js:'JavaScript',html:'HTML',css:'CSS',bash:'Terminal',json:'JSON'}[lang]||'Texto para copiar');
+   const button=document.createElement('button');button.type='button';button.className='copy-button';
+   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.7');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');icon.setAttribute('aria-hidden','true');
+   const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('x','8');rect.setAttribute('y','8');rect.setAttribute('width','12');rect.setAttribute('height','12');rect.setAttribute('rx','2');
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2');
+   icon.append(rect,path);
+   const buttonLabel=document.createElement('span');const copyText=isPrompt?'Copiar prompt':'Copiar';buttonLabel.textContent=copyText;
+   button.append(icon,buttonLabel);
    const status=document.createElement('span');status.className='copy-status';status.setAttribute('role','status');
    button.addEventListener('click',async()=>{
-    try{if(!navigator.clipboard?.writeText)throw Error('clipboard');await navigator.clipboard.writeText(code.textContent);status.textContent='Copiado';}
-    catch{status.textContent='Selecciona el texto y cópialo manualmente.';const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);}
+    buttonLabel.textContent=copyText;button.classList.remove('is-copied');status.textContent='';status.classList.remove('copy-error');
+    try{
+     if(!navigator.clipboard?.writeText)throw Error('clipboard');
+     await navigator.clipboard.writeText(original);
+     buttonLabel.textContent='Copiado';button.classList.add('is-copied');status.textContent=isPrompt?'Prompt copiado al portapapeles.':'Texto copiado al portapapeles.';
+    }catch{
+     status.classList.add('copy-error');status.textContent='Selecciona el texto y cópialo manualmente.';
+     const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);
+    }
    });
-   toolbar.append(label,status,button);pre.replaceWith(wrapper);wrapper.append(toolbar,pre);
+   toolbar.append(label,button,status);pre.replaceWith(wrapper);wrapper.append(toolbar,pre);
   });
  }
  function makeLink(text,href,kind){
@@ -273,7 +291,7 @@ if(typeof document!=='undefined'){
    });
    document.querySelectorAll('[data-help]').forEach(a=>{const target=pages.find(p=>p.id===a.dataset.help);if(target)a.href=stepHref(target,route,parentStep);});
    stepSpeech.mount(body);
-   addCopyButtons(body);
+   addCopyButtons(body,guide);
    body.classList.add('article-enter');
    body.setAttribute('aria-busy','false');
    body.querySelectorAll('.doc-shot img').forEach(img=>{

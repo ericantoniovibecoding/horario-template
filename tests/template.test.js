@@ -2,6 +2,8 @@
 const assert=require('node:assert/strict');
 const {resolveZone}=require('../src/timezone.js');
 const {markdownToHtml}=require('../src/docs.js');
+assert.equal(markdownToHtml('```text\nHola <mundo>\n```'),'<pre data-language="text"><code>Hola &lt;mundo&gt;</code></pre>');
+assert.equal(markdownToHtml('```js\nconst x = 1;\n```'),'<pre data-language="js"><code>const x = 1;</code></pre>');
 const {stateAt,shortcutAction}=require('../src/app.js');
 assert.equal(resolveZone('auto','auto','Asia/Tokyo'),'Asia/Tokyo');
 assert.equal(resolveZone('auto','UTC','Asia/Tokyo'),'UTC');
