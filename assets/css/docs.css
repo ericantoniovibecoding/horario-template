@@ -413,3 +413,32 @@ body.view-home {
  .home-preview-bar { padding: 8px 10px; }
  .home-footline { font-size: 9px; }
 }
+
+/* Firma de autor integrada en el pie de la portada. */
+.home-footline { align-items: center; }
+.home-author {
+  margin: 0;
+  min-width: 0;
+  font: 400 12px/1.65 var(--home-sans);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.home-author strong { color: var(--accent); font-weight: 600; }
+.home-author a {
+  display: inline-flex; align-items: center; gap: 5px;
+  max-width: 100%; vertical-align: middle;
+  color: var(--accent); font-weight: 500;
+  text-decoration: underline; text-decoration-color: transparent;
+  text-underline-offset: 3px; overflow-wrap: anywhere;
+}
+.home-author a svg { width: 14px; height: 14px; flex: none; }
+.home-author a:hover { color: var(--accent-strong); text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+ .home-author a { transition: color .18s ease, text-decoration-color .18s ease; }
+ .home-author a svg { transition: transform .18s ease; }
+ .home-author a:hover svg { transform: translateY(-2px); }
+}
+@media (max-width: 600px) {
+ .home-footline { justify-content: center; text-align: center; gap: 7px; }
+ .home-author { flex-basis: 100%; font-size: 11px; }
+}
