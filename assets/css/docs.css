@@ -1230,21 +1230,3 @@ body:not(.view-home) .footer{border:0;margin-top:24px}
   body:not(.view-home) .inline-step-menu .step-selector-next{font-size:13px}
   body:not(.view-home) .inline-step-menu .step-selector-next::after{content:none}
 }
-
-/* v51 - Showcase hover effect, exclusively for the two homepage previews. */
-.view-home .home-dashboard .home-previews{perspective:1400px}
-.view-home .home-dashboard .preview-image-link{position:relative;display:block;overflow:hidden;border-radius:8px;isolation:isolate;transform:translateZ(0);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.view-home .home-dashboard .preview-image-link::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#ffffff24,transparent 42%),linear-gradient(135deg,#ffffff12,transparent 48%,#ffffff0d 72%,transparent);opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:2}
-.view-home .home-dashboard .preview-image-link img{display:block;width:100%;height:auto;opacity:1;transform:scale(1);transform-origin:center;transition:transform .55s cubic-bezier(.22,.61,.36,1),filter .35s ease;backface-visibility:hidden}
-.view-home .home-dashboard :is(.home-preview,.home-calendar-preview){transition:border-color .3s ease,box-shadow .35s ease}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .view-home .home-dashboard .preview-image-link:hover{transform:translateY(-3px) rotateX(1.2deg) rotateY(-1.2deg)}
- .view-home .home-dashboard .preview-image-link:hover::before{opacity:1}
- .view-home .home-dashboard .preview-image-link:hover img{opacity:1;transform:scale(1.045);filter:brightness(1.04) contrast(1.03)}
- .view-home .home-dashboard :is(.home-preview,.home-calendar-preview):has(.preview-image-link:hover){border-color:#ffffff40;box-shadow:0 12px 32px #0005,0 0 18px #ffffff12!important}
-}
-.view-home .home-dashboard .preview-image-link:focus-visible{outline:2px solid #f4f4f4;outline-offset:-3px}
-@media(prefers-reduced-motion:reduce){
- .view-home .home-dashboard .preview-image-link,.view-home .home-dashboard .preview-image-link::before,.view-home .home-dashboard .preview-image-link img,.view-home .home-dashboard :is(.home-preview,.home-calendar-preview){transition:none!important;transform:none!important}
- .view-home .home-dashboard .preview-image-link:hover img{opacity:1;filter:none}
-}
