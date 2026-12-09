@@ -1293,14 +1293,13 @@ body:not(.view-home) .step-content> :is(p,ul,ol):last-child{margin-bottom:0}
  body:not(.view-home) .step-content .doc-shot figcaption{font-size:12px}
 }
 
-/* v55 · Flotación exclusiva de las dos capturas de Vista previa. */
-/* Sin animaciones de entrada que arrastren los marcos, barras o textos. */
+
+/* v57 · Halo blanco estático exclusivamente detrás de las capturas de portada. */
 .view-home .home-dashboard :is(.home-copy,.home-art,.route-card,.terminal-window,.terminal-cursor,.identity-cursor){
  animation:none;
 }
 .view-home .topbar .identity-cursor{animation:none;opacity:1}
 .view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"]){
- /* Espacio para el giro, el desplazamiento y el halo dentro del marco fijo. */
  box-sizing:border-box;
  padding:14px;
  overflow:hidden;
@@ -1310,35 +1309,16 @@ body:not(.view-home) .step-content> :is(p,ul,ol):last-child{margin-bottom:0}
  width:100%;
  height:auto;
  border-radius:3px;
- transform-origin:center;
+ animation:none;
+ transform:none;
+ transition:none;
+ opacity:1;
+ box-shadow:0 0 6px #ffffff20,0 0 12px #ffffff26;
+}
+.view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"]):hover>img{
+ opacity:1;
 }
 .view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"]):focus-visible{
  outline:2px solid #fff;
  outline-offset:-3px;
-}
-@keyframes home-preview-float{
- 0%,100%{
-  transform:translateY(-5px) rotate(-.5deg);
-  box-shadow:0 0 0 1px #ffffff18,0 0 5px #ffffff12;
- }
- 50%{
-  transform:translateY(5px) rotate(.5deg);
-  box-shadow:0 0 0 1px #ffffff24,0 0 6px #ffffff1a;
- }
-}
-@media(prefers-reduced-motion:no-preference){
- .view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"])>img{
-  animation:home-preview-float 5.6s ease-in-out infinite;
- }
- .view-home .home-dashboard .home-previews .preview-image-link[href="./calendar.html"]>img{
-  animation-delay:-2s;
- }
-}
-@media(prefers-reduced-motion:reduce){
- .view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"])>img{
-  animation:none!important;
-  transform:none;
-  box-shadow:none;
-  transition:none;
- }
 }
