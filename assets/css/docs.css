@@ -1045,3 +1045,13 @@ body :is(button,.nav-link,.article-nav a,.license-trigger,.home-method,.resource
 .difficulty-meter i:nth-child(2){height:9px}
 .difficulty-meter i:nth-child(3){height:13px}
 .method-difficulty .difficulty-meter i:first-child,.method-difficulty[data-level="2"] .difficulty-meter i:nth-child(2),.method-difficulty[data-level="3"] .difficulty-meter i{background:#e2e2e2}
+
+/* v45 · Marca lateral unificada con la identidad monocromática de portada. */
+body:not(.view-home) .sidebar .brand.identity-brand{gap:8px;padding:4px 3px;color:#f4f4f4;font:600 19px/1.2 var(--display,"Space Grotesk",Inter,system-ui,sans-serif);letter-spacing:-.045em}
+body:not(.view-home) .sidebar .brand.identity-brand .identity-logo.identity-prompt{display:grid;place-items:center;width:26px;height:26px;flex:none;border:0;border-radius:0;background:transparent;box-shadow:none;color:#eee}
+body:not(.view-home) .sidebar .brand.identity-brand .identity-logo svg{width:24px;height:24px}
+body:not(.view-home) .sidebar .brand.identity-brand .identity-name,body:not(.view-home) .sidebar .brand.identity-brand .identity-name>span{color:#f4f4f4;font:inherit;letter-spacing:inherit}
+body:not(.view-home) .sidebar .brand.identity-brand:is(:hover,:focus-visible) .identity-logo.identity-prompt{background:transparent;box-shadow:none;filter:drop-shadow(0 0 7px #ffffff50)}
+body:not(.view-home) .sidebar .project-meta.identity-meta{padding:10px 4px 14px;gap:8px}
+body:not(.view-home) .sidebar .opensource-status{color:#bcbcbc}
+body:not(.view-home) .sidebar .opensource-status .dot{background:#d2d2d2;box-shadow:0 0 8px #ffffff24}
