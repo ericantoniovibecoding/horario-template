@@ -44,6 +44,17 @@ try:
         page.keyboard.press("Escape")
         assert page.locator("#resource-menu").is_hidden()
         capture("01-inicio")
+        # El efecto de portada respeta la preferencia de movimiento reducido.
+        previews = page.locator(".home-dashboard .preview-image-link")
+        assert previews.count() == 2
+        previews.first.hover()
+        assert previews.first.locator("img").evaluate("el => getComputedStyle(el).transform") == "none"
+        page.emulate_media(reduced_motion="no-preference")
+        page.mouse.move(0, 0)
+        previews.first.hover()
+        page.wait_for_function("getComputedStyle(document.querySelector('.preview-image-link img')).transform !== 'none' && getComputedStyle(document.querySelector('.preview-image-link img')).transform !== 'matrix(1, 0, 0, 1, 0, 0)'")
+        page.mouse.move(0, 0)
+        page.emulate_media(reduced_motion="reduce")
         # Comprueba selección directa y navegación anterior/siguiente.
         load("/#chatgpt-github")
         select = page.locator("#tutorial-step-select")
