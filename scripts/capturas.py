@@ -29,7 +29,10 @@ def check_preview_glow(browser, url):
             page = context.new_page()
             page.goto(url + "/", wait_until="domcontentloaded")
             title = page.locator("#start-title")
-            assert title.get_attribute("aria-label") == "Horario Template"
+            assert title.get_attribute("aria-label") == "Todo en orden."
+            assert title.locator(".cmd-word").evaluate_all("els => els.map(el => Array.from(el.querySelectorAll('.cmd-letter')).map(c=>c.textContent).join('')).join(' ')") == "Todo en orden."
+            assert "Space Grotesk" in title.evaluate("el => getComputedStyle(el).fontFamily")
+            assert page.locator(".landing-lead").inner_text() == "Tu horario. Tu calendario. A tu manera."
             assert title.evaluate("el => el.classList.contains(\'is-typing\') || getComputedStyle(el).animationName === \'none\'")
             page.wait_for_function("!document.querySelector(\'#start-title\').classList.contains(\'is-typing\')")
             assert title.evaluate("el => Array.from(el.querySelectorAll(\'.cmd-letter\')).every(c => getComputedStyle(c).opacity === \'1\')")

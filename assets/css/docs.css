@@ -1216,7 +1216,7 @@ body.view-home #home.home-landing{width:min(100%,1440px);margin:0 auto;padding:0
 body.view-home #home .landing-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(34px,5vw,76px) 0 clamp(32px,4.5vw,68px);min-width:0}
 body.view-home #home .landing-kicker,body.view-home #home .landing-index{font:500 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--muted);margin:0 0 12px}
 body.view-home #home .landing-kicker span{margin:0 7px;color:#686868}
-body.view-home #start-title{font:600 clamp(28px,6.1vw,94px)/1.12 var(--mono);letter-spacing:-.07em;margin:0 0 18px;max-width:100%;color:#f2f2f2;text-align:center;overflow-wrap:normal;word-break:normal;text-shadow:none}
+body.view-home #start-title{font:600 clamp(28px,6.1vw,94px)/1.12 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.07em;margin:0 0 18px;max-width:100%;color:#f2f2f2;text-align:center;overflow-wrap:normal;word-break:normal;text-shadow:none}
 body.view-home #start-title .cmd-word{display:inline-block;white-space:nowrap}
 body.view-home #start-title .cmd-sign{font-weight:400;color:#a6a6a6;margin-right:.14em}
 body.view-home #start-title .cmd-cursor{color:#a6a6a6;letter-spacing:0}
