@@ -219,6 +219,18 @@ try:
         assert page.locator("#timezone-select").input_value() == "Asia/Tokyo"
         capture("06-zona")
         load("/calendar.html")
+        # El tema CMD del calendario es independiente de la documentación y del horario.
+        page.locator(".calendar-day").first.wait_for()
+        assert page.locator("body").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(8, 8, 8)"
+        assert "Lucida Console" in page.locator("body").evaluate("el => getComputedStyle(el).fontFamily")
+        assert page.locator(".calendar-panel").first.evaluate("el => getComputedStyle(el).borderRadius") == "0px"
+        assert page.locator(".calendar-day").first.evaluate("el => getComputedStyle(el).borderRadius") == "0px"
+        for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568)]:
+            page.set_viewport_size({"width": width, "height": height})
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Calendario: desbordamiento a {width}px"
+            assert page.locator("#cal-today").is_visible()
+            assert page.locator("#timezone-select").is_visible()
+        page.set_viewport_size({"width": 1440, "height": 900})
         page.locator("#cal-days button").filter(has_text="24").first.click()
         assert "Vacaciones" in page.locator("#cal-selected-info").inner_text()
         capture("04-vacaciones")
