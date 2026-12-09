@@ -185,6 +185,30 @@ try:
             print(f"Lector CMD: {width}px, navegación, tema, imagen y ancho: OK", flush=True)
             assert page.locator(".step-illustrated").evaluate("el => getComputedStyle(el).display") == ("grid" if width >= 1000 else "block")
         page.set_viewport_size({"width": 1440, "height": 900})
+        # La narración conserva inicio y parada. Se simula el motor de voz porque CI no dispone de altavoces.
+        page.evaluate("""() => {
+            window.__narration = {spoken: [], cancelled: 0};
+            const synth = window.speechSynthesis;
+            Object.defineProperty(synth, 'getVoices', {configurable:true, value: () => []});
+            Object.defineProperty(synth, 'speak', {configurable:true, value: utterance => window.__narration.spoken.push({text:utterance.text, lang:utterance.lang})});
+            Object.defineProperty(synth, 'cancel', {configurable:true, value: () => {window.__narration.cancelled++;}});
+        }""")
+        listen = page.locator(".step-listen")
+        assert listen.is_visible()
+        listen.click()
+        assert listen.get_attribute("aria-pressed") == "true"
+        assert page.evaluate("window.__narration.spoken.length > 0 && window.__narration.spoken[0].lang === 'es-ES'")
+        listen.click()
+        assert listen.get_attribute("aria-pressed") == "false"
+        assert page.evaluate("window.__narration.cancelled > 0")
+        # Foco visible y navegación con teclado.
+        page.locator("#tutorial-step-select").focus()
+        page.keyboard.press("Tab")
+        assert page.locator(".step-selector-next").evaluate("el => el === document.activeElement && el.matches(':focus-visible')")
+        page.keyboard.press("Enter")
+        page.locator(".step-selector-track[aria-valuenow='2']").wait_for()
+        page.locator("#tutorial-step-select").select_option("1")
+        page.locator(".step-selector-track[aria-valuenow='1']").wait_for()
         capture("10-ruta-tutorial")
         page.set_viewport_size({"width": 390, "height": 844})
         assert select.is_visible()
