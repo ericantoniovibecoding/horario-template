@@ -30,6 +30,20 @@ try:
         load("/")
         page.locator("#home").wait_for(state="visible")
         capture("01-inicio")
+        # Comprueba que la ruta lateral permite saltar entre los pasos.
+        load("/#chatgpt-github")
+        page.locator(".step-route-dot[aria-current=step]").wait_for()
+        assert page.locator(".step-route-dot").count() == 6
+        page.locator(".step-route-dot").nth(4).click()
+        page.wait_for_function("location.hash === '#chatgpt-github~5'")
+        page.locator(".step-route-dot[aria-current=step]").filter(has_text="05").wait_for()
+        assert page.locator("#article-number").inner_text() == "PASO 5 DE 6"
+        page.locator(".step-route-dot").first.click()
+        page.locator(".step-route-dot[aria-current=step]").filter(has_text="01").wait_for()
+        load("/#chatgpt-archivos")
+        page.locator(".step-route-dot[aria-current=step]").filter(has_text="01").wait_for()
+        assert page.locator(".step-route-dot").count() > 1
+        capture("10-ruta-tutorial")
         load("/demo.html")
         page.locator("#simulation-button").click()
         page.locator("#simulation-subject").select_option("INF")
