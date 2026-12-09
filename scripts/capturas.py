@@ -34,6 +34,10 @@ def check_preview_glow(browser, url):
             page.wait_for_function("!document.querySelector(\'#start-title\').classList.contains(\'is-typing\')")
             assert title.evaluate("el => Array.from(el.querySelectorAll(\'.cmd-letter\')).every(c => getComputedStyle(c).opacity === \'1\')")
             assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(24, 24, 24)"
+            assert page.locator(".topbar .identity-brand").is_hidden()
+            assert page.locator(".home-github-signature").is_visible()
+            assert page.locator(".home-github-signature").evaluate("el => el.getBoundingClientRect().right <= document.querySelector('.topbar-actions').getBoundingClientRect().left")
+            assert page.locator(".home-github-signature").get_attribute("href") == "https://github.com/ericantoniovibecoding"
             links = page.locator(".home-previews .preview-image-link")
             assert links.count() == 2
             download = page.locator(".home-download .download-cta")
@@ -123,6 +127,8 @@ def check_preview_glow(browser, url):
             assert title.evaluate("el => getComputedStyle(el).animationName === 'none'")
             page.goto(url + "/#chatgpt-github", wait_until="networkidle")
             page.locator(".tutorial-step .doc-shot img").first.wait_for()
+            assert page.locator(".home-github-signature").is_hidden()
+            assert page.locator(".topbar .identity-brand").is_visible()
             assert page.locator(".tutorial-step .doc-shot img").evaluate_all("els => els.every(el => getComputedStyle(el).animationName === 'none')")
             page.emulate_media(reduced_motion="no-preference")
             page.evaluate("location.hash = '#inicio'")
@@ -156,8 +162,11 @@ try:
         assert page.locator(".home-resource-panel .resource-button").count() == 2
         assert page.locator(".sidebar").count() == 0
         assert page.locator("#nav-toggle").is_visible()
-        assert page.locator(".topbar .identity-name").inner_text() == "Documentación"
-        assert page.locator(".topbar .identity-prompt").evaluate("el => getComputedStyle(el).color") == "rgb(244, 244, 244)"
+        assert page.locator(".topbar .identity-brand").is_hidden()
+        signature = page.locator(".home-github-signature")
+        assert signature.is_visible()
+        assert signature.get_attribute("href") == "https://github.com/ericantoniovibecoding"
+        assert signature.inner_text() == "@ericantoniovibecoding"
         assert page.locator("#resource-menu").is_hidden()
         page.locator("#nav-toggle").click()
         assert page.locator("#resource-menu").is_visible()

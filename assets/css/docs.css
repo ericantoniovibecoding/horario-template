@@ -1306,3 +1306,16 @@ body.view-home #home a:active{transform:none!important}
 @media(prefers-reduced-motion:reduce){
  body.view-home #home *,body.view-home #home *::before,body.view-home #home *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* v65 · Firma discreta de GitHub, exclusiva de la portada. */
+.home-github-signature{display:none}
+body.view-home .topbar .brand.identity-brand,body.view-home .topbar .crumb{display:none}
+body.view-home .topbar{border-bottom:0;gap:12px}
+body.view-home .topbar .home-github-signature{display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:0;color:#a6a6a6;font:400 12px/1.4 var(--mono);letter-spacing:-.035em;text-decoration:none}
+body.view-home .topbar .home-github-signature svg{width:16px;height:16px;flex:none}
+body.view-home .topbar .home-github-signature span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.view-home .topbar .home-github-signature:is(:hover,:focus-visible){color:#f2f2f2}
+body.view-home .topbar .home-github-signature:focus-visible{outline:2px solid #f2f2f2;outline-offset:3px}
+body.view-home .topbar .topbar-actions{margin-left:auto}
+@media(max-width:480px){body.view-home .topbar .home-github-signature{font-size:11px;gap:5px}}
+@media(prefers-reduced-motion:no-preference){body.view-home .topbar .home-github-signature{transition:color .18s ease}}
