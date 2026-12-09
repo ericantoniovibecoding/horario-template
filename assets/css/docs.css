@@ -1278,3 +1278,30 @@ body:not(.view-home) .article .technical-block pre code{font:400 clamp(13px,1.15
  body:not(.view-home) .article .prompt-block pre code{font-size:15px;line-height:1.65}
  body:not(.view-home) .step-content :is(p,li){font-size:16px;line-height:1.7}
 }
+
+/* v54 - Keep every illustration close to its explanation and align the reading flow. */
+body:not(.view-home) .step-heading,body:not(.view-home) .step-content{width:100%;max-width:var(--visual-width);margin-inline:auto}
+body:not(.view-home) .step-content{display:flow-root}
+body:not(.view-home) .step-content>:is(p,ul,ol,h3,h4,.code-block){max-width:var(--reading-width)}
+body:not(.view-home) .step-content .step-illustrated{min-width:0;margin:clamp(18px,3vw,34px) 0}
+body:not(.view-home) .step-content .step-illustrated:first-child{margin-top:0}
+body:not(.view-home) .step-content .step-instructions{min-width:0;max-width:none}
+body:not(.view-home) .step-content .step-instructions>:last-child{margin-bottom:0}
+body:not(.view-home) .step-content .step-illustrated .doc-shot{width:100%;max-width:100%;min-width:0;margin:0}
+body:not(.view-home) .step-content .doc-shot img{width:100%;height:auto;max-height:none;object-fit:contain}
+body:not(.view-home) .step-content .doc-shot figcaption{font-size:13px;line-height:1.55;margin:10px 0 0;text-wrap:pretty}
+body:not(.view-home) .step-content> .doc-shot{max-width:min(100%,880px)}
+body:not(.view-home) .step-content> :is(p,ul,ol):last-child{margin-bottom:0}
+@media(min-width:1000px){
+ body:not(.view-home) .step-content .step-illustrated{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,3.8vw,52px);align-items:center}
+}
+@media(max-width:999px){
+ body:not(.view-home) .step-content .step-illustrated{display:block}
+ body:not(.view-home) .step-content .step-illustrated .doc-shot{margin:18px 0 0;max-width:min(100%,780px)}
+ body:not(.view-home) .step-content .step-instructions{width:100%}
+}
+@media(max-width:640px){
+ body:not(.view-home) .step-content .step-illustrated{margin:20px 0 28px}
+ body:not(.view-home) .step-content .step-illustrated .doc-shot{margin-top:14px}
+ body:not(.view-home) .step-content .doc-shot figcaption{font-size:12px}
+}

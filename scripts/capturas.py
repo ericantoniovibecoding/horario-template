@@ -60,6 +60,9 @@ try:
         page.wait_for_function("location.hash === '#chatgpt-github~5'")
         page.locator(".step-selector-track[aria-valuenow='5']").wait_for()
         assert page.locator("#article-number").inner_text() == "PASO 5 DE 6"
+        assert "publica" in page.locator(".tutorial-step h2").inner_text().lower()
+        assert "rama main" in page.locator(".prompt-block pre code").first.inner_text()
+        assert page.locator(".step-illustrated").count() == 2
         page.locator(".step-selector-next").click()
         page.locator(".step-selector-track[aria-valuenow='6']").wait_for()
         assert page.locator(".step-selector-next").is_disabled()

@@ -46,13 +46,33 @@ function introModel(intro){
  return {heading,requirements,description};
 }
 function layoutStep(body){
- const match=body.match(/^([\s\S]*?)(<figure class="doc-shot">[\s\S]*?<\/figure>)([\s\S]*)$/);
- if(!match)return body;
- const [,before,figure,after]=match;
- // Keep the original reading order; only pair short prose introductions with their first illustration.
- const prose=/^(?:\s*<(?:p|ul)>[\s\S]*?<\/(?:p|ul)>\s*)+$/.test(before);
- if(!prose||/<(?:pre|table|h[1-6]|figure|div)\b/i.test(before)||before.replace(/<[^>]+>/g,'').trim().length>1250)return body;
- return '<div class="step-illustrated"><div class="step-instructions">'+before+'</div>'+figure+'</div>'+after;
+ // The Markdown renderer produces these top-level blocks. Pair each illustration
+ // with nearby preceding prose, preserving every block and the reading order.
+ const pattern=/<figure class="doc-shot">[\s\S]*?<\/figure>|<pre(?: [^>]*)?>[\s\S]*?<\/pre>|<div class="table-wrap">[\s\S]*?<\/div>|<h[1-4]>[\s\S]*?<\/h[1-4]>|<p>[\s\S]*?<\/p>|<ul>[\s\S]*?<\/ul>/g;
+ const matches=[...body.matchAll(pattern)];
+ let cursor=0;
+ for(const match of matches){
+  if(body.slice(cursor,match.index).trim())return body;
+  cursor=match.index+match[0].length;
+ }
+ if(body.slice(cursor).trim())return body;
+ const out=[];
+ for(const [block] of matches){
+  if(!block.startsWith('<figure class="doc-shot">')){out.push(block);continue;}
+  let count=0,length=0;
+  while(count<3&&out.length>count){
+   const previous=out[out.length-1-count];
+   if(!/^<(?:p|ul)>/.test(previous))break;
+   const size=previous.replace(/<[^>]+>/g,'').trim().length;
+   if(length+size>1600)break;
+   length+=size;count++;
+  }
+  if(count){
+   const prose=out.splice(out.length-count,count).join('\n');
+   out.push('<div class="step-illustrated"><div class="step-instructions">'+prose+'</div>'+block+'</div>');
+  }else out.push(block);
+ }
+ return out.join('\n');
 }
 function stepModel(html,requested){
  const {intro,steps}=splitSteps(html);
@@ -177,7 +197,7 @@ if(typeof document!=='undefined'){
  document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-37',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-54',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
