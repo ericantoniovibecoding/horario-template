@@ -197,6 +197,19 @@ try:
             assert page.evaluate("window.__copiedPrompt") == expected
         page.set_viewport_size({"width": 1440, "height": 900})
         load("/demo.html")
+        # El horario de demostración utiliza el CMD original sin afectar al calendario.
+        assert page.locator("body").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(8, 8, 8)"
+        assert "Lucida Console" in page.locator("body").evaluate("el => getComputedStyle(el).fontFamily")
+        assert page.locator(".card.now").evaluate("el => getComputedStyle(el).borderRadius") == "0px"
+        assert page.locator(".welcome").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(16, 16, 16)"
+        assert page.locator(".switch").evaluate("el => getComputedStyle(el).borderRadius") == "0px"
+        for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568)]:
+            page.set_viewport_size({"width": width, "height": height})
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Horario: desbordamiento a {width}px"
+            assert page.locator("#simulation-button").is_visible()
+            assert page.locator("#timezone-select").is_visible()
+            assert page.locator("#week-view").is_visible()
+        page.set_viewport_size({"width": 1440, "height": 900})
         page.locator("#simulation-button").click()
         page.locator("#simulation-subject").select_option("INF")
         page.locator("#simulation-speed").select_option("60")
