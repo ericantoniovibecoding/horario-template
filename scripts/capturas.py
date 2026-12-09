@@ -216,6 +216,18 @@ try:
         capture("09-simulacion")
         page.locator("#simulation-start").click()
         assert page.locator("#now-name").inner_text() == "Informática"
+        # La barra principal y la de reposo comparten color, grosor y fondo.
+        assert page.evaluate("""() => {
+            const normal=getComputedStyle(document.querySelector('#progress'));
+            const rest=getComputedStyle(document.querySelector('#rest-track'));
+            const fill=getComputedStyle(document.querySelector('#bar'));
+            const restFill=getComputedStyle(document.querySelector('#rest-bar'));
+            return normal.height==='5px' && normal.height===rest.height &&
+                normal.backgroundColor===rest.backgroundColor &&
+                fill.backgroundColor===restFill.backgroundColor &&
+                fill.backgroundImage==='none' && fill.boxShadow==='none' &&
+                fill.borderRadius==='0px';
+        }""")
         capture("02-dia")
         page.locator("#week-view").click()
         page.locator(".week-table").wait_for()
