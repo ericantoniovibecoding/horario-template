@@ -56,6 +56,10 @@ def check_preview_glow(browser, url):
             license_link.click()
             assert page.locator("#license-dialog").is_visible()
             page.locator("#license-close").click()
+            # El diálogo usa una transición discreta de salida de 200 ms.
+            # Espera el cierre lógico y la desaparición visual, sin omitir la comprobación.
+            page.wait_for_function("!document.querySelector('#license-dialog').open")
+            page.locator("#license-dialog").wait_for(state="hidden", timeout=3000)
             assert page.locator("#license-dialog").is_hidden()
             if menu.is_hidden():
                 page.locator("#nav-toggle").click()
