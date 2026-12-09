@@ -1022,3 +1022,17 @@ body :is(button,.nav-link,.article-nav a,.license-trigger,.home-method,.resource
 .step-selector-select:focus-visible,.step-selector-controls button:focus-visible{outline:2px solid #eee;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.step-selector-track>span{animation:selector-progress .35s ease-out}.step-selector-controls button,.step-selector-select{transition:box-shadow .2s,border-color .2s}}
 @keyframes selector-progress{from{width:var(--step-from,0%)}}
+
+/* v43 · Tres métodos de personalización y panel independiente de recursos. */
+.view-home .home-dashboard .home-choose .home-panel-body{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.7vw,22px)}
+.view-home .home-dashboard .home-choose h2{max-width:none;margin:0;font-size:clamp(23px,2.4vw,34px)}
+.view-home .home-dashboard .home-methods{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.view-home .home-dashboard .home-method{min-width:0;height:100%}
+.view-home .home-dashboard .home-method .guide-open{margin-top:auto}
+.home-resource-panel{min-width:0;overflow:hidden;border:1px solid #ffffff22;border-radius:16px;background:linear-gradient(145deg,#ffffff09,transparent 70%),#121212;box-shadow:inset 0 1px 0 #ffffff15,0 12px 40px #0004;margin:0 0 24px}
+.home-resource-body{display:grid;grid-template-columns:minmax(120px,.5fr) minmax(0,2fr);gap:clamp(14px,2vw,24px);align-items:center;padding:clamp(14px,1.8vw,24px)}
+.home-resource-body h2{font:600 clamp(21px,2vw,28px)/1.2 var(--display);letter-spacing:-.04em;margin:0}
+.view-home .home-dashboard .home-resource-panel .home-quick-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:0;padding:0;gap:12px;margin:0}
+.view-home .home-dashboard .home-resource-panel .resource-button{min-height:48px}
+@media(max-width:900px){.home-resource-body{grid-template-columns:1fr;gap:12px}}
+@media(max-width:680px){.view-home .home-dashboard .home-methods{grid-template-columns:1fr}.view-home .home-dashboard .home-resource-panel .home-quick-resources{grid-template-columns:1fr}}

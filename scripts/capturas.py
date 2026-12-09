@@ -29,6 +29,9 @@ try:
             page.goto(url + path, wait_until="networkidle")
         load("/")
         page.locator("#home").wait_for(state="visible")
+        assert page.locator(".home-methods .home-method").count() == 3
+        assert page.locator(".home-methods a[href='#manual']").count() == 1
+        assert page.locator(".home-resource-panel .resource-button").count() == 2
         capture("01-inicio")
         # Comprueba selección directa y navegación anterior/siguiente.
         load("/#chatgpt-github")
