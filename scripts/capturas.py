@@ -16,9 +16,127 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler,
 Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}"
 
+
+def check_preview_animation(browser, url):
+    """Comprueba el efecto en Chromium real, sin depender de esperas arbitrarias."""
+    for width, height, touch in [(1440, 900, False), (390, 844, True), (320, 568, True)]:
+        context = browser.new_context(
+            viewport={"width": width, "height": height}, device_scale_factor=1,
+            locale="es-ES", reduced_motion="no-preference",
+            has_touch=touch, is_mobile=touch, service_workers="block"
+        )
+        try:
+            page = context.new_page()
+            page.goto(url + "/", wait_until="networkidle")
+            links = page.locator(".home-previews .preview-image-link")
+            assert links.count() == 2
+            assert links.evaluate_all("els => els.map(el => el.getAttribute('href'))") == ["./demo.html", "./calendar.html"]
+            images = links.locator("img")
+            assert images.evaluate_all("els => els.map(el => el.getAttribute('src'))") == ["docs/capturas/03-semana.png", "docs/capturas/04-vacaciones.png"]
+            page.wait_for_function("Array.from(document.querySelectorAll('.home-previews .preview-image-link img')).every(img => img.complete && img.naturalWidth > 0)")
+            result = page.evaluate("""() => {
+                const imgs = [...document.querySelectorAll('.home-previews .preview-image-link img')];
+                const animations = imgs.map(img => img.getAnimations()[0]);
+                const running = animations.every(a => a && a.playState === 'running');
+                const styles = imgs.map(img => {
+                    const s = getComputedStyle(img);
+                    return [s.animationName, s.animationDuration, s.animationDelay, s.animationTimingFunction];
+                });
+                const targets = document.getAnimations().map(a => a.effect?.target);
+                const onlyImages = targets.length === 2 && targets.every(el => imgs.includes(el));
+                const fixed = [...document.querySelectorAll('.home-preview,.home-calendar-preview,.home-preview-bar,.home-calendar-bar,.home-previews .preview-image-link,.home-preview-heading,.home-copy,.home-choose,.home-art-caption')];
+                const rect = el => {
+                    const r = el.getBoundingClientRect();
+                    return [r.x, r.y, r.width, r.height];
+                };
+                const baseline = fixed.map(rect);
+                animations.forEach(a => a.pause());
+                const samples = [];
+                for (const time of [0, 700, 1400, 2100, 2800, 3500, 4200, 4900, 5600]) {
+                    animations.forEach(a => a.currentTime = time);
+                    const values = imgs.map(img => {
+                        const s = getComputedStyle(img);
+                        const m = new DOMMatrixReadOnly(s.transform);
+                        const r = img.getBoundingClientRect(), l = img.parentElement.getBoundingClientRect();
+                        return {y:m.m42, angle:Math.atan2(m.b,m.a)*180/Math.PI,
+                            halo:s.boxShadow !== 'none',
+                            inside:r.left >= l.left+4 && r.right <= l.right-4 && r.top >= l.top+4 && r.bottom <= l.bottom-4,
+                            ratio:Math.abs(img.offsetWidth/img.offsetHeight-img.naturalWidth/img.naturalHeight)<.02};
+                    });
+                    samples.push({values,
+                        fixed:fixed.every((el,i)=>rect(el).every((v,j)=>Math.abs(v-baseline[i][j])<.1)),
+                        fits:document.documentElement.scrollWidth<=window.innerWidth});
+                }
+                return {running, styles, onlyImages, samples};
+            }""")
+            assert result["running"] and result["onlyImages"], result
+            assert result["styles"] == [
+                ["home-preview-float", "5.6s", "0s", "ease-in-out"],
+                ["home-preview-float", "5.6s", "-2s", "ease-in-out"]
+            ], result["styles"]
+            for sample in result["samples"]:
+                assert sample["fixed"] and sample["fits"], (width, sample)
+                for value in sample["values"]:
+                    assert abs(value["y"]) <= 5.01 and abs(value["angle"]) <= .51, value
+                    assert value["halo"] and value["inside"] and value["ratio"], (width, value)
+            for i in range(2):
+                offsets = [sample["values"][i]["y"] for sample in result["samples"]]
+                assert max(offsets) - min(offsets) >= 8, offsets
+            assert any(abs(sample["values"][0]["y"] - sample["values"][1]["y"]) > 2 for sample in result["samples"])
+            # Cada enlace funciona con clic y con Tab + Enter; el foco no se anima.
+            for i, destination in enumerate(["demo.html", "calendar.html"]):
+                link = links.nth(i)
+                with page.expect_popup() as popup_info:
+                    link.click()
+                popup = popup_info.value
+                popup.wait_for_load_state("domcontentloaded")
+                assert popup.url.split("?")[0].endswith("/" + destination), popup.url
+                popup.close()
+                page.bring_to_front()
+                if touch:
+                    with page.expect_popup() as popup_info:
+                        link.tap()
+                    popup = popup_info.value
+                    popup.wait_for_load_state("domcontentloaded")
+                    assert popup.url.split("?")[0].endswith("/" + destination), popup.url
+                    popup.close()
+                    page.bring_to_front()
+                # Partimos de un control anterior y avanzamos con Tab real.
+                page.locator("#nav-toggle").focus()
+                for _ in range(30):
+                    page.keyboard.press("Tab")
+                    if link.evaluate("el => el === document.activeElement"):
+                        break
+                assert link.evaluate("""el => {
+                    const s=getComputedStyle(el);
+                    return el===document.activeElement && el.matches(':focus-visible') &&
+                        s.outlineStyle==='solid' && parseFloat(s.outlineWidth)>=2;
+                }"""), (width, destination)
+                with page.expect_popup() as popup_info:
+                    page.keyboard.press("Enter")
+                popup = popup_info.value
+                popup.wait_for_load_state("domcontentloaded")
+                assert popup.url.split("?")[0].endswith("/" + destination), popup.url
+                popup.close()
+                page.bring_to_front()
+            page.emulate_media(reduced_motion="reduce")
+            assert images.evaluate_all("""els => els.every(el => {
+                const s=getComputedStyle(el);
+                return s.animationName==='none' && s.transform==='none' && s.boxShadow==='none';
+            })""")
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.emulate_media(reduced_motion="no-preference")
+            page.goto(url + "/#chatgpt-github", wait_until="networkidle")
+            page.locator(".tutorial-step .doc-shot img").first.wait_for()
+            assert page.locator(".tutorial-step .doc-shot img").evaluate_all("els => els.every(el => getComputedStyle(el).animationName === 'none')")
+            print(f"Vista previa: {width}px, movimiento, marcos fijos, proporciones, desbordamiento, clic, Tab, Enter y movimiento reducido: OK", flush=True)
+        finally:
+            context.close()
+
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
+        check_preview_animation(browser, url)
         context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1, locale="es-ES", timezone_id="UTC", reduced_motion="reduce", service_workers="block")
         page = context.new_page()
         # Fecha de ejemplo reproducible, independiente de la hora de ejecución.

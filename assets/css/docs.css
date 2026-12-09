@@ -954,7 +954,7 @@ body :is(button,.nav-link,.article-nav a,.license-trigger,.home-method,.resource
   .view-home .home-dashboard .preview-image-link img { transition:none; }
 }
 
-/* v39 · Las capturas abren la portada, con un pulso de luz blanco suave. */
+/* v39 · Las capturas abren la portada. */
 .view-home .home-dashboard .home-dashboard-intro {
   grid-template-columns:minmax(0,1fr);
   gap:clamp(22px,3vw,38px);
@@ -980,19 +980,6 @@ body :is(button,.nav-link,.article-nav a,.license-trigger,.home-method,.resource
 }
 .view-home .home-dashboard .home-copy h1 { font-size:clamp(38px,4.2vw,66px); }
 .view-home .home-dashboard .home-copy .home-kicker { margin-bottom:8px; }
-@keyframes home-preview-light {
-  0%,100% { border-color:#ffffff30; box-shadow:0 0 12px #ffffff12,0 12px 28px #0005; }
-  45% { border-color:#ffffff85; box-shadow:0 0 12px #ffffff35,0 0 32px #ffffff20,0 12px 28px #0005; }
-}
-@media(prefers-reduced-motion:no-preference) {
-  .view-home .home-dashboard :is(.home-preview,.home-calendar-preview) {
-    animation:home-preview-light 2.1s ease-in-out 2;
-  }
-  .view-home .home-dashboard .home-calendar-preview { animation-delay:.35s; }
-  .view-home .home-dashboard :is(.home-preview,.home-calendar-preview):focus-within {
-    animation:none; border-color:#ffffff85; box-shadow:0 0 16px #ffffff30;
-  }
-}
 @media(max-width:760px) {
   .view-home .home-dashboard .home-dashboard-intro { gap:22px; padding:20px 0 24px; }
   .view-home .home-dashboard .home-intro-main { grid-template-columns:1fr; gap:18px; }
@@ -1304,4 +1291,53 @@ body:not(.view-home) .step-content> :is(p,ul,ol):last-child{margin-bottom:0}
  body:not(.view-home) .step-content .step-illustrated{margin:20px 0 28px}
  body:not(.view-home) .step-content .step-illustrated .doc-shot{margin-top:14px}
  body:not(.view-home) .step-content .doc-shot figcaption{font-size:12px}
+}
+
+/* v55 · Flotación exclusiva de las dos capturas de Vista previa. */
+/* Sin animaciones de entrada que arrastren los marcos, barras o textos. */
+.view-home .home-dashboard :is(.home-copy,.home-art,.route-card,.terminal-window,.terminal-cursor,.identity-cursor){
+ animation:none;
+}
+.view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"]){
+ /* Espacio para el giro, el desplazamiento y el halo dentro del marco fijo. */
+ box-sizing:border-box;
+ padding:14px;
+ overflow:hidden;
+}
+.view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"])>img{
+ display:block;
+ width:100%;
+ height:auto;
+ border-radius:3px;
+ transform-origin:center;
+}
+.view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"]):focus-visible{
+ outline:2px solid #fff;
+ outline-offset:-3px;
+}
+@keyframes home-preview-float{
+ 0%,100%{
+  transform:translateY(-5px) rotate(-.5deg);
+  box-shadow:0 0 0 1px #ffffff18,0 0 5px #ffffff12;
+ }
+ 50%{
+  transform:translateY(5px) rotate(.5deg);
+  box-shadow:0 0 0 1px #ffffff24,0 0 6px #ffffff1a;
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"])>img{
+  animation:home-preview-float 5.6s ease-in-out infinite;
+ }
+ .view-home .home-dashboard .home-previews .preview-image-link[href="./calendar.html"]>img{
+  animation-delay:-2s;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .view-home .home-dashboard .home-previews .preview-image-link:is([href="./demo.html"],[href="./calendar.html"])>img{
+  animation:none!important;
+  transform:none;
+  box-shadow:none;
+  transition:none;
+ }
 }
