@@ -67,6 +67,18 @@ try:
         page.locator(".step-selector-track[aria-valuenow='5']").wait_for()
         select.select_option("1")
         page.locator(".step-selector-track[aria-valuenow='1']").wait_for()
+        # El lector permanece abierto y aprovecha el ancho en PC, tablet y móvil.
+        for width, height in [(1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 568)]:
+            page.set_viewport_size({"width": width, "height": height})
+            assert select.is_visible(), f"Selector oculto a {width}px"
+            for selector in [".tutorial-step", ".step-selector-panel", ".intro-panel"]:
+                panel = page.locator(selector)
+                assert panel.evaluate("el => getComputedStyle(el).borderTopWidth === '0px'"), f"Borde en {selector}"
+                assert panel.evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)'"), f"Fondo en {selector}"
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Desbordamiento a {width}px"
+            assert page.locator(".tutorial-step").evaluate("el => el.getBoundingClientRect().width / innerWidth >= .85")
+            assert page.locator(".step-illustrated").evaluate("el => getComputedStyle(el).display") == ("grid" if width >= 1000 else "block")
+        page.set_viewport_size({"width": 1440, "height": 900})
         capture("10-ruta-tutorial")
         page.set_viewport_size({"width": 390, "height": 844})
         assert select.is_visible()

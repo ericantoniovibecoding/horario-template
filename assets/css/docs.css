@@ -1151,3 +1151,82 @@ body:not(.view-home) .tutorial-step,.step-selector-panel{background:var(--panel)
 .step-selector-controls button:not(:disabled):hover,.step-selector-select:hover{box-shadow:none}
 @media(max-width:760px){.view-home .home-dashboard .home-intro-main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.view-home .home-dashboard .home-art{grid-template-columns:minmax(0,1fr)}}
+
+/* v50 - Open, responsive tutorial reader. No decorative cards around the content. */
+body:not(.view-home){--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--display:var(--sans);--bg:#101010;--text:#f4f4f4;--muted:#b5b5b5}
+body:not(.view-home) #content{width:100%;max-width:1600px;margin-inline:auto;padding:clamp(20px,3vw,48px) clamp(16px,4vw,64px) 20px}
+body:not(.view-home) .article{width:100%;max-width:none;min-width:0;margin:0;gap:0}
+body:not(.view-home) #article-body{width:100%;min-width:0;gap:0}
+body:not(.view-home) .article :is(.article-head,.tutorial-step,.step-heading,.intro-panel,.requirements,.step-selector-panel,.tutorial-progress,.doc-shot>a,.code-block,.table-wrap,.code-toolbar,.article-nav){border:0;border-radius:0;background:transparent;box-shadow:none}
+body:not(.view-home) .article-head{padding:0;margin:0 0 clamp(20px,3vw,36px);gap:10px 24px}
+body:not(.view-home) .article-head .eyebrow{border:0;padding:0}
+body:not(.view-home) .reader-heading{gap:8px;margin:0 0 clamp(24px,3vw,40px)}
+body:not(.view-home) .reader-kicker{font:500 11px/1.5 var(--sans);letter-spacing:.08em}
+body:not(.view-home) .reader-heading h1{font:650 clamp(28px,3.8vw,52px)/1.12 var(--display);letter-spacing:-.045em;max-width:30ch}
+body:not(.view-home) .inline-step-menu{margin-top:12px}
+body:not(.view-home) .inline-step-menu .step-selector-panel{padding:0;margin:0;gap:8px 16px}
+body:not(.view-home) .step-selector-track{height:3px;background:#303030}
+body:not(.view-home) .step-selector-select{height:44px;border:0;border-radius:6px;background:#202020;color:var(--text);font:500 14px/1.4 var(--sans);padding-inline:10px}
+body:not(.view-home) .step-selector-controls button,body:not(.view-home) .article-nav a,body:not(.view-home) .article .step-listen,body:not(.view-home) .code-toolbar button{min-height:44px;border:0!important;border-radius:6px;background:transparent;color:var(--text);box-shadow:none!important;font-family:var(--sans)}
+body:not(.view-home) .step-selector-controls button:not(:disabled):hover,body:not(.view-home) .article-nav a:hover,body:not(.view-home) .article .step-listen:hover,body:not(.view-home) .code-toolbar button:hover{background:#242424;color:var(--text);transform:none}
+body:not(.view-home) .step-selector-controls button.step-selector-next,body:not(.view-home) .article-nav .step-next{background:#e8e8e8;color:#101010}
+body:not(.view-home) .step-selector-controls button.step-selector-next:not(:disabled):hover,body:not(.view-home) .article-nav .step-next:hover{background:#fff;color:#101010}
+body:not(.view-home) .step-selector-controls button:disabled{opacity:.35}
+body:not(.view-home) .article :is(button,a,select,summary):focus-visible{outline:2px solid #e8e8e8;outline-offset:3px}
+body:not(.view-home) .intro-panel{margin:0 0 16px}
+body:not(.view-home) .intro-panel summary{padding:10px 0;font:600 15px/1.5 var(--sans)}
+body:not(.view-home) .intro-content{padding:0;gap:24px}
+body:not(.view-home) .intro-content .requirements{padding:0}
+body:not(.view-home) .tutorial-step{padding:clamp(8px,2vw,24px) 0 clamp(20px,3vw,44px);flex:1}
+body:not(.view-home) .step-heading{padding:0;margin:0 0 clamp(18px,2.4vw,32px)}
+body:not(.view-home) .step-tag{color:var(--muted);font:600 12px/1.5 var(--sans);letter-spacing:.08em}
+body:not(.view-home) .tutorial-step h2{font:600 clamp(23px,2.8vw,36px)/1.25 var(--display);letter-spacing:-.035em;margin:8px 0 0}
+body:not(.view-home) .article :is(h1,h2,h3,h4):hover{color:inherit;text-shadow:none}
+body:not(.view-home) .article :is(p,li){font:400 clamp(15px,1.3vw,18px)/1.75 var(--sans);overflow-wrap:anywhere}
+body:not(.view-home) .article p{margin:0 0 1em}
+body:not(.view-home) .article :is(h3,h4){font:600 clamp(17px,1.7vw,22px)/1.4 var(--display);margin:1.6em 0 .6em}
+body:not(.view-home) .step-content>:is(p,ul,ol),body:not(.view-home) .intro-content :is(p,ul,ol),body:not(.view-home) .step-instructions{max-width:76ch}
+body:not(.view-home) .step-content .doc-shot{width:100%;max-width:960px;margin:20px 0 26px}
+body:not(.view-home) .step-content .doc-shot img{width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain}
+body:not(.view-home) .step-content .doc-shot figcaption{font:400 13px/1.6 var(--sans);color:var(--muted)}
+body:not(.view-home) .step-illustrated{display:block;min-width:0}
+body:not(.view-home) .article .code-block{max-width:100%;min-width:0}
+body:not(.view-home) .article .code-toolbar{padding:0;min-height:44px}
+body:not(.view-home) .article pre{border:0;border-radius:0;background:transparent;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+body:not(.view-home) .article pre code{font-size:clamp(13px,1.15vw,15px);line-height:1.75}
+body:not(.view-home) .article .table-wrap{overflow-x:auto}
+body:not(.view-home) .article table{font-size:clamp(13px,1.2vw,15px)}
+body:not(.view-home) .article th,body:not(.view-home) .article td{border:0;background:transparent;padding:10px 16px 10px 0}
+body:not(.view-home) .article th{font-weight:650;color:var(--text)}
+body:not(.view-home) .article tbody tr:nth-child(even){background:#181818}
+body:not(.view-home) .article-nav{position:static;padding:0;margin:24px 0 0;gap:8px}
+body:not(.view-home) .footer{border:0;margin-top:24px}
+@media(min-width:1000px){
+  body:not(.view-home) .step-illustrated{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:24px}
+  body:not(.view-home) .step-illustrated .doc-shot{margin:0;max-width:none}
+  body:not(.view-home) .step-instructions>:is(p,ul,ol):last-child{margin-bottom:0}
+  body:not(.view-home) .intro-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+}
+@media(max-width:999px){
+  body:not(.view-home) .step-instructions{max-width:none}
+  body:not(.view-home) .step-content .doc-shot{max-width:100%}
+}
+@media(max-width:640px){
+  body:not(.view-home) #content{padding:20px 16px}
+  body:not(.view-home) .reader-heading{margin-bottom:24px}
+  body:not(.view-home) .reader-heading h1{font-size:clamp(26px,7vw,36px)}
+  body:not(.view-home) .inline-step-menu .step-selector-panel{gap:8px}
+  body:not(.view-home) .inline-step-menu .step-selector-controls{grid-template-columns:44px 44px}
+  body:not(.view-home) .inline-step-menu .step-selector-next{font-size:0}
+  body:not(.view-home) .inline-step-menu .step-selector-next::after{content:"→";font:600 16px/1 var(--sans)}
+  body:not(.view-home) .intro-panel summary>span{margin-left:0}
+  body:not(.view-home) .article :is(p,li){font-size:16px;line-height:1.7}
+  body:not(.view-home) .step-content .doc-shot{margin:18px 0 22px}
+  body:not(.view-home) .article-nav a{padding:8px;font-size:12px}
+}
+@media(max-width:360px){
+  body:not(.view-home) #content{padding-inline:14px}
+  body:not(.view-home) .inline-step-menu .step-selector-controls{grid-template-columns:1fr 1fr}
+  body:not(.view-home) .inline-step-menu .step-selector-next{font-size:13px}
+  body:not(.view-home) .inline-step-menu .step-selector-next::after{content:none}
+}
