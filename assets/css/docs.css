@@ -1036,3 +1036,12 @@ body :is(button,.nav-link,.article-nav a,.license-trigger,.home-method,.resource
 .view-home .home-dashboard .home-resource-panel .resource-button{min-height:48px}
 @media(max-width:900px){.home-resource-body{grid-template-columns:1fr;gap:12px}}
 @media(max-width:680px){.view-home .home-dashboard .home-methods{grid-template-columns:1fr}.view-home .home-dashboard .home-resource-panel .home-quick-resources{grid-template-columns:1fr}}
+
+/* v44 · Dificultad orientativa de cada método, en escala monocromática. */
+.view-home .home-dashboard .method-difficulty{display:flex;align-items:center;gap:8px;align-self:start;flex-wrap:wrap;width:fit-content;max-width:100%;padding:5px 9px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff06;color:#b8b8b8;font:400 11px/1.5 var(--sans)}
+.method-difficulty strong{color:#e8e8e8;font-weight:600}
+.difficulty-meter{display:inline-flex;align-items:flex-end;gap:3px;height:13px;flex:none}
+.difficulty-meter i{display:block;width:4px;border-radius:1px;background:#454545;height:5px}
+.difficulty-meter i:nth-child(2){height:9px}
+.difficulty-meter i:nth-child(3){height:13px}
+.method-difficulty .difficulty-meter i:first-child,.method-difficulty[data-level="2"] .difficulty-meter i:nth-child(2),.method-difficulty[data-level="3"] .difficulty-meter i{background:#e2e2e2}

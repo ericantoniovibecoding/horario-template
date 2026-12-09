@@ -30,6 +30,8 @@ try:
         load("/")
         page.locator("#home").wait_for(state="visible")
         assert page.locator(".home-methods .home-method").count() == 3
+        assert page.locator(".home-methods .method-difficulty").count() == 3
+        assert page.locator(".method-difficulty strong").all_text_contents() == ["Fácil", "Intermedia", "Avanzada"]
         assert page.locator(".home-methods a[href='#manual']").count() == 1
         assert page.locator(".home-resource-panel .resource-button").count() == 2
         capture("01-inicio")
