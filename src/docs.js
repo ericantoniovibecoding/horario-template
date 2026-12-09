@@ -103,7 +103,7 @@ if(typeof document!=='undefined'){
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-32',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-33',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -197,6 +197,14 @@ if(typeof document!=='undefined'){
   }catch{if(current!==request)return;body.setAttribute('aria-busy','false');body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';nav.append(makeLink('← Volver',back,'step-prev'));}
   window.scrollTo(0,0);
  }
+ // A short glow on tap/click, including touch screens; no continuous animation.
+ const heroTitle=$('start-title');
+ let titleGlowTimer;
+ heroTitle?.addEventListener('click',()=>{
+  heroTitle.classList.add('title-glow');
+  clearTimeout(titleGlowTimer);
+  titleGlowTimer=setTimeout(()=>heroTitle.classList.remove('title-glow'),900);
+ });
  addCopyButtons($('home'));
  window.addEventListener('hashchange',()=>{render();$('content').focus({preventScroll:true});});render();
  if('serviceWorker'in navigator&&location.protocol!=='file:'){
