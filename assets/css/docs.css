@@ -681,7 +681,7 @@ body:not(.view-home) .step-content .doc-shot > a:focus-visible { outline:2px sol
 }
 
 /* v34: portada dark monocromática, sin acentos de color. */
-body.view-home {
+body.view-home, body:not(.view-home) {
  --bg:#080808; --panel:#141414; --panel-raised:#1c1c1c;
  --line:#303030; --text:#f4f4f4; --muted:#a9a9a9;
  --accent:#d2d2d2; --accent-strong:#ffffff;
@@ -702,36 +702,36 @@ body.view-home {
 .view-home .home-preview,.view-home .home-calendar-preview { background:#101010; border-color:#424242; }
 .view-home .home-preview-bar,.view-home .home-calendar-bar { background:#202020; border-color:#363636; }
 .view-home .home-art img { filter:grayscale(1); }
-.view-home .identity-brand .identity-logo.identity-prompt { color:var(--accent); background:linear-gradient(145deg,#292929,#151515); border-color:#454545; }
-.view-home .identity-brand:hover .identity-logo.identity-prompt { border-color:#b0b0b0; box-shadow:0 0 12px #ffffff20; }
-.view-home .identity-name > span { color:var(--accent); }
-.view-home .opensource-status .dot { background:var(--accent); box-shadow:0 0 8px #ffffff24; }
-.view-home .license-trigger { background:#191919; border-color:#424242; color:var(--accent); }
-.view-home .license-trigger:hover { background:#282828; border-color:var(--accent); color:#ffffff; }
+body .identity-brand .identity-logo.identity-prompt { color:var(--accent); background:linear-gradient(145deg,#292929,#151515); border-color:#454545; }
+body .identity-brand:hover .identity-logo.identity-prompt { border-color:#b0b0b0; box-shadow:0 0 12px #ffffff20; }
+body .identity-name > span { color:var(--accent); }
+body .opensource-status .dot { background:var(--accent); box-shadow:0 0 8px #ffffff24; }
+body .license-trigger { background:#191919; border-color:#424242; color:var(--accent); }
+body .license-trigger:hover { background:#282828; border-color:var(--accent); color:#ffffff; }
 .view-home .home-author strong,.view-home .home-author a { color:var(--accent); }
 .view-home .home-author a:hover { color:var(--accent-strong); }
-.view-home .window-lights i { background:#676767; }
-.view-home .window-lights i:nth-child(2) { background:#969696; }
-.view-home .window-lights i:nth-child(3) { background:#c5c5c5; }
-/* El diálogo de licencia también es monocromático desde la portada. */
-.view-home .license-dialog { background:#181818; color:#ededed; border-color:#424242; }
-.view-home .license-dialog::backdrop { background:#000000c4; }
-.view-home .license-dialog:not([open])::backdrop { background:#0000; }
-.view-home .license-heading h2,.view-home .license-summary h3 { color:#f0f0f0; }
-.view-home .license-header,.view-home .license-footer { border-color:#383838; }
-.view-home .license-close { background:#242424; color:#ededed; border-color:#454545; }
-.view-home .license-close:hover { background:#353535; border-color:#b0b0b0; }
-.view-home .license-kicker,.view-home .license-original-title,.view-home .license-terminal-type { color:#a9a9a9; }
-.view-home .license-summary { background:#222222; border-color:#424242; }
-.view-home .license-terminal { background:#090909; border-color:#484848; }
-.view-home .license-terminal-bar { background:#242424; color:#e4e4e4; border-color:#383838; }
-.view-home .license-terminal-command,.view-home .license-terminal-command span,.view-home .license-terminal .license-text { color:#d5d5d5; }
-.view-home .license-terminal-scroll { scrollbar-color:#666666 #090909; }
-.view-home .license-terminal-scroll:focus-visible { outline-color:#ffffff; }
-.view-home .license-status { color:#d0d0d0; }
-.view-home .license-footer a { color:#dedede; }
-.view-home .license-footer button { background:#dddddd; border-color:#dddddd; color:#111111; }
-.view-home .license-footer button:hover { background:#ffffff; }
+body .window-lights i { background:#676767; }
+body .window-lights i:nth-child(2) { background:#969696; }
+body .window-lights i:nth-child(3) { background:#c5c5c5; }
+/* Licencia monocromática en portada y lector. */
+body .license-dialog { background:#181818; color:#ededed; border-color:#424242; }
+body .license-dialog::backdrop { background:#000000c4; }
+body .license-dialog:not([open])::backdrop { background:#0000; }
+body .license-heading h2,body .license-summary h3 { color:#f0f0f0; }
+body .license-header,body .license-footer { border-color:#383838; }
+body .license-close { background:#242424; color:#ededed; border-color:#454545; }
+body .license-close:hover { background:#353535; border-color:#b0b0b0; }
+body .license-kicker,body .license-original-title,body .license-terminal-type { color:#a9a9a9; }
+body .license-summary { background:#222222; border-color:#424242; }
+body .license-terminal { background:#090909; border-color:#484848; }
+body .license-terminal-bar { background:#242424; color:#e4e4e4; border-color:#383838; }
+body .license-terminal-command,body .license-terminal-command span,body .license-terminal .license-text { color:#d5d5d5; }
+body .license-terminal-scroll { scrollbar-color:#666666 #090909; }
+body .license-terminal-scroll:focus-visible { outline-color:#ffffff; }
+body .license-status { color:#d0d0d0; }
+body .license-footer a { color:#dedede; }
+body .license-footer button { background:#dddddd; border-color:#dddddd; color:#111111; }
+body .license-footer button:hover { background:#ffffff; }
 .view-home .home-copy h1 { width:fit-content; max-width:100%; color:var(--text); }
 .view-home .home-copy h1 span { color:#bdbdbd; }
 @media (hover:hover) {
@@ -745,3 +745,35 @@ body.view-home {
 @media(prefers-reduced-motion:no-preference) {
  .view-home .home-copy h1,.view-home .home-copy h1 span { transition:color .25s ease,text-shadow .25s ease; }
 }
+
+/* v35: modo dark monocromático también en la pantalla de lectura. */
+body:not(.view-home) { --sidebar:#111111; --amber:#cecece; }
+body:not(.view-home) .sidebar { background:#111111; border-color:#303030; }
+body:not(.view-home) .topbar { background:#101010; border-color:#303030; }
+body:not(.view-home) .brand { color:var(--text); }
+body:not(.view-home) .identity-brand .identity-logo.identity-prompt { color:var(--accent); background:linear-gradient(145deg,#292929,#151515); border-color:#454545; }
+body:not(.view-home) .identity-brand:hover .identity-logo.identity-prompt { border-color:#b0b0b0; box-shadow:0 0 12px #ffffff20; }
+body:not(.view-home) .nav-link[aria-current="page"] { color:#ffffff; background:#252525; border-color:#484848; }
+body:not(.view-home) .nav-link:hover { color:#ffffff; background:#222222; }
+body:not(.view-home) .step-indicators li.current { background:#252525; border-color:#484848; color:#ffffff; }
+body:not(.view-home) .step-indicators li.current .step-index { color:#101010; background:#dedede; border-color:#dedede; }
+body:not(.view-home) .step-indicators li.visited .step-index { color:#d2d2d2; }
+body:not(.view-home) .article h1 { color:#f4f4f4; }
+body:not(.view-home) .article h2,body:not(.view-home) .article strong { color:#eeeeee; }
+body:not(.view-home) .article h3,body:not(.view-home) .article h4 { color:#d2d2d2; }
+body:not(.view-home) .article a:not(.article-nav a) { color:#d8d8d8; }
+body:not(.view-home) .article a:hover { color:#ffffff; }
+body:not(.view-home) .progress-track { background:#333333; }
+body:not(.view-home) .progress-fill { background:#d2d2d2; }
+body:not(.view-home) .article code { color:#e4e4e4; background:#242424; }
+body:not(.view-home) .article pre { background:#0d0d0d; }
+body:not(.view-home) .article pre code { color:#dedede; background:transparent; }
+body:not(.view-home) .code-block { background:#0d0d0d; border-color:#383838; }
+body:not(.view-home) .code-toolbar { background:#202020; }
+body:not(.view-home) .code-toolbar button { color:#e4e4e4; border-color:#484848; background:#282828; }
+body:not(.view-home) .code-toolbar button:hover { color:#ffffff; background:#363636; border-color:#888888; }
+body:not(.view-home) .copy-status { color:#d2d2d2; }
+body:not(.view-home) .article-nav .step-next { color:#101010; background:#dedede; border-color:#dedede; }
+body:not(.view-home) .article-nav .step-next:hover { color:#080808; background:#ffffff; border-color:#ffffff; }
+body:not(.view-home) .article-nav .step-prev:hover { background:#292929; border-color:#626262; }
+/* Las capturas conservan sus colores originales: son instrucciones visuales. */
