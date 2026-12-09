@@ -45,6 +45,15 @@ function introModel(intro){
  const description=rest.replace(requirements,'').trim();
  return {heading,requirements,description};
 }
+function layoutStep(body){
+ const match=body.match(/^([\s\S]*?)(<figure class="doc-shot">[\s\S]*?<\/figure>)([\s\S]*)$/);
+ if(!match)return body;
+ const [,before,figure,after]=match;
+ // Keep the original reading order; only pair short prose introductions with their first illustration.
+ const prose=/^(?:\s*<(?:p|ul)>[\s\S]*?<\/(?:p|ul)>\s*)+$/.test(before);
+ if(!prose||/<(?:pre|table|h[1-6]|figure|div)\b/i.test(before)||before.replace(/<[^>]+>/g,'').trim().length>1250)return body;
+ return '<div class="step-illustrated"><div class="step-instructions">'+before+'</div>'+figure+'</div>'+after;
+}
 function stepModel(html,requested){
  const {intro,steps}=splitSteps(html);
  if(!steps.length)return {intro,steps:[{id:'paso-1',title:'Información',body:''}],step:1,total:1};
@@ -84,7 +93,7 @@ function initLicenseDialog(doc,fetchFile){
  modal.addEventListener('close',()=>{request++;status.hidden=true;if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;});
  return modal;
 }
-if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel,introModel,initLicenseDialog};
+if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel,introModel,initLicenseDialog,layoutStep};
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);let request=0;let previousProgress=null;const sidebar=$('sidebar'),toggle=$('nav-toggle');
  function closeMenu(){sidebar.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
@@ -94,7 +103,7 @@ if(typeof document!=='undefined'){
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-30',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-31',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -154,7 +163,7 @@ if(typeof document!=='undefined'){
    previousProgress={id:guide.id,percent};
    const progress='<div class="tutorial-progress"><div class="progress-label"><span>Paso '+step+' de '+total+'</span><span>'+Math.round(percent)+'%</span></div><div class="progress-track" role="progressbar" aria-label="Posición en el tutorial" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+step+'"><span class="progress-fill" style="--progress-from:'+from+'%;--progress-to:'+percent+'%"></span></div></div>';
    const introPanel=step===1&&(description||requirements)?'<details class="intro-panel"><summary>Antes de empezar <span>Información y requisitos</span></summary><div class="intro-content">'+(requirements?'<section class="requirements"><h2>Requisitos</h2>'+requirements+'</section>':'')+(description?'<section class="intro-description"><h2>Sobre este tutorial</h2>'+description+'</section>':'')+'</div></details>':'';
-   body.innerHTML='<header class="reader-heading"><div class="reader-kicker">DOCUMENTACIÓN / GUÍA PASO A PASO</div>'+ (heading||'<h1>'+guide.title+'</h1>')+progress+'</header>'+introPanel+'<section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(step).padStart(2,'0')+'</span><h2>'+selected.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+selected.body+'</div></section>';
+   body.innerHTML='<header class="reader-heading"><div class="reader-kicker">DOCUMENTACIÓN / GUÍA PASO A PASO</div>'+ (heading||'<h1>'+guide.title+'</h1>')+progress+'</header>'+introPanel+'<section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(step).padStart(2,'0')+'</span><h2>'+selected.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+layoutStep(selected.body)+'</div></section>';
    const label=document.createElement('p');label.className='nav-label';label.textContent='PASOS · '+guide.title;menu.append(label);
    const list=document.createElement('ol');list.className='step-indicators';
    steps.forEach((s,i)=>{
