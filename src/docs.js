@@ -255,7 +255,8 @@ if(typeof document!=='undefined'){
   body.setAttribute('aria-busy',String(!!guide));
   $('crumb').textContent=guide?.title||'Inicio';document.title=(guide?.title||'Documentación')+' · Horario Template';closeMenu();
   window.scrollTo(0,0);
-  if(!guide){body.replaceChildren();previousProgress=null;return;}
+  if(!guide){body.replaceChildren();previousProgress=null;enterHome();return;}
+  finishHomeMotion();
   const isRoute=routes.includes(guide);
   const back=route&&!isRoute?stepHref(route,route,routeStep,routeStep):'#inicio';
   $('back-method').href=back;
@@ -326,14 +327,24 @@ if(typeof document!=='undefined'){
   }catch{if(current!==request)return;body.setAttribute('aria-busy','false');body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';nav.append(makeLink('← Volver',back,'step-prev'));}
   window.scrollTo(0,0);
  }
- // A short glow on tap/click, including touch screens; no continuous animation.
- const heroTitle=$('start-title');
- let titleGlowTimer;
- heroTitle?.addEventListener('click',()=>{
-  heroTitle.classList.add('title-glow');
-  clearTimeout(titleGlowTimer);
-  titleGlowTimer=setTimeout(()=>heroTitle.classList.remove('title-glow'),900);
- });
+ // Home only: one finite CMD entrance per document visit. Full title is always in the DOM.
+ const heroTitle=$('start-title'),homeSection=$('home');
+ const homeMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let homePlayed=false,homeMotionTimer;
+ function finishHomeMotion(){
+  clearTimeout(homeMotionTimer);
+  heroTitle?.classList.remove('is-typing');
+  homeSection?.classList.remove('is-entering');
+ }
+ function enterHome(){
+  if(homePlayed)return;
+  homePlayed=true;
+  if(homeMotion.matches)return;
+  heroTitle?.classList.add('is-typing');
+  homeSection?.classList.add('is-entering');
+  homeMotionTimer=setTimeout(finishHomeMotion,1120);
+ }
+ homeMotion.addEventListener?.('change',e=>{if(e.matches)finishHomeMotion();});
  addCopyButtons($('home'));
  window.addEventListener('hashchange',()=>{render();$('content').focus({preventScroll:true});});render();
  if('serviceWorker'in navigator&&location.protocol!=='file:'){

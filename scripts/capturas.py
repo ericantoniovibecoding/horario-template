@@ -19,7 +19,7 @@ url = f"http://127.0.0.1:{server.server_port}"
 
 def check_preview_glow(browser, url):
     """Comprueba el halo estático en Chromium real."""
-    for width, height, touch in [(1440, 900, False), (390, 844, True), (320, 568, True)]:
+    for width, height, touch in [(1920, 1080, False), (1440, 900, False), (1024, 768, True), (768, 1024, True), (390, 844, True), (320, 568, True)]:
         context = browser.new_context(
             viewport={"width": width, "height": height}, device_scale_factor=1,
             locale="es-ES", reduced_motion="no-preference",
@@ -27,14 +27,20 @@ def check_preview_glow(browser, url):
         )
         try:
             page = context.new_page()
-            page.goto(url + "/", wait_until="networkidle")
+            page.goto(url + "/", wait_until="domcontentloaded")
+            title = page.locator("#start-title")
+            assert title.get_attribute("aria-label") == "Horario Template"
+            assert title.evaluate("el => el.classList.contains(\'is-typing\') || getComputedStyle(el).animationName === \'none\'")
+            page.wait_for_function("!document.querySelector(\'#start-title\').classList.contains(\'is-typing\')")
+            assert title.evaluate("el => Array.from(el.querySelectorAll(\'.cmd-letter\')).every(c => getComputedStyle(c).opacity === \'1\')")
+            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(24, 24, 24)"
             links = page.locator(".home-previews .preview-image-link")
             assert links.count() == 2
             download = page.locator(".home-download .download-cta")
             assert download.count() == 1 and download.is_visible()
             assert download.get_attribute("href") == "./descargas/horario-personal.zip"
             assert download.get_attribute("download") is not None
-            assert page.locator(".home-intro-main a[href='./demo.html'], .home-intro-main a[href='./calendar.html']").count() == 0
+            assert page.locator(".landing-hero a[href='./demo.html'], .landing-hero a[href='./calendar.html']").count() == 0
             assert download.evaluate("el => el.getBoundingClientRect().width <= innerWidth")
             with page.expect_download() as downloaded:
                 download.click()
@@ -52,16 +58,26 @@ def check_preview_glow(browser, url):
                         const r=img.getBoundingClientRect(), l=img.parentElement.getBoundingClientRect();
                         return {still:s.animationName==='none' && s.transform==='none' && s.transitionDuration==='0s',
                             halo:s.boxShadow!=='none',
-                            inside:r.left>=l.left+10 && r.right<=l.right-10 && r.top>=l.top+10 && r.bottom<=l.bottom-10,
+                            inside:r.left>=l.left-1 && r.right<=l.right+1 && r.left>=12 && r.right<=innerWidth-12,
                             ratio:Math.abs(img.offsetWidth/img.offsetHeight-img.naturalWidth/img.naturalHeight)<.02};
                     }),
-                    frames:[...document.querySelectorAll('.home-preview,.home-calendar-preview,.home-preview-bar,.home-calendar-bar')].every(el=>getComputedStyle(el).animationName==='none' && getComputedStyle(el).boxShadow==='none'),
+                    frames:document.querySelectorAll('.home-preview-bar,.home-calendar-bar').length===0 && [...document.querySelectorAll('.landing-preview')].every(el=>getComputedStyle(el).animationName==='none' && getComputedStyle(el).boxShadow==='none'),
                     viewport:window.innerWidth, scrollWidth:document.documentElement.scrollWidth
                 };
             }""")
             assert result["viewport"] <= width and result["scrollWidth"] <= width, result
             assert result["frames"], result
             assert all(all(image.values()) for image in result["images"]), result
+            assert page.locator(".landing-previews").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == (2 if width >= 650 else 1)
+            assert page.locator(".home-methods .home-method").count() == 3
+            assert page.locator(".home-methods .home-method").evaluate_all("els => els.map(el=>el.getAttribute('href'))") == ["#chatgpt-github", "#chatgpt-archivos", "#manual"]
+            assert page.locator(".home-resource-panel .resource-button").count() == 2
+            assert page.locator(".landing-hero").evaluate("el => getComputedStyle(el).textAlign") == "center"
+            assert title.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            # Las seis capturas adicionales se guardan como artefactos, no como imágenes del tutorial.
+            responsive_output = root / "artifacts" / "home"
+            responsive_output.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=str(responsive_output / f"home-{width}.png"), full_page=True, animations="disabled")
             # Cada enlace funciona con clic y con Tab + Enter; el foco no se anima.
             for i, destination in enumerate(["demo.html", "calendar.html"]):
                 link = links.nth(i)
@@ -104,10 +120,17 @@ def check_preview_glow(browser, url):
                 return s.animationName==='none' && s.transform==='none' && s.boxShadow!=='none';
             })""")
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-            page.emulate_media(reduced_motion="no-preference")
+            assert title.evaluate("el => getComputedStyle(el).animationName === 'none'")
             page.goto(url + "/#chatgpt-github", wait_until="networkidle")
             page.locator(".tutorial-step .doc-shot img").first.wait_for()
             assert page.locator(".tutorial-step .doc-shot img").evaluate_all("els => els.every(el => getComputedStyle(el).animationName === 'none')")
+            page.emulate_media(reduced_motion="no-preference")
+            page.evaluate("location.hash = '#inicio'")
+            page.locator("#home").wait_for(state="visible")
+            assert title.evaluate("el => !el.classList.contains('is-typing')")
+            page.emulate_media(reduced_motion="reduce")
+            page.reload(wait_until="domcontentloaded")
+            assert title.evaluate("el => !el.classList.contains('is-typing') && getComputedStyle(el).animationName === 'none'")
             print(f"Vista previa: {width}px, halo estático, marcos fijos, proporciones, desbordamiento, clic, Tab, Enter y movimiento reducido: OK", flush=True)
         finally:
             context.close()
