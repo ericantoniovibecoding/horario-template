@@ -34,6 +34,13 @@ try:
         assert page.locator(".method-difficulty strong").all_text_contents() == ["Fácil", "Intermedia", "Avanzada"]
         assert page.locator(".home-methods a[href='#manual']").count() == 1
         assert page.locator(".home-resource-panel .resource-button").count() == 2
+        assert page.locator(".sidebar").count() == 0
+        assert page.locator("#nav-toggle").is_visible()
+        assert page.locator("#resource-menu").is_hidden()
+        page.locator("#nav-toggle").click()
+        assert page.locator("#resource-menu").is_visible()
+        page.keyboard.press("Escape")
+        assert page.locator("#resource-menu").is_hidden()
         capture("01-inicio")
         # Comprueba selección directa y navegación anterior/siguiente.
         load("/#chatgpt-github")
@@ -41,6 +48,9 @@ try:
         select.wait_for()
         assert select.locator("option").count() == 6
         assert select.input_value() == "1"
+        assert page.locator(".reader-heading #tutorial-step-select").is_visible()
+        assert page.locator("#resource-menu").is_hidden()
+        assert page.locator(".step-selector-track").count() == 1
         assert page.locator(".step-selector-prev").is_disabled()
         select.select_option("5")
         page.wait_for_function("location.hash === '#chatgpt-github~5'")
@@ -54,6 +64,13 @@ try:
         select.select_option("1")
         page.locator(".step-selector-track[aria-valuenow='1']").wait_for()
         capture("10-ruta-tutorial")
+        page.set_viewport_size({"width": 390, "height": 844})
+        assert select.is_visible()
+        page.locator("#nav-toggle").click()
+        assert page.locator("#resource-menu").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        page.keyboard.press("Escape")
+        page.set_viewport_size({"width": 1440, "height": 900})
         load("/#chatgpt-archivos")
         select.wait_for()
         assert select.locator("option").count() > 1

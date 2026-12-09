@@ -165,13 +165,16 @@ function initStepSpeech(doc,win){
 
 if(typeof module!=='undefined')module.exports={spanishVoice,speechChunks,markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel,introModel,initLicenseDialog,layoutStep};
 if(typeof document!=='undefined'){
- const $=id=>document.getElementById(id);let request=0;let previousProgress=null;const sidebar=$('sidebar'),toggle=$('nav-toggle');
- function closeMenu(){sidebar.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
- toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+ const $=id=>document.getElementById(id);let request=0;let previousProgress=null;const resourceMenu=$('resource-menu'),toggle=$('nav-toggle');
+ function closeMenu(restoreFocus=false){resourceMenu.hidden=true;toggle.setAttribute('aria-expanded','false');if(restoreFocus)toggle.focus({preventScroll:true});}
+ toggle.addEventListener('click',()=>{const open=resourceMenu.hidden;resourceMenu.hidden=!open;toggle.setAttribute('aria-expanded',String(open));});
  const licenseDialog=initLicenseDialog(document,(...args)=>fetch(...args));
  const stepSpeech=initStepSpeech(document,window);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!licenseDialog?.open)closeMenu();});
- document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!licenseDialog?.open&&!resourceMenu.hidden){e.preventDefault();closeMenu(true);}});
+ document.addEventListener('click',e=>{if(!resourceMenu.hidden&&!licenseDialog?.open&&!resourceMenu.contains(e.target)&&!toggle.contains(e.target))closeMenu();});
+ resourceMenu.addEventListener('focusout',e=>{if(!licenseDialog?.open&&e.relatedTarget&&!resourceMenu.contains(e.relatedTarget)&&!toggle.contains(e.relatedTarget))closeMenu();});
+ resourceMenu.querySelectorAll('.nav-link').forEach(el=>el.addEventListener('click',()=>closeMenu(true)));
+ document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
   const res=await fetch(path+'?v=template-37',{cache:'no-cache'});
@@ -202,12 +205,13 @@ if(typeof document!=='undefined'){
   const current=++request,{page:guide,route,step:requested,routeStep}=routeView(location.hash);
   const active=route?.id||guide?.id||'inicio';
   document.querySelectorAll('[data-page]').forEach(a=>{
-   const id=a.dataset.page;a.hidden=(id==='manual'&&route?.id!=='manual')||(id!=='inicio'&&!!route&&id!==route.id);
+   const id=a.dataset.page;a.hidden=false;a.href='#'+id;
    if(id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  $('method-label').textContent=route?'TU TUTORIAL':'ELIGE TU MÉTODO';
-  const menu=$('step-menu'),body=$('article-body'),nav=$('article-nav');
-  menu.hidden=true;menu.replaceChildren();nav.replaceChildren();
+  $('method-label').textContent='MÉTODOS';
+  const body=$('article-body'),nav=$('article-nav');
+  nav.replaceChildren();
+  document.querySelectorAll('[data-help]').forEach(a=>{a.href='#'+a.dataset.help;});
   $('home').hidden=!!guide;$('article').hidden=!guide;
   document.body.classList.toggle('view-home',!guide);
   body.setAttribute('aria-busy',String(!!guide));
@@ -233,16 +237,13 @@ if(typeof document!=='undefined'){
    const percent=step/total*100;
    const from=previousProgress?.id===guide.id?previousProgress.percent:0;
    previousProgress={id:guide.id,percent};
-   const progress='<div class="tutorial-progress"><div class="progress-label"><span>Paso '+step+' de '+total+'</span><span>'+Math.round(percent)+'%</span></div><div class="progress-track" role="progressbar" aria-label="Posición en el tutorial" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+step+'"><span class="progress-fill" style="--progress-from:'+from+'%;--progress-to:'+percent+'%"></span></div></div>';
    const introPanel=step===1&&(description||requirements)?'<details class="intro-panel"><summary>Antes de empezar <span>Información y requisitos</span></summary><div class="intro-content">'+(requirements?'<section class="requirements"><h2>Requisitos</h2>'+requirements+'</section>':'')+(description?'<section class="intro-description"><h2>Sobre este tutorial</h2>'+description+'</section>':'')+'</div></details>':'';
-   body.innerHTML='<header class="reader-heading"><div class="reader-kicker">DOCUMENTACIÓN / GUÍA PASO A PASO</div>'+ (heading||'<h1>'+guide.title+'</h1>')+progress+'</header>'+introPanel+'<section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(step).padStart(2,'0')+'</span><h2>'+selected.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+layoutStep(selected.body)+'</div></section>';
-   const label=document.createElement('p');label.className='nav-label';label.textContent='NAVEGACIÓN DEL TUTORIAL';menu.append(label);
+   body.innerHTML='<header class="reader-heading"><div class="reader-kicker">DOCUMENTACIÓN / GUÍA PASO A PASO</div>'+ (heading||'<h1>'+guide.title+'</h1>')+'<div id="step-menu" class="inline-step-menu"></div></header>'+introPanel+'<section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(step).padStart(2,'0')+'</span><h2>'+selected.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+layoutStep(selected.body)+'</div></section>';
+   const menu=$('step-menu');
    const panel=document.createElement('div');panel.className='step-selector-panel';
-   const header=document.createElement('p');header.className='step-selector-guide';header.textContent=guide.title;panel.append(header);
    const progressRow=document.createElement('div');progressRow.className='step-selector-progress-row';
-   const progressLabel=document.createElement('span');progressLabel.textContent='PROGRESO';
-   const count=document.createElement('strong');count.textContent=String(step).padStart(2,'0');
-   const totalText=document.createElement('span');totalText.textContent=' / '+String(total).padStart(2,'0');count.append(totalText);
+   const progressLabel=document.createElement('span');progressLabel.textContent='Paso '+step+' de '+total;
+   const count=document.createElement('strong');count.textContent=Math.round(percent)+'%';
    progressRow.append(progressLabel,count);panel.append(progressRow);
    const track=document.createElement('div');track.className='step-selector-track';track.setAttribute('role','progressbar');track.setAttribute('aria-label','Posición en el tutorial');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(total));track.setAttribute('aria-valuenow',String(step));
    const fill=document.createElement('span');fill.style.width=percent+'%';fill.style.setProperty('--step-from',from+'%');track.append(fill);panel.append(track);
@@ -259,9 +260,12 @@ if(typeof document!=='undefined'){
    const controls=document.createElement('div');controls.className='step-selector-controls';
    const prev=document.createElement('button');prev.type='button';prev.className='step-selector-prev';prev.textContent='←';prev.setAttribute('aria-label','Paso anterior');prev.title='Paso anterior';prev.disabled=step===1;
    prev.addEventListener('click',()=>{if(step>1)location.hash=href(step-1);});
-   const next=document.createElement('button');next.type='button';next.className='step-selector-next';next.textContent='Siguiente →';next.disabled=step===total;
+   const next=document.createElement('button');next.type='button';next.className='step-selector-next';next.textContent='Siguiente →';next.setAttribute('aria-label','Paso siguiente');next.disabled=step===total;
    next.addEventListener('click',()=>{if(step<total)location.hash=href(step+1);});
-   controls.append(prev,next);panel.append(controls);menu.append(panel);menu.hidden=false;
+   controls.append(prev,next);panel.append(controls);menu.append(panel);
+   const currentMethod=route||guide;
+   const methodLink=resourceMenu.querySelector('[data-page="'+currentMethod.id+'"]');
+   if(methodLink&&routes.includes(currentMethod))methodLink.href=stepHref(currentMethod,currentMethod,parentStep,parentStep);
    body.querySelectorAll('a[href^="#"]').forEach(a=>{
     const target=pages.find(p=>'#'+p.id===a.getAttribute('href'));
     if(target&&guides.includes(target)&&route)a.setAttribute('href',stepHref(target,route,parentStep));
