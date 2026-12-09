@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/capturas.yml'
+      - 'assets/css/docs.css'
+      - 'assets/css/styles.css'
+      - 'index.html'
+      - 'demo.html'
+      - 'calendar.html'
+      - 'scripts/capturas.py'
 permissions:
   contents: write
 jobs:
