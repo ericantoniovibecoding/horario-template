@@ -50,16 +50,51 @@ function stepModel(html,requested){
  if(!steps.length)return {intro,steps:[{id:'paso-1',title:'Información',body:''}],step:1,total:1};
  return {intro,steps,step:Math.max(1,Math.min(steps.length,requested)),total:steps.length};
 }
-if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel,introModel};
+// Native modal keeps keyboard focus inside; plain links still work without JS.
+function initLicenseDialog(doc,fetchFile){
+ const modal=doc.getElementById('license-dialog');
+ if(!modal||typeof modal.showModal!=='function')return null;
+ const output=doc.getElementById('license-text'),status=doc.getElementById('license-status');
+ const close=doc.getElementById('license-close'),done=doc.getElementById('license-done');
+ const content=doc.getElementById('license-content');
+ let request=0,opener=null;
+ async function open(event,trigger){
+  if(event.defaultPrevented||event.button>0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  if(modal.open)return;
+  opener=trigger;modal.showModal();close.focus();content.scrollTop=0;
+  const current=++request;
+  status.hidden=false;status.textContent='Comprobando el archivo original…';
+  try{
+   const response=await fetchFile('./LICENSE',{cache:'no-cache'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const license=await response.text();
+   if(!license.trim().startsWith('MIT License'))throw Error('Archivo inesperado');
+   if(current!==request||!modal.open)return;
+   output.textContent=license;status.hidden=true;
+  }catch{
+   if(current!==request||!modal.open)return;
+   status.textContent='No se pudo actualizar el archivo. Se muestra la última copia disponible. Puedes consultar el original en GitHub.';
+  }
+ }
+ doc.querySelectorAll('[data-license]').forEach(trigger=>trigger.addEventListener('click',event=>open(event,trigger)));
+ close.addEventListener('click',()=>modal.close());
+ done.addEventListener('click',()=>modal.close());
+ // Escape is handled by the browser's native dialog cancel action.
+ modal.addEventListener('close',()=>{request++;status.hidden=true;if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;});
+ return modal;
+}
+if(typeof module!=='undefined')module.exports={markdownToHtml,pages,splitSteps,routeView,stepHref,stepModel,introModel,initLicenseDialog};
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);let request=0;let previousProgress=null;const sidebar=$('sidebar'),toggle=$('nav-toggle');
  function closeMenu(){sidebar.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
  toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+ const licenseDialog=initLicenseDialog(document,(...args)=>fetch(...args));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!licenseDialog?.open)closeMenu();});
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-27',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-28',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
