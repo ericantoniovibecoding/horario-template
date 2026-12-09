@@ -164,30 +164,32 @@ if(typeof document!=='undefined'){
    const progress='<div class="tutorial-progress"><div class="progress-label"><span>Paso '+step+' de '+total+'</span><span>'+Math.round(percent)+'%</span></div><div class="progress-track" role="progressbar" aria-label="Posición en el tutorial" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+step+'"><span class="progress-fill" style="--progress-from:'+from+'%;--progress-to:'+percent+'%"></span></div></div>';
    const introPanel=step===1&&(description||requirements)?'<details class="intro-panel"><summary>Antes de empezar <span>Información y requisitos</span></summary><div class="intro-content">'+(requirements?'<section class="requirements"><h2>Requisitos</h2>'+requirements+'</section>':'')+(description?'<section class="intro-description"><h2>Sobre este tutorial</h2>'+description+'</section>':'')+'</div></details>':'';
    body.innerHTML='<header class="reader-heading"><div class="reader-kicker">DOCUMENTACIÓN / GUÍA PASO A PASO</div>'+ (heading||'<h1>'+guide.title+'</h1>')+progress+'</header>'+introPanel+'<section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(step).padStart(2,'0')+'</span><h2>'+selected.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+layoutStep(selected.body)+'</div></section>';
-   const label=document.createElement('p');label.className='nav-label';label.textContent='RUTA DEL TUTORIAL';menu.append(label);
-   const panel=document.createElement('div');panel.className='step-route';
-   const header=document.createElement('p');header.className='step-route-guide';header.textContent=guide.title;panel.append(header);
-   const track=document.createElement('div');track.className='step-route-track';track.setAttribute('role','group');track.setAttribute('aria-label','Seleccionar paso de '+guide.title);
-   const titleOf=(s,i)=>{const plain=document.createElement('span');plain.innerHTML=s.title;return (plain.textContent||('Paso '+(i+1))).replace(/^\d+\.\s*/,'');};
-   for(let offset=0;offset<total;offset+=6){
-    const row=document.createElement('div');row.className='step-route-row';row.style.setProperty('--step-columns',String(Math.min(6,total-offset)));
-    steps.slice(offset,offset+6).forEach((s,j)=>{
-     const n=offset+j+1,name=titleOf(s,n-1);
-     const cell=document.createElement('div');cell.className='step-route-cell';
-     const link=makeLink(String(n).padStart(2,'0'),href(n),'step-route-dot');
-     link.title='Paso '+n+': '+name;link.setAttribute('aria-label',link.title);
-     if(n===step){link.setAttribute('aria-current','step');cell.classList.add('current');}
-     else if(n<step)cell.classList.add('visited');
-     cell.append(link);row.append(cell);
-    });
-    track.append(row);
-   }
-   panel.append(track);
-   if(total>1){const ends=document.createElement('div');ends.className='step-route-ends';['Inicio','Final'].forEach(text=>{const span=document.createElement('span');span.textContent=text;ends.append(span);});panel.append(ends);}
-   const info=document.createElement('div');info.className='step-route-info';
-   const count=document.createElement('p');count.className='step-route-count';count.textContent='PASO '+String(step).padStart(2,'0')+' / '+String(total).padStart(2,'0');
-   const name=document.createElement('p');name.className='step-route-name';name.textContent=titleOf(selected,step-1);
-   info.append(count,name);panel.append(info);menu.append(panel);menu.hidden=false;
+   const label=document.createElement('p');label.className='nav-label';label.textContent='NAVEGACIÓN DEL TUTORIAL';menu.append(label);
+   const panel=document.createElement('div');panel.className='step-selector-panel';
+   const header=document.createElement('p');header.className='step-selector-guide';header.textContent=guide.title;panel.append(header);
+   const progressRow=document.createElement('div');progressRow.className='step-selector-progress-row';
+   const progressLabel=document.createElement('span');progressLabel.textContent='PROGRESO';
+   const count=document.createElement('strong');count.textContent=String(step).padStart(2,'0');
+   const totalText=document.createElement('span');totalText.textContent=' / '+String(total).padStart(2,'0');count.append(totalText);
+   progressRow.append(progressLabel,count);panel.append(progressRow);
+   const track=document.createElement('div');track.className='step-selector-track';track.setAttribute('role','progressbar');track.setAttribute('aria-label','Posición en el tutorial');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(total));track.setAttribute('aria-valuenow',String(step));
+   const fill=document.createElement('span');fill.style.width=percent+'%';fill.style.setProperty('--step-from',from+'%');track.append(fill);panel.append(track);
+   const selectLabel=document.createElement('label');selectLabel.className='step-selector-label';selectLabel.htmlFor='tutorial-step-select';selectLabel.textContent='Seleccionar paso';panel.append(selectLabel);
+   const select=document.createElement('select');select.id='tutorial-step-select';select.className='step-selector-select';
+   steps.forEach((s,i)=>{
+    const plain=document.createElement('span');plain.innerHTML=s.title;
+    const name=(plain.textContent||('Paso '+(i+1))).replace(/^\d+\.\s*/,'');
+    const option=document.createElement('option');option.value=String(i+1);option.textContent=String(i+1).padStart(2,'0')+' · '+name;option.title=name;select.append(option);
+   });
+   select.value=String(step);select.title=select.options[step-1].title;
+   select.addEventListener('change',()=>{location.hash=href(Number(select.value));});
+   panel.append(select);
+   const controls=document.createElement('div');controls.className='step-selector-controls';
+   const prev=document.createElement('button');prev.type='button';prev.className='step-selector-prev';prev.textContent='←';prev.setAttribute('aria-label','Paso anterior');prev.title='Paso anterior';prev.disabled=step===1;
+   prev.addEventListener('click',()=>{if(step>1)location.hash=href(step-1);});
+   const next=document.createElement('button');next.type='button';next.className='step-selector-next';next.textContent='Siguiente →';next.disabled=step===total;
+   next.addEventListener('click',()=>{if(step<total)location.hash=href(step+1);});
+   controls.append(prev,next);panel.append(controls);menu.append(panel);menu.hidden=false;
    body.querySelectorAll('a[href^="#"]').forEach(a=>{
     const target=pages.find(p=>'#'+p.id===a.getAttribute('href'));
     if(target&&guides.includes(target)&&route)a.setAttribute('href',stepHref(target,route,parentStep));

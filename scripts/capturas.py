@@ -30,20 +30,29 @@ try:
         load("/")
         page.locator("#home").wait_for(state="visible")
         capture("01-inicio")
-        # Comprueba que la ruta lateral permite saltar entre los pasos.
+        # Comprueba selección directa y navegación anterior/siguiente.
         load("/#chatgpt-github")
-        page.locator(".step-route-dot[aria-current=step]").wait_for()
-        assert page.locator(".step-route-dot").count() == 6
-        page.locator(".step-route-dot").nth(4).click()
+        select = page.locator("#tutorial-step-select")
+        select.wait_for()
+        assert select.locator("option").count() == 6
+        assert select.input_value() == "1"
+        assert page.locator(".step-selector-prev").is_disabled()
+        select.select_option("5")
         page.wait_for_function("location.hash === '#chatgpt-github~5'")
-        page.locator(".step-route-dot[aria-current=step]").filter(has_text="05").wait_for()
+        page.locator(".step-selector-track[aria-valuenow='5']").wait_for()
         assert page.locator("#article-number").inner_text() == "PASO 5 DE 6"
-        page.locator(".step-route-dot").first.click()
-        page.locator(".step-route-dot[aria-current=step]").filter(has_text="01").wait_for()
-        load("/#chatgpt-archivos")
-        page.locator(".step-route-dot[aria-current=step]").filter(has_text="01").wait_for()
-        assert page.locator(".step-route-dot").count() > 1
+        page.locator(".step-selector-next").click()
+        page.locator(".step-selector-track[aria-valuenow='6']").wait_for()
+        assert page.locator(".step-selector-next").is_disabled()
+        page.locator(".step-selector-prev").click()
+        page.locator(".step-selector-track[aria-valuenow='5']").wait_for()
+        select.select_option("1")
+        page.locator(".step-selector-track[aria-valuenow='1']").wait_for()
         capture("10-ruta-tutorial")
+        load("/#chatgpt-archivos")
+        select.wait_for()
+        assert select.locator("option").count() > 1
+        assert select.input_value() == "1"
         load("/demo.html")
         page.locator("#simulation-button").click()
         page.locator("#simulation-subject").select_option("INF")
