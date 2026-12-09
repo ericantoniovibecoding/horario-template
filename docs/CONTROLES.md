@@ -33,7 +33,7 @@ Pulsa la luna junto al reloj o la tecla R. Se abrirá un aviso. Pulsa S para act
 
 ![Aviso antes de activar el modo reposo](capturas/07-aviso-reposo.png)
 
-La pantalla muestra solo la hora, la asignatura actual y una barra de progreso. Cuando no hay clase, muestra el estado del horario. No suspende ni bloquea el dispositivo.
+La pantalla muestra solo la hora, la asignatura actual y una barra de progreso continua. En el horario principal se utiliza la misma línea gris de 5 px. Cuando no hay clase, muestra el estado del horario. No suspende ni bloquea el dispositivo.
 
 ![Modo reposo durante una clase simulada](capturas/08-reposo.png)
 

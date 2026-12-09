@@ -6,7 +6,7 @@ Puedes adaptar el horario con ChatGPT sin empezar a programar desde cero. Elige 
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-El ZIP incluye el horario, el calendario y todos sus archivos. No contiene el blog ni el modo simulación. Conserva una copia original para recuperar los cambios si algo falla.
+El ZIP incluye el horario, el calendario y todos sus archivos. Incluye el tema CMD actualizado, con paneles rectos y barra de progreso continua. No contiene la documentación ni el modo simulación. Conserva una copia original para recuperar los cambios si algo falla.
 
 Puedes cambiar las asignaturas, las horas, las vacaciones, los colores, la zona horaria, los botones y los atajos. Explica a ChatGPT qué quieres modificar y qué quieres conservar.
 

@@ -30,6 +30,16 @@ def check_preview_glow(browser, url):
             page.goto(url + "/", wait_until="networkidle")
             links = page.locator(".home-previews .preview-image-link")
             assert links.count() == 2
+            download = page.locator(".home-download .download-cta")
+            assert download.count() == 1 and download.is_visible()
+            assert download.get_attribute("href") == "./descargas/horario-personal.zip"
+            assert download.get_attribute("download") is not None
+            assert page.locator(".home-intro-main a[href='./demo.html'], .home-intro-main a[href='./calendar.html']").count() == 0
+            assert download.evaluate("el => el.getBoundingClientRect().width <= innerWidth")
+            with page.expect_download() as downloaded:
+                download.click()
+            assert downloaded.value.suggested_filename == "horario-personal.zip"
+            assert downloaded.value.failure() is None
             assert links.evaluate_all("els => els.map(el => el.getAttribute('href'))") == ["./demo.html", "./calendar.html"]
             images = links.locator("img")
             assert images.evaluate_all("els => els.map(el => el.getAttribute('src'))") == ["docs/capturas/03-semana.png", "docs/capturas/04-vacaciones.png"]

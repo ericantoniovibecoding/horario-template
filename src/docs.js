@@ -197,7 +197,7 @@ if(typeof document!=='undefined'){
  document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-54',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-61',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }

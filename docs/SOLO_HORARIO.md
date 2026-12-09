@@ -8,7 +8,7 @@ El ZIP personal contiene la aplicación, sin el blog ni los tutoriales. Descárg
 
 En Windows, abre Descargas, haz clic derecho en el ZIP y selecciona Extraer todo → Extraer. Puedes elegir dónde guardar la carpeta. Una vez extraída, ábrela y busca `index.html`. Haz doble clic sobre ese archivo para ver el horario. No necesitas abrir ni editar archivos dentro del ZIP comprimido.
 
-El horario será la página principal y el calendario se abrirá en otra pestaña. No incluye la documentación de esta web.
+El horario será la página principal y el calendario se abrirá en otra pestaña. Ambos utilizan el tema CMD original, con fondo oscuro y tipografía monoespaciada. La barra de progreso es continua, como en el modo reposo. No incluye la documentación de esta web ni la simulación.
 
 Si ya tienes una copia, no hace falta volver a descargarla. Edita sus archivos `data/schedule.js` y `data/calendar.js`. Puedes consultar los ejemplos originales de [horario](../data/schedule.js) y [calendario](../data/calendar.js) sin sustituir tus datos por ellos.
 

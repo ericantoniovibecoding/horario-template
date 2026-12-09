@@ -74,17 +74,20 @@ Usa el nombre que corresponda a tu configuración. Si eliges `auto`, es mejor es
 
 ## 2. Cambiar el diseño
 
-El archivo `assets/css/styles.css` controla el horario y el calendario. En él encontrarás variables de color y las reglas de las tarjetas, los botones y las franjas.
+En el ZIP personal, `assets/css/styles.css` controla el horario y el calendario. El tema CMD utiliza fondo negro, texto monoespaciado y paneles rectos. Para personalizar sus colores, añade tus ajustes al final del archivo.
 
 ```css
 :root {
-  --bg: #111111;
-  --ink: #f5f5f5;
-  --muted: #adadad;
+  --bg: #080808;
+  --panel: #101010;
+  --ink: #e7e7e7;
+  --muted: #a7a7a7;
 }
 ```
 
-Este fragmento muestra las variables iniciales. El archivo también contiene reglas del tema CMD más abajo; revisa esas reglas si un cambio de color no se aplica. Puedes añadir tus ajustes al final del CSS. En el ZIP personal no hay CSS del blog.
+Estos son los colores del tema CMD actual. La barra de progreso del horario y la del reposo son líneas continuas de 5 px, con fondo #252525 y relleno #d3d3d3. Si quieres cambiar su color, modifica las reglas de `.track`, `#bar`, `.rest-track` y `#rest-bar`.
+
+La demo pública utiliza hojas de estilo independientes para el horario y el calendario. En el ZIP personal no hay CSS de la documentación.
 
 ![Aspecto de la plantilla de horario con estilo CMD](capturas/02-dia.png)
 
@@ -98,7 +101,7 @@ Si quieres que aparezca tu propio nombre para el horario, abre `index.html` y ut
 | `pwa/manifest.webmanifest` | Nombre de la aplicación instalada |
 | `sw.js` | Versión de caché y archivos sin conexión |
 
-Si cambias archivos, sustituye la versión `personal-2` por `personal-3` en los dos HTML y en `sw.js`, tanto en el nombre de caché como en las referencias `?v=...`. Mantén el prefijo `horario-personal-` para que se limpien las cachés antiguas. Recarga la página para comprobar los cambios.
+Si cambias archivos, incrementa la versión actual (por ejemplo, de `personal-4` a `personal-5`) en los dos HTML y en `sw.js`, tanto en el nombre de caché como en las referencias `?v=...`. Mantén el prefijo `horario-personal-` para que se limpien las cachés antiguas. Recarga la página para comprobar los cambios.
 
 ## Si no aparece un cambio
 

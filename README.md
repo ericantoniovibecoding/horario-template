@@ -6,7 +6,7 @@ Plantilla de horario escolar con reloj, clase actual y siguiente, calendario y e
 
 [Descargar horario personal (ZIP)](descargas/horario-personal.zip) · [Ver demostración](https://ericantoniovibecoding.github.io/horario-template/demo.html)
 
-El ZIP contiene únicamente el horario, el calendario y los archivos necesarios. No incluye el blog, los tutoriales ni los scripts de capturas. Los datos son ficticios.
+El ZIP contiene únicamente el horario, el calendario y los archivos necesarios. No incluye el blog, los tutoriales ni los scripts de capturas. Los datos son ficticios. El horario y el calendario comparten el tema CMD original: fondo casi negro, tipografía monoespaciada y paneles rectos. La barra de progreso del horario es una línea continua como la del modo reposo.
 
 Descomprime el ZIP y cambia `data/schedule.js` y `data/calendar.js`. Los demás archivos ya están preparados. Si tienes una copia, basta con editar sus datos.
 

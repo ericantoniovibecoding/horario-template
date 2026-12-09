@@ -4,7 +4,7 @@ El horario ya está preparado para funcionar. Puedes cambiar las clases, las fec
 
 **Necesitas:** un ordenador y un editor de texto, como Visual Studio Code.
 
-Las capturas de esta guía son de la demostración pública. Tu copia tendrá el mismo horario, pero sin el blog ni el botón Simulación.
+Las capturas de esta guía son de la demostración pública. Tu copia tendrá el mismo tema CMD, paneles rectos y barra de progreso continua, pero sin la documentación ni el botón Simulación.
 
 ## 1. Descarga y abre el horario
 
