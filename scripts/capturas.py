@@ -48,7 +48,17 @@ def check_preview_glow(browser, url):
             page.locator("#nav-toggle").click()
             menu = page.locator("#resource-menu")
             assert menu.is_visible()
-            assert menu.locator(".nav-link").count() == 9
+            assert menu.locator(".nav-link").count() == 6
+            assert menu.locator("a[href='./demo.html'], a[href='./calendar.html'], a[href*='github.com']").count() == 0
+            license_link = menu.locator(".menu-license")
+            assert license_link.is_visible()
+            assert license_link.evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)'")
+            license_link.click()
+            assert page.locator("#license-dialog").is_visible()
+            page.locator("#license-close").click()
+            assert page.locator("#license-dialog").is_hidden()
+            if menu.is_hidden():
+                page.locator("#nav-toggle").click()
             assert menu.locator("[data-page='inicio'][aria-current='page']").count() == 1
             assert menu.locator("a[href='#manual']").count() == 1
             assert menu.evaluate("el => { const r=el.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight+1 }")
