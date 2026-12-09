@@ -1,8 +1,10 @@
 # Con conector: ChatGPT y GitHub
 
-Este método te permite tener tu proyecto guardado en un repositorio privado y pedir cambios sobre él. Es cómodo si vas a modificar el horario varias veces durante el curso.
+Con este método, tu horario se queda guardado en un repositorio privado de GitHub. Si utilizas una herramienta de ChatGPT con permiso para escribir en GitHub, puedes pedirle que modifique los archivos directamente en tu repositorio, sin descargarlos ni subirlos cada vez. Es especialmente cómodo para hacer ajustes durante el curso.
 
-**Qué necesitas:** una cuenta de GitHub, el ZIP personal y acceso a la conexión de GitHub en ChatGPT. Recomiendo ChatGPT Plus si vas a trabajar con el código con frecuencia. La disponibilidad del conector depende del plan y de la experiencia que uses; compruébala antes de pagar. Los planes de pago también tienen límites.
+La conexión normal de GitHub en ChatGPT permite consultar archivos. Para editarlos y guardar cambios directamente, utiliza Codex u otra integración que realmente tenga permisos de escritura. Puedes comprobarlo en el paso 3.
+
+**Qué necesitas:** una cuenta de GitHub, el ZIP personal y acceso a la conexión de GitHub en ChatGPT. Para modificar el repositorio directamente, necesitas además una experiencia con escritura habilitada. Recomiendo ChatGPT Plus si vas a trabajar con el código con frecuencia. La disponibilidad del conector depende del plan y de la experiencia que uses; compruébala antes de pagar. Los planes de pago también tienen límites.
 
 Las imágenes de GitHub, ChatGPT y Vercel son ilustraciones de las pantallas, con datos ficticios. Los nombres y la posición de los botones pueden variar. Las capturas del horario sí son de la demostración real.
 
@@ -46,11 +48,24 @@ Lee los archivos del horario y dime cómo está organizado.
 No hagas cambios todavía.
 ```
 
-Si no aparece el conector, revisa [la ayuda oficial de OpenAI](https://help.openai.com/es-es/articles/11145903-connecting-github-to-chatgpt). Puedes utilizar el método sin conector si tu cuenta no tiene acceso.
+### Comprueba si puedes hacer cambios directamente
 
-## 4. Personaliza el horario con un mensaje
+Si ChatGPT ha encontrado el repositorio, pídele que indique si puede modificar archivos y guardar un commit (una versión de los cambios). Poder leer el código no significa poder escribirlo. Si solo tiene lectura, abre Codex si está disponible en tu cuenta y autoriza el repositorio allí.
 
-Cuando ChatGPT haya encontrado el proyecto, ya puedes explicarle cómo quieres tu horario. No necesitas adjuntar otra vez los archivos que puede leer. Empieza con un cambio sencillo y comprueba el resultado antes de pedir otro.
+```text
+¿Puedes leer y editar mi repositorio privado [usuario/repo]?
+¿Puedes guardar cambios en GitHub y crear una rama o commit?
+Comprueba las herramientas y permisos que tienes disponibles.
+No hagas cambios todavía.
+```
+
+Si la herramienta admite escritura, continúa con el paso siguiente. Si no, puedes pedirle los archivos modificados y subirlos tú. No conviertas tu repositorio en público para intentar conseguir acceso. Consulta [la ayuda oficial de OpenAI](https://help.openai.com/es-es/articles/11145903-connecting-github-to-chatgpt) o utiliza el método sin conector.
+
+## 4. Pide los cambios directamente en GitHub
+
+Cuando tu herramienta tenga acceso de escritura al repositorio, basta con explicar qué quieres cambiar en el chat. Puede leer los archivos actuales, modificarlos y preparar una nueva versión en GitHub. No necesitas escribir código ni volver a subir el ZIP para cada modificación.
+
+Indica siempre el nombre de tu repositorio privado. Pide primero los cambios en una rama de trabajo (una copia de la versión principal) para poder revisarlos antes de publicarlos. Si ya tienes un cambio aprobado, puedes pedir que lo incorpore a la rama principal.
 
 Antes de enviar el mensaje, adjunta dos fotos legibles: una de tu horario semanal, donde se vean los días, horas y asignaturas, y otra de tu calendario completo del centro, con todos los meses, festivos, vacaciones y la leyenda de colores. Si tiene varias páginas, adjunta todas las necesarias. Oculta nombres, identificadores, nombre del centro y otros datos que no hagan falta para configurar las clases y fechas. Si no puedes adjuntar las fotos, escribe los datos.
 
@@ -72,9 +87,12 @@ Respeta los días, horas, asignaturas y fechas señalados.
 Revisa la leyenda del calendario. No inventes días libres.
 Si una fecha o asignatura no se lee bien, pregúntame.
 
-Si tienes escritura, prepara los cambios en una rama.
+Si tienes escritura, aplica los cambios directamente
+al repositorio en una rama de trabajo. Guarda un commit
+y muéstrame los archivos cambiados para revisarlos.
+No publiques en main hasta que apruebe los cambios.
 Si solo puedes leer, devuélveme los archivos completos.
-Dime qué has cambiado y cómo comprobarlo.
+Dime qué has cambiado, qué pruebas hiciste y cómo comprobarlo.
 ```
 
 ### Cómo pedir cualquier otro cambio
@@ -82,24 +100,36 @@ Dime qué has cambiado y cómo comprobarlo.
 Una vez que las clases y fechas estén correctas, puedes pedir cambios en el diseño, la zona horaria, los botones, el modo reposo o los atajos. Haz un cambio cada vez para poder comprobarlo. No tienes que volver a enviar las fotos si no estás modificando los datos.
 
 ```text
+Trabaja en mi repositorio privado [usuario/repo].
 Quiero cambiar únicamente esta función:
 [explica qué quieres modificar]
 
+Lee la versión más reciente de los archivos.
 Conserva las clases, el calendario y las demás funciones.
-Revisa la versión actual de mis archivos antes de cambiarla.
+Si tienes escritura, realiza el cambio y guarda un commit
+en una rama para que pueda revisarlo. Si no, dame los archivos.
 Explícame qué has cambiado y cómo puedo probarlo.
 Si hay algo que no puedes comprobar, indícalo.
 ```
 
 Por ejemplo, puedes escribir «quiero que el reloj utilice siempre la hora de Canarias», «cambia el color de fondo» o «añade un atajo para volver a hoy». Para corregir un fallo, describe qué botón pulsaste, qué pasó y qué esperabas.
 
-Para más ejemplos, consulta [Prompts de referencia](IA.md).
+Puedes seguir pidiendo ajustes en el mismo chat: por ejemplo, hacer los botones más grandes, cambiar una asignatura o corregir una fecha. Antes de cada cambio, pide que lea la versión más reciente del repositorio. Así evita trabajar sobre archivos antiguos. Si no tiene escritura, guarda los archivos que te devuelva y súbelos a sus rutas originales.
 
-La conexión habitual de GitHub permite leer el código. Para guardar cambios directamente necesitas una herramienta con permisos de escritura, como Codex. Si solo tienes lectura, guarda los archivos que te entregue ChatGPT y súbelos tú. Por ejemplo, si devuelve un nuevo `schedule.js`, sustituye `data/schedule.js` dentro de tu copia privada. No cambies la visibilidad del repositorio para resolver problemas de permisos.
+Para más ejemplos, consulta [Prompts de referencia](IA.md).
 
 ## 5. Revisa los cambios
 
-En GitHub, abre la propuesta de cambios si ChatGPT o Codex la ha creado. Revisa los archivos modificados antes de incorporarlos a `main`, que es la versión principal del proyecto. Si has recibido archivos completos, puedes subirlos a sus rutas originales mediante Upload files y confirmar el cambio.
+En GitHub, abre la propuesta de cambios si la herramienta la ha creado. Pulsa Files changed para ver qué archivos ha modificado. Comprueba que coinciden con lo que pediste. Cuando estés conforme, incorpora la propuesta a `main`, la versión principal del proyecto. Si tu herramienta tiene escritura y puede integrar cambios, también puedes pedírselo desde el chat.
+
+```text
+He revisado los cambios y estoy conforme.
+Incorpora esta propuesta a main de mi repositorio privado.
+No modifiques otros archivos ni cambies su visibilidad.
+Confirma el commit que ha quedado guardado en GitHub.
+```
+
+Si has recibido archivos completos porque tu conexión solo permite leer, súbelos a sus rutas originales mediante Upload files y confirma el cambio.
 
 ![Ejemplo de revisión: Files changed muestra los archivos modificados](capturas/ui-github-revisar.svg)
 
@@ -119,6 +149,12 @@ Cuando lo tengas publicado, abre su dirección en una ventana de incógnito. Si 
 
 Comprueba con datos ficticios que la web solicita iniciar sesión antes de añadir tus datos reales. Evita compartir contraseñas, tokens o documentos que identifiquen a otras personas.
 
-Después guarda el enlace del horario en [los marcadores de Chrome](ACCESO_RAPIDO.md). Los próximos cambios los podrás pedir desde tu proyecto conectado.
+Después guarda el enlace del horario en [los marcadores de Chrome](ACCESO_RAPIDO.md).
+
+### Sigue ajustando tu horario desde ChatGPT
+
+Cuando quieras hacer otro cambio, vuelve al mismo proyecto conectado, indica qué quieres modificar y revisa la nueva versión. Si Vercel está conectado a `main` y tiene configurado el despliegue automático, los cambios aprobados que lleguen a esa rama pueden generar una actualización de la web. Comprueba el despliegue y recarga el horario; no hace falta volver a subir todos los archivos.
+
+Si un cambio no te gusta, pide que revise el último commit y prepare una corrección o revierta solo ese cambio, conservando el resto de tu trabajo.
 
 [Elegir otro método](../README.md)

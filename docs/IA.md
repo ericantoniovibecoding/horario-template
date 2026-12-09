@@ -148,7 +148,7 @@ Si vas a modificar el proyecto muchas veces, sigue la guía [ChatGPT con GitHub]
 
 En ChatGPT, busca GitHub entre las aplicaciones o complementos de Configuración y sigue la autorización de GitHub. Selecciona únicamente tu repositorio personal, no todos tus repositorios. La disponibilidad depende de la cuenta y modalidad de uso.
 
-La conexión normal de GitHub en ChatGPT sirve para leer y revisar código. Para editar y publicar cambios directamente, utiliza un flujo con permisos de escritura, como Codex, si está disponible. Si solo tienes acceso de lectura, pide los archivos modificados y súbelos tú.
+Con una integración que tenga escritura puedes solicitar cambios directamente desde ChatGPT: indica el repositorio, explica la modificación y pide que prepare los archivos y guarde un commit. La conexión normal de GitHub es de lectura; para editar y enviar código a GitHub utiliza Codex u otra integración autorizada con escritura. Si solo puedes leer, pide los archivos modificados y súbelos tú.
 
 [Guía oficial de conexión de GitHub a ChatGPT](https://help.openai.com/es-es/articles/11145903-connecting-github-to-chatgpt)
 
@@ -164,8 +164,10 @@ Haz solo el cambio que te pido: [describir cambio].
 Revisa las diferencias, actualiza las versiones de caché
 si corresponde y ejecuta las pruebas disponibles.
 Dime qué comprobaste y qué queda pendiente.
-Si tienes escritura, prepara los cambios en una rama
-y deja que revise el resultado antes de publicar en main.
+Si tienes escritura, aplica los cambios directamente
+al repositorio y guarda un commit en una rama.
+Muéstrame la propuesta antes de incorporar cambios a main.
+Si solo puedes leer, devuelve los archivos modificados.
 ```
 
 Antes de aceptar cambios, revisa los archivos modificados y conserva una copia de los datos. Revisa también los permisos de la conexión y las opciones de privacidad de la herramienta. No hagas público el repositorio para que la IA lo lea. Puedes desconectar el acceso cuando termines.

@@ -13,7 +13,7 @@ function markdownToHtml(markdown){
  }return out.join('\n');
 }
 const guides=[{"id":"solo-horario","n":"01","title":"Prepara tu horario","desc":"Archivos necesarios y descarga del horario.","path":"docs/SOLO_HORARIO.md"},{"id":"horario","n":"02","title":"Asignaturas y horas","desc":"Asigna las materias a cada día y hora.","path":"docs/HORARIO.md"},{"id":"calendario","n":"03","title":"Calendario escolar","desc":"Vacaciones, festivos y eventos.","path":"docs/CALENDARIO.md"},{"id":"personalizacion","n":"04","title":"Personalización","desc":"Nombre, diseño y zona horaria.","path":"docs/PERSONALIZACION.md"},{"id":"controles","n":"05","title":"Controles","desc":"Atajos, modo reposo y simulación.","path":"docs/CONTROLES.md"},{"id":"vercel","n":"06","title":"Publicación privada","desc":"Aloja tu horario en Vercel con acceso restringido.","path":"docs/VERCEL.md"},{"id":"ia","n":"07","title":"Prompts de referencia","desc":"Archivos, prompts y conexión con GitHub.","path":"docs/IA.md"},{"id":"instalacion","n":"08","title":"Pruebas en local","desc":"Comprueba los cambios antes de publicarlos.","path":"docs/INSTALACION.md"},{"id":"acceso-rapido","n":"09","title":"Acceso rápido","desc":"Abre tu horario desde los marcadores de Chrome.","path":"docs/ACCESO_RAPIDO.md"}];
-const routes=[{"id":"manual","n":"A","title":"Por mi cuenta","desc":"Edita los archivos con tu editor. No necesitas usar IA.","path":"docs/MANUAL.md"},{"id":"chatgpt-github","n":"B","title":"ChatGPT con GitHub","desc":"Crea tu repositorio privado y pide cambios sobre él.","path":"docs/CHATGPT_GITHUB.md"},{"id":"chatgpt-archivos","n":"C","title":"ChatGPT sin GitHub","desc":"Envía el ZIP a ChatGPT y pídele los cambios.","path":"docs/CHATGPT_ARCHIVOS.md"}];
+const routes=[{"id":"manual","n":"A","title":"Por mi cuenta","desc":"Edita los archivos con tu editor. No necesitas usar IA.","path":"docs/MANUAL.md"},{"id":"chatgpt-github","n":"B","title":"ChatGPT con GitHub","desc":"Pide cambios directamente en tu repositorio con una integración de escritura.","path":"docs/CHATGPT_GITHUB.md"},{"id":"chatgpt-archivos","n":"C","title":"ChatGPT sin GitHub","desc":"Envía el ZIP a ChatGPT y pídele los cambios.","path":"docs/CHATGPT_ARCHIVOS.md"}];
 const pages=[...routes,...guides];
 function splitSteps(html){
  const parts=html.split(/(?=<h2>)/);
@@ -52,7 +52,7 @@ if(typeof document!=='undefined'){
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-20',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-21',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
