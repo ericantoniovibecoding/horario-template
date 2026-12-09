@@ -1105,3 +1105,9 @@ body:not(.view-home) .reader-heading h1{grid-column:1;grid-row:auto;margin:0}
  .inline-step-menu .step-selector-next::after{content:"→";font:600 15px/1 var(--sans)}
 }
 @media(max-width:360px){body .topbar .brand.identity-brand{font-size:15px;gap:4px}body .topbar #nav-toggle{padding-inline:8px}.inline-step-menu .step-selector-panel{grid-template-areas:"progress progress" "track track" "label label" "select select" "controls controls"}.inline-step-menu .step-selector-controls{grid-template-columns:1fr 1fr}.inline-step-menu .step-selector-next{font-size:12px}.inline-step-menu .step-selector-next::after{content:none}}
+
+/* v48 · Identidad monocromática de la documentación, en todas las rutas. */
+body .topbar .brand.identity-brand,body:not(.view-home) .topbar .brand.identity-brand{color:#f4f4f4}
+body .topbar .brand.identity-brand .identity-name{color:inherit}
+body .topbar .brand.identity-brand .identity-logo.identity-prompt,body:not(.view-home) .topbar .brand.identity-brand .identity-logo.identity-prompt{color:#f4f4f4;background:transparent;border:0;border-radius:0;box-shadow:none}
+body .topbar .brand.identity-brand:is(:hover,:focus-visible) .identity-logo.identity-prompt,body:not(.view-home) .topbar .brand.identity-brand:is(:hover,:focus-visible) .identity-logo.identity-prompt{color:#fff;background:transparent;box-shadow:none;filter:drop-shadow(0 0 7px #ffffff50)}

@@ -36,6 +36,8 @@ try:
         assert page.locator(".home-resource-panel .resource-button").count() == 2
         assert page.locator(".sidebar").count() == 0
         assert page.locator("#nav-toggle").is_visible()
+        assert page.locator(".topbar .identity-name").inner_text() == "Documentación"
+        assert page.locator(".topbar .identity-prompt").evaluate("el => getComputedStyle(el).color") == "rgb(244, 244, 244)"
         assert page.locator("#resource-menu").is_hidden()
         page.locator("#nav-toggle").click()
         assert page.locator("#resource-menu").is_visible()
@@ -49,6 +51,8 @@ try:
         assert select.locator("option").count() == 6
         assert select.input_value() == "1"
         assert page.locator(".reader-heading #tutorial-step-select").is_visible()
+        assert page.locator(".topbar .identity-name").inner_text() == "Documentación"
+        assert page.locator(".topbar .identity-prompt").evaluate("el => getComputedStyle(el).color") == "rgb(244, 244, 244)"
         assert page.locator("#resource-menu").is_hidden()
         assert page.locator(".step-selector-track").count() == 1
         assert page.locator(".step-selector-prev").is_disabled()
