@@ -52,9 +52,25 @@ if(typeof document!=='undefined'){
  document.querySelectorAll('.nav-link,.brand').forEach(el=>el.addEventListener('click',closeMenu));
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-19',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-20',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
+ }
+ function addCopyButtons(root){
+  root.querySelectorAll('pre').forEach(pre=>{
+   if(pre.parentElement?.classList.contains('code-block'))return;
+   const code=pre.querySelector('code');if(!code)return;
+   const wrapper=document.createElement('div');wrapper.className='code-block';
+   const toolbar=document.createElement('div');toolbar.className='code-toolbar';
+   const label=document.createElement('span');label.textContent='Texto para copiar';
+   const button=document.createElement('button');button.type='button';button.textContent='Copiar';
+   const status=document.createElement('span');status.className='copy-status';status.setAttribute('role','status');
+   button.addEventListener('click',async()=>{
+    try{if(!navigator.clipboard?.writeText)throw Error('clipboard');await navigator.clipboard.writeText(code.textContent);status.textContent='Copiado';}
+    catch{status.textContent='Selecciona el texto y cópialo manualmente.';const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);}
+   });
+   toolbar.append(label,status,button);pre.replaceWith(wrapper);wrapper.append(toolbar,pre);
+  });
  }
  function makeLink(text,href,kind){
   const a=document.createElement('a');a.textContent=text;a.href=href;if(kind)a.className=kind;return a;
@@ -63,7 +79,7 @@ if(typeof document!=='undefined'){
   const current=++request,{page:guide,route,step:requested,routeStep}=routeView(location.hash);
   const active=route?.id||guide?.id||'inicio';
   document.querySelectorAll('[data-page]').forEach(a=>{
-   const id=a.dataset.page;a.hidden=id!=='inicio'&&!!route&&id!==route.id;
+   const id=a.dataset.page;a.hidden=(id==='manual'&&route?.id!=='manual')||(id!=='inicio'&&!!route&&id!==route.id);
    if(id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   $('method-label').textContent=route?'TU TUTORIAL':'ELIGE TU MÉTODO';
@@ -105,6 +121,7 @@ if(typeof document!=='undefined'){
     if(target&&guides.includes(target)&&route)a.setAttribute('href',stepHref(target,route,parentStep));
     if(a.getAttribute('href')==='#inicio'&&route&&!isRoute){a.setAttribute('href',back);a.textContent='Volver a mi paso';}
    });
+   addCopyButtons(body);
    body.classList.add('article-enter');
    body.querySelectorAll('.doc-shot img').forEach(img=>{
     const failed=()=>{img.parentElement.hidden=true;img.closest('figure').querySelector('.shot-fallback').hidden=false;};
@@ -117,6 +134,7 @@ if(typeof document!=='undefined'){
   }catch{if(current!==request)return;body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';nav.append(makeLink('← Volver',back,'step-prev'));}
   window.scrollTo(0,0);
  }
+ addCopyButtons($('home'));
  window.addEventListener('hashchange',()=>{render();$('content').focus({preventScroll:true});});render();
  if('serviceWorker'in navigator&&location.protocol!=='file:'){
   const sw=navigator.serviceWorker;

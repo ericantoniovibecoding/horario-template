@@ -1,6 +1,6 @@
 # Prompts de referencia
 
-Puedes usar una IA para adaptar el horario sin tener que escribir todo el código. Pide un cambio cada vez, revisa el resultado y prueba la aplicación antes de seguir. Para cambiar una asignatura basta con su archivo de datos. Si todavía no sabes cómo empezar, sigue [ChatGPT con GitHub](CHATGPT_GITHUB.md) o [ChatGPT sin conector](CHATGPT_ARCHIVOS.md).
+Esta colección de prompts sirve para cambiar cualquier parte del horario con ChatGPT, tanto con un repositorio conectado como enviando el ZIP o archivos. Pide un cambio cada vez, revisa el resultado y prueba la aplicación antes de seguir. Para cambiar una asignatura basta con su archivo de datos. Si todavía no sabes cómo empezar, sigue [ChatGPT con GitHub](CHATGPT_GITHUB.md) o [ChatGPT sin conector](CHATGPT_ARCHIVOS.md).
 
 ## 1. Qué archivos enviar
 

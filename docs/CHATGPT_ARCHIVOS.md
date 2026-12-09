@@ -1,4 +1,4 @@
-# ChatGPT sin GitHub
+# Sin conector: ChatGPT y archivos
 
 Este método es para quien quiere enviar la plantilla completa a ChatGPT y pedirle que la adapte. No necesitas conectar GitHub ni saber editar código para empezar.
 
@@ -28,7 +28,7 @@ Si no acepta el ZIP o no puede abrirlo, extráelo y adjunta los archivos necesar
 
 ![Si no se admite el ZIP, selecciona los archivos schedule.js y calendar.js](capturas/ui-chat-archivos.svg)
 
-## 3. Dile cómo quieres tu horario
+## 3. Personaliza el horario con un mensaje
 
 Además del ZIP que has enviado en el paso anterior, prepara las fotos para que ChatGPT pueda adaptar el horario a tus datos.
 
@@ -61,7 +61,25 @@ con los cambios y explica cómo abrirlo.
 Si no, devuelve los archivos modificados completos.
 ```
 
-No tienes que rellenar todos los puntos. Puedes pedir solo un cambio, por ejemplo quitar el selector de zonas horarias. En [Prompts de referencia](IA.md) hay mensajes más específicos.
+No tienes que rellenar todos los puntos. Puedes pedir solo un cambio.
+
+### Cómo pedir cualquier otro cambio
+
+Una vez que las clases y fechas estén correctas, puedes pedir cambios en el diseño, la zona horaria, los botones, el modo reposo o los atajos. Haz un cambio cada vez para poder comprobarlo. No tienes que volver a enviar las fotos si no estás modificando los datos.
+
+```text
+Quiero cambiar únicamente esta función:
+[explica qué quieres modificar]
+
+Conserva las clases, el calendario y las demás funciones.
+Revisa la versión actual de mis archivos antes de cambiarla.
+Explícame qué has cambiado y cómo puedo probarlo.
+Si hay algo que no puedes comprobar, indícalo.
+```
+
+Por ejemplo, puedes escribir «quiero que el reloj utilice siempre la hora de Canarias», «cambia el color de fondo» o «añade un atajo para volver a hoy». Para corregir un fallo, describe qué botón pulsaste, qué pasó y qué esperabas.
+
+En [Prompts de referencia](IA.md) hay mensajes más específicos.
 
 ## 4. Descarga el resultado o guarda los archivos
 

@@ -1,4 +1,4 @@
-# ChatGPT con GitHub
+# Con conector: ChatGPT y GitHub
 
 Este método te permite tener tu proyecto guardado en un repositorio privado y pedir cambios sobre él. Es cómodo si vas a modificar el horario varias veces durante el curso.
 
@@ -48,7 +48,7 @@ No hagas cambios todavía.
 
 Si no aparece el conector, revisa [la ayuda oficial de OpenAI](https://help.openai.com/es-es/articles/11145903-connecting-github-to-chatgpt). Puedes utilizar el método sin conector si tu cuenta no tiene acceso.
 
-## 4. Pide los cambios que quieras en tu repositorio
+## 4. Personaliza el horario con un mensaje
 
 Cuando ChatGPT haya encontrado el proyecto, ya puedes explicarle cómo quieres tu horario. No necesitas adjuntar otra vez los archivos que puede leer. Empieza con un cambio sencillo y comprueba el resultado antes de pedir otro.
 
@@ -77,7 +77,23 @@ Si solo puedes leer, devuélveme los archivos completos.
 Dime qué has cambiado y cómo comprobarlo.
 ```
 
-Puedes pedir que cambie el nombre, las asignaturas, la zona horaria o los atajos. Para más ejemplos, consulta [Prompts de referencia](IA.md).
+### Cómo pedir cualquier otro cambio
+
+Una vez que las clases y fechas estén correctas, puedes pedir cambios en el diseño, la zona horaria, los botones, el modo reposo o los atajos. Haz un cambio cada vez para poder comprobarlo. No tienes que volver a enviar las fotos si no estás modificando los datos.
+
+```text
+Quiero cambiar únicamente esta función:
+[explica qué quieres modificar]
+
+Conserva las clases, el calendario y las demás funciones.
+Revisa la versión actual de mis archivos antes de cambiarla.
+Explícame qué has cambiado y cómo puedo probarlo.
+Si hay algo que no puedes comprobar, indícalo.
+```
+
+Por ejemplo, puedes escribir «quiero que el reloj utilice siempre la hora de Canarias», «cambia el color de fondo» o «añade un atajo para volver a hoy». Para corregir un fallo, describe qué botón pulsaste, qué pasó y qué esperabas.
+
+Para más ejemplos, consulta [Prompts de referencia](IA.md).
 
 La conexión habitual de GitHub permite leer el código. Para guardar cambios directamente necesitas una herramienta con permisos de escritura, como Codex. Si solo tienes lectura, guarda los archivos que te entregue ChatGPT y súbelos tú. Por ejemplo, si devuelve un nuevo `schedule.js`, sustituye `data/schedule.js` dentro de tu copia privada. No cambies la visibilidad del repositorio para resolver problemas de permisos.
 

@@ -10,13 +10,14 @@ El ZIP contiene únicamente el horario, el calendario y los archivos necesarios.
 
 Descomprime el ZIP y cambia `data/schedule.js` y `data/calendar.js`. Los demás archivos ya están preparados. Si tienes una copia, basta con editar sus datos.
 
-## Elige cómo personalizarlo
+## Personaliza el horario con ChatGPT
 
-- [Por mi cuenta](docs/MANUAL.md)
-- [Con ChatGPT y GitHub](docs/CHATGPT_GITHUB.md)
-- [Con ChatGPT sin conector](docs/CHATGPT_ARCHIVOS.md)
+La [guía general del blog](https://ericantoniovibecoding.github.io/horario-template/) explica qué puedes modificar, qué fotos preparar y qué mensaje enviar. Elige uno de estos dos métodos:
 
-Las tres rutas utilizan el mismo ZIP personal. Puedes cambiar de método en cualquier momento.
+- [Con conector: ChatGPT y GitHub](docs/CHATGPT_GITHUB.md).
+- [Sin conector: enviar ZIP o archivos a ChatGPT](docs/CHATGPT_ARCHIVOS.md).
+
+Ambos usan el mismo ZIP personal. Puedes consultar [la edición manual](docs/MANUAL.md) si prefieres modificar el código tú mismo.
 
 ## Guías de referencia
 
