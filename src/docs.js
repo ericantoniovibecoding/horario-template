@@ -13,7 +13,7 @@ function markdownToHtml(markdown){
  }return out.join('\n');
 }
 const guides=[{"id":"guia-chatgpt","n":"00","title":"Guía general","desc":"Información, fotos y mensaje inicial.","path":"docs/GUIA_CHATGPT.md"},{"id":"solo-horario","n":"01","title":"Prepara tu horario","desc":"Archivos necesarios y descarga del horario.","path":"docs/SOLO_HORARIO.md"},{"id":"horario","n":"02","title":"Asignaturas y horas","desc":"Asigna las materias a cada día y hora.","path":"docs/HORARIO.md"},{"id":"calendario","n":"03","title":"Calendario escolar","desc":"Vacaciones, festivos y eventos.","path":"docs/CALENDARIO.md"},{"id":"personalizacion","n":"04","title":"Personalización","desc":"Nombre, diseño y zona horaria.","path":"docs/PERSONALIZACION.md"},{"id":"controles","n":"05","title":"Controles","desc":"Atajos, modo reposo y simulación.","path":"docs/CONTROLES.md"},{"id":"vercel","n":"06","title":"Publicación privada","desc":"Aloja tu horario en Vercel con acceso restringido.","path":"docs/VERCEL.md"},{"id":"ia","n":"07","title":"Prompts de referencia","desc":"Archivos, prompts y conexión con GitHub.","path":"docs/IA.md"},{"id":"instalacion","n":"08","title":"Pruebas en local","desc":"Comprueba los cambios antes de publicarlos.","path":"docs/INSTALACION.md"},{"id":"acceso-rapido","n":"09","title":"Acceso rápido","desc":"Abre tu horario desde los marcadores de Chrome.","path":"docs/ACCESO_RAPIDO.md"}];
-const routes=[{"id":"chatgpt-archivos","n":"01","title":"Crea tu horario con ChatGPT","desc":"Personaliza el ZIP y publica tu horario en privado en cinco pasos.","path":"docs/CHATGPT_ARCHIVOS.md"}];
+const routes=[{"id":"chatgpt-archivos","n":"01","title":"Crea tu horario con ChatGPT","desc":"Personaliza el ZIP y publica tu horario en privado en seis pasos.","path":"docs/CHATGPT_ARCHIVOS.md"}];
 const pages=[...routes,...guides];
 function splitSteps(html){
  const parts=html.split(/(?=<h2>)/);
@@ -29,7 +29,7 @@ function routeView(hash){
  const [rawId,rawContext,origin,detail]=hash.replace(/^#/,'').split('~');
  const legacy=['manual','chatgpt-github','tutorial'];
  const id=legacy.includes(rawId)?'chatgpt-archivos':rawId;
- const chapterAliases={'guia-chatgpt':1,'solo-horario':1,'horario':2,'calendario':2,'personalizacion':3,'controles':3,'ia':3,'instalacion':4,'vercel':5,'acceso-rapido':5};
+ const chapterAliases={'guia-chatgpt':1,'solo-horario':1,'horario':2,'calendario':2,'personalizacion':3,'controles':3,'ia':3,'instalacion':4,'vercel':5,'acceso-rapido':6};
  if(Object.prototype.hasOwnProperty.call(chapterAliases,rawId)){const page=routes[0];return {page,route:page,step:chapterAliases[rawId],routeStep:chapterAliases[rawId]};}
  const context=legacy.includes(rawId)?undefined:legacy.includes(rawContext)?'chatgpt-archivos':rawContext;
  const page=pages.find(p=>p.id===id);
@@ -234,7 +234,7 @@ if(typeof document!=='undefined'){
  document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-75',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-76',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
