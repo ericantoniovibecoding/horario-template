@@ -1,0 +1,230 @@
+/* Editorial reading layer for the documentation only. */
+body:not(.view-home) #article .blog-reader {
+  --reader-text: #e5e5e5;
+  --reader-title: #f7f7f7;
+  --reader-muted: #b7b7b7;
+  --reader-line: #383838;
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+  margin-inline: auto;
+  color: var(--reader-text);
+  font-family: var(--sans, Inter, system-ui, sans-serif);
+  text-align: left;
+}
+body:not(.view-home) #article .blog-reader .reader-heading {
+  margin: 0 0 24px;
+  padding: 8px 0 0;
+}
+body:not(.view-home) #article .blog-reader .reader-kicker {
+  margin-bottom: 12px;
+  color: var(--reader-muted);
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: .075em;
+}
+body:not(.view-home) #article .blog-reader .reader-heading h1 {
+  max-width: 22ch;
+  font: 700 clamp(32px, 5vw, 48px)/1.14 var(--sans);
+  letter-spacing: -.045em;
+  color: var(--reader-title);
+  text-wrap: pretty;
+}
+body:not(.view-home) #article .blog-reader .step-content :is(p, li) {
+  font: 400 clamp(17px, 1.3vw, 18px)/1.78 var(--sans);
+  color: var(--reader-text);
+  letter-spacing: 0;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+body:not(.view-home) #article .blog-reader .step-content p {
+  margin: 0 0 1.05em;
+  text-wrap: pretty;
+}
+body:not(.view-home) #article .blog-reader .blog-intro > p:first-child {
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.65;
+  color: #e7e7e7;
+}
+body:not(.view-home) #article .blog-reader .blog-intro > p:last-child {
+  margin: 20px 0 0;
+  padding: 16px 18px;
+  border-left: 3px solid #929292;
+  background: #1c1c1c;
+  border-radius: 0 6px 6px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #d0d0d0;
+}
+body:not(.view-home) #article .blog-reader .blog-index {
+  margin: 28px 0 12px;
+  padding: 22px 24px;
+  background: #1b1b1b;
+  border-color: var(--reader-line);
+  border-radius: 10px;
+}
+body:not(.view-home) #article .blog-reader .blog-index h2 {
+  font: 650 18px/1.4 var(--sans);
+  color: var(--reader-title);
+  margin: 0 0 12px;
+}
+body:not(.view-home) #article .blog-reader .blog-index ol {
+  margin: 0;
+  padding-left: 24px;
+  display: grid;
+  gap: 0;
+}
+body:not(.view-home) #article .blog-reader .blog-index li {
+  margin: 0;
+  padding: 0 0 0 4px;
+  color: var(--reader-muted);
+  font: 400 16px/1.55 var(--sans);
+}
+body:not(.view-home) #article .blog-reader .blog-index a {
+  display: block;
+  padding: 10px 0;
+  min-height: 44px;
+  color: #ededed;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+body:not(.view-home) #article .blog-reader .blog-index a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+body:not(.view-home) #article .blog-reader .blog-chapter {
+  padding: 46px 0 42px;
+  border-color: var(--reader-line);
+}
+body:not(.view-home) #article .blog-reader .blog-chapter:first-of-type {
+  border-top: 0;
+}
+body:not(.view-home) #article .blog-reader .step-heading {
+  margin-bottom: 24px;
+}
+body:not(.view-home) #article .blog-reader .step-tag {
+  font: 500 12px/1.5 var(--mono);
+  letter-spacing: .045em;
+  color: var(--reader-muted);
+}
+body:not(.view-home) #article .blog-reader .step-tag::before { content: none; }
+body:not(.view-home) #article .blog-reader .step-heading-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+body:not(.view-home) #article .blog-reader .blog-chapter h2 {
+  font: 650 clamp(25px, 3.5vw, 34px)/1.24 var(--sans);
+  letter-spacing: -.03em;
+  color: var(--reader-title);
+  text-wrap: pretty;
+  margin: 0;
+}
+body:not(.view-home) #article .blog-reader .blog-chapter h3 {
+  font: 650 clamp(20px, 2.2vw, 23px)/1.35 var(--sans);
+  letter-spacing: -.02em;
+  color: var(--reader-title);
+  margin: 32px 0 12px;
+}
+body:not(.view-home) #article .blog-reader .step-content ul {
+  padding-left: 24px;
+  margin: 16px 0 24px;
+}
+body:not(.view-home) #article .blog-reader .step-content li { margin: 8px 0; }
+body:not(.view-home) #article .blog-reader .step-content a:not(.doc-shot a) {
+  color: #f4f4f4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+body:not(.view-home) #article .blog-reader .step-content a[download] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 11px 20px;
+  border-radius: 7px;
+  background: #ededed;
+  color: #161616;
+  font-weight: 650;
+  text-decoration: none;
+}
+body:not(.view-home) #article .blog-reader .step-content a[download]:hover { background: white; }
+body:not(.view-home) #article .blog-reader .doc-shot {
+  max-width: 100%;
+  margin: 28px 0 32px;
+}
+body:not(.view-home) #article .blog-reader .doc-shot > a {
+  border: 1px solid #414141;
+  border-radius: 8px;
+  background: #161616;
+}
+body:not(.view-home) #article .blog-reader .doc-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+body:not(.view-home) #article .blog-reader .doc-shot figcaption {
+  font: 400 14px/1.55 var(--sans);
+  color: var(--reader-muted);
+  margin: 10px 0 0;
+  text-align: left;
+}
+body:not(.view-home) #article .blog-reader .code-block {
+  border: 1px solid #3e3e3e;
+  background: #202020;
+  border-radius: 9px;
+  margin: 24px 0 30px;
+}
+body:not(.view-home) #article .blog-reader .code-toolbar {
+  padding: 9px 16px;
+  min-height: 56px;
+}
+body:not(.view-home) #article .blog-reader .copy-label {
+  font: 600 13px/1.5 var(--sans);
+  color: #d0d0d0;
+}
+body:not(.view-home) #article .blog-reader .copy-button {
+  font: 600 13px/1.4 var(--sans);
+  min-height: 44px;
+}
+body:not(.view-home) #article .blog-reader .prompt-block pre {
+  padding: 18px 20px 22px;
+}
+body:not(.view-home) #article .blog-reader .prompt-block pre code {
+  font: 400 16px/1.7 var(--sans);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: #eeeeee;
+}
+body:not(.view-home) #article .blog-reader .table-wrap {
+  border: 1px solid #383838;
+  border-radius: 8px;
+  margin: 20px 0 26px;
+}
+body:not(.view-home) #article .blog-reader :is(th,td) {
+  font-size: 15px;
+  line-height: 1.5;
+}
+body:not(.view-home) #article .blog-reader :is(a,button):focus-visible {
+  outline: 2px solid #e8e8e8;
+  outline-offset: 4px;
+}
+body.view-home #home .home-method h3 { font-size: 18px; line-height: 1.4; }
+body.view-home #home .home-method p { font-size: 15px; line-height: 1.65; color: #c3c3c3; }
+body.view-home #home .landing-description { color: #c3c3c3; line-height: 1.7; }
+@media (max-width: 640px) {
+  body:not(.view-home) #article .blog-reader .reader-heading { padding-top: 2px; margin-bottom: 18px; }
+  body:not(.view-home) #article .blog-reader .reader-heading h1 { font-size: clamp(29px, 7.3vw, 36px); }
+  body:not(.view-home) #article .blog-reader .blog-chapter { padding: 32px 0; }
+  body:not(.view-home) #article .blog-reader .step-content :is(p,li) { font-size: 17px; line-height: 1.7; }
+  body:not(.view-home) #article .blog-reader .blog-intro > p:first-child { font-size: 18px; }
+  body:not(.view-home) #article .blog-reader .blog-intro > p:last-child { font-size: 15px; padding: 14px; }
+  body:not(.view-home) #article .blog-reader .blog-index { padding: 16px; }
+  body:not(.view-home) #article .blog-reader .blog-chapter h2 { font-size: 26px; }
+  body:not(.view-home) #article .blog-reader .doc-shot { margin: 22px 0 26px; }
+  body:not(.view-home) #article .blog-reader .prompt-block pre { padding: 14px; }
+  body:not(.view-home) #article .blog-reader .code-toolbar { padding: 8px 12px; }
+  body:not(.view-home) #article .blog-reader .prompt-block pre code { font-size: 15px; }
+  body:not(.view-home) #article .blog-reader :is(th,td) { font-size: 14px; padding: 10px 8px; }
+}
