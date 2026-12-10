@@ -27,7 +27,7 @@ Envía dos fotos en el mismo chat:
 - Tu horario semanal, con asignaturas, horas y recreos.
 - Tu calendario escolar, con todos los meses, festivos, vacaciones y fechas importantes.
 
-Oculta el nombre del centro, nombres de personas y otros datos personales. También puedes escribir las fechas y las clases. Usa datos ficticios para las primeras pruebas.
+Usa tus asignaturas, horas y fechas reales desde el principio. No necesitas incluir nombres ni otros datos que identifiquen a personas o al centro. En el paso 5 veremos cómo proteger tu horario para que solo tú puedas acceder.
 
 ![Ejemplo: adjunta las dos fotos](capturas/ui-chat-fotos.svg)
 
@@ -98,18 +98,18 @@ En tu repositorio, pulsa Upload files (o Add file → Upload files). Sube los ar
 
 Comprueba que index.html y calendar.html están en la raíz y que las carpetas data, assets, src y pwa siguen intactas. Conserva LICENSE. No subas fotos originales ni contraseñas.
 
-Usa una copia con datos ficticios para el primer despliegue.
+Guarda tu ZIP personalizado. Para comprobar la privacidad del primer despliegue, utiliza el ZIP original de la plantilla, que ya trae datos ficticios. No tendrás que volver a personalizar nada.
 
 ## 5. Publica con Vercel
 
 - Entra en [Vercel](https://vercel.com/) con tu cuenta de GitHub.
 - Pulsa Add New → Project e importa tu repositorio privado.
 - Selecciona Other en Framework Preset. Si te pide un comando de compilación, déjalo vacío. La carpeta de salida es la raíz (.).
-- Pulsa Deploy con datos ficticios. Vercel te dará el enlace de tu horario.
+- Pulsa Deploy con la plantilla original. Vercel te dará el enlace de tu horario.
 
 ### Haz que sea privado
 
-En el menú del proyecto, abre Security → Deployment Protection. Activa Vercel Authentication y selecciona All Deployments.
+En el menú del proyecto, abre Security → Deployment Protection. Activa Vercel Authentication y selecciona All Deployments, incluida producción, si está disponible en tu cuenta.
 
 ![Ejemplo: protege tu web en Vercel](capturas/ui-vercel-privacidad.svg)
 
