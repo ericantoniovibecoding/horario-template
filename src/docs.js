@@ -203,7 +203,7 @@ if(typeof document!=='undefined'){
  document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-72',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-74',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -279,7 +279,7 @@ if(typeof document!=='undefined'){
     $('article-number').textContent=total+' PASOS';
     $('raw-link').hidden=true;
     body.classList.add('blog-reader');
-    body.innerHTML='<header class="reader-heading"><div class="reader-kicker">TUTORIAL / DE PRINCIPIO A FIN</div>'+(heading||'<h1>'+guide.title+'</h1>')+'</header><div class="step-content blog-intro">'+description+requirements+'</div><nav class="blog-index" aria-label="Índice del tutorial"><h2>En este tutorial</h2><ol></ol></nav>'+steps.map((s,i)=>'<section class="tutorial-step blog-chapter" id="'+s.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(i+1)+' / '+String(total)+'</span><h2>'+s.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+s.body+'</div></section>').join('');
+    body.innerHTML='<header class="reader-heading"><div class="reader-kicker">TUTORIAL / DE PRINCIPIO A FIN</div>'+(heading||'<h1>'+guide.title+'</h1>')+'</header><div class="step-content blog-intro">'+description+requirements+'</div><nav class="blog-index" aria-label="Índice del tutorial"><h2>En este tutorial</h2><ol></ol></nav>'+steps.map((s,i)=>'<section class="tutorial-step blog-chapter" id="'+s.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">Paso '+String(i+1)+' de '+String(total)+'</span><h2>'+s.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+s.body+'</div></section>').join('');
     const list=body.querySelector('.blog-index ol');
     function jump(n,focus=false){
      const target=body.querySelector('#paso-'+n);
