@@ -29,6 +29,8 @@ function routeView(hash){
  const [rawId,rawContext,origin,detail]=hash.replace(/^#/,'').split('~');
  const legacy=['manual','chatgpt-github','tutorial'];
  const id=legacy.includes(rawId)?'chatgpt-archivos':rawId;
+ const chapterAliases={'guia-chatgpt':1,'solo-horario':1,'horario':2,'calendario':2,'personalizacion':3,'controles':3,'ia':3,'instalacion':4,'vercel':5,'acceso-rapido':5};
+ if(Object.prototype.hasOwnProperty.call(chapterAliases,rawId)){const page=routes[0];return {page,route:page,step:chapterAliases[rawId],routeStep:chapterAliases[rawId]};}
  const context=legacy.includes(rawId)?undefined:legacy.includes(rawContext)?'chatgpt-archivos':rawContext;
  const page=pages.find(p=>p.id===id);
  const main=routes.includes(page);
@@ -201,7 +203,7 @@ if(typeof document!=='undefined'){
  document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-70',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-71',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -252,6 +254,7 @@ if(typeof document!=='undefined'){
   });
   $('method-label').textContent='TUTORIAL';
   const body=$('article-body'),nav=$('article-nav');
+  body.classList.remove('blog-reader');$('raw-link').hidden=false;
   nav.replaceChildren();
   document.querySelectorAll('[data-help]').forEach(a=>{a.href='#'+a.dataset.help;if(a.dataset.help===guide?.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   $('home').hidden=!!guide;$('article').hidden=!guide;
@@ -271,6 +274,45 @@ if(typeof document!=='undefined'){
   try{
    const md=await readGuide(guide.path);if(current!==request)return;
    const {intro,steps,step,total}=stepModel(markdownToHtml(md),requested);
+   if(isRoute){
+    const {heading,requirements,description}=introModel(intro);
+    $('article-number').textContent=total+' PASOS';
+    $('raw-link').hidden=true;
+    body.classList.add('blog-reader');
+    body.innerHTML='<header class="reader-heading"><div class="reader-kicker">TUTORIAL / DE PRINCIPIO A FIN</div>'+(heading||'<h1>'+guide.title+'</h1>')+'</header><div class="step-content blog-intro">'+description+requirements+'</div><nav class="blog-index" aria-label="Índice del tutorial"><h2>En este tutorial</h2><ol></ol></nav>'+steps.map((s,i)=>'<section class="tutorial-step blog-chapter" id="'+s.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')+'</span><h2>'+s.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+s.body+'</div></section>').join('');
+    const list=body.querySelector('.blog-index ol');
+    function jump(n,focus=false){
+     const target=body.querySelector('#paso-'+n);
+     if(!target)return;
+     if(focus)target.focus({preventScroll:true});
+     target.scrollIntoView({block:'start'});
+    }
+    steps.forEach((s,i)=>{
+     const li=document.createElement('li'),plain=document.createElement('span');
+     plain.innerHTML=s.title;
+     const a=makeLink(plain.textContent.replace(/^\d+\.\s*/,''),stepHref(guide,route,i+1,i+1));
+     a.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+      event.preventDefault();
+      if(location.hash!==a.getAttribute('href'))history.pushState(null,'',a.getAttribute('href'));
+      jump(i+1,true);
+     });
+     li.append(a);list.append(li);
+    });
+    body.querySelectorAll('.blog-chapter').forEach(section=>stepSpeech.mount(section));
+    addCopyButtons(body,guide);
+    body.querySelectorAll('.doc-shot img').forEach(img=>{
+     const failed=()=>{img.parentElement.hidden=true;img.closest('figure').querySelector('.shot-fallback').hidden=false;};
+     img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();
+    });
+    body.setAttribute('aria-busy','false');
+    nav.append(makeLink('← Volver al inicio','#inicio','step-prev'));
+    const up=document.createElement('button');up.type='button';up.className='blog-top';up.textContent='Volver arriba ↑';
+    up.addEventListener('click',()=>{history.replaceState(null,'','#'+guide.id);window.scrollTo(0,0);$('content').focus({preventScroll:true});});
+    nav.append(up);
+    if(requested>1)jump(step);
+    return;
+   }
    const selected=steps[step-1];
    const parentStep=isRoute?step:routeStep;
    const href=n=>stepHref(guide,route,parentStep,n);
