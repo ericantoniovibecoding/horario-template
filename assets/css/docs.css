@@ -1391,3 +1391,7 @@ body:not(.view-home) #article .blog-chapter .doc-shot{max-width:640px;margin:22p
 body:not(.view-home) #article .blog-chapter h3{margin:28px 0 12px;line-height:1.4}
 body:not(.view-home) #article .blog-top{grid-column:3;justify-self:end;padding:10px 14px;min-height:44px;background:#292929;color:#eee;border:1px solid #444;border-radius:6px;cursor:pointer}
 @media(max-width:640px){body:not(.view-home) #article .blog-index{padding:16px}body:not(.view-home) #article .blog-reader .blog-chapter{padding:28px 0 32px}body:not(.view-home) #article .blog-top{font-size:12px;padding:8px}}
+
+/* v72 · Sin numeración decorativa en la portada. */
+body.view-home #home .home-method{grid-template-columns:24px minmax(0,1fr) auto 22px}
+@media(max-width:649px){body.view-home #home .home-method{grid-template-columns:22px minmax(0,1fr) 18px}body.view-home #home .landing-method-text{grid-column:2}body.view-home #home .method-difficulty{grid-column:2}body.view-home #home .home-method>.landing-arrow{grid-column:3}}
