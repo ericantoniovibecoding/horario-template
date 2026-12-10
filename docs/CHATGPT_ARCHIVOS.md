@@ -98,7 +98,7 @@ Guarda tu ZIP personalizado para el último paso. Primero, extrae el ZIP origina
 
 Comprueba que index.html y calendar.html están en la raíz y que las carpetas data, assets, src y pwa siguen intactas. Conserva LICENSE. No subas fotos originales ni contraseñas.
 
-La plantilla original sirve para comprobar que la web es privada sin exponer tu horario real. No tendrás que volver a personalizar nada.
+La plantilla original sirve para comprobar que la web es privada. Una vez comprobada la protección del paso 5, sustituye los archivos del repositorio por los de tu ZIP personalizado.
 
 ## 5. Publica con Vercel
 
@@ -113,6 +113,4 @@ En el menú del proyecto, abre Security → Deployment Protection. Activa Vercel
 
 ![Ejemplo: protege tu web en Vercel](capturas/ui-vercel-privacidad.svg)
 
-Con esta opción activada en todos los despliegues, Vercel pedirá iniciar sesión con tu cuenta autorizada para acceder al horario. Comprueba en incógnito que la web y sus archivos están protegidos antes de subir los archivos de tu ZIP personalizado a GitHub.
-
-También puedes investigar otras plataformas para alojar tu repositorio de forma privada.
+Con esta opción activada en todos los despliegues, Vercel pedirá iniciar sesión con tu cuenta autorizada para acceder al horario. Comprueba en incógnito que la web y sus archivos piden iniciar sesión.
