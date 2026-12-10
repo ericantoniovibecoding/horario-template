@@ -8,16 +8,17 @@ Plantilla de horario escolar con reloj, clase actual y siguiente, calendario y e
 
 El ZIP contiene únicamente el horario, el calendario y los archivos necesarios. No incluye el blog, los tutoriales ni los scripts de capturas. Los datos son ficticios. El horario y el calendario comparten el tema CMD original: fondo casi negro, tipografía monoespaciada y paneles rectos. La barra de progreso del horario es una línea continua como la del modo reposo.
 
-Descomprime el ZIP y cambia `data/schedule.js` y `data/calendar.js`. Los demás archivos ya están preparados. Si tienes una copia, basta con editar sus datos.
+Envía el ZIP original a ChatGPT sin descomprimirlo. Conserva una copia para recuperar los archivos si algo falla.
 
 ## Personaliza el horario con ChatGPT
 
-En la [pantalla de inicio](https://ericantoniovibecoding.github.io/horario-template/) eliges el método. La [guía general de personalización](docs/GUIA_CHATGPT.md) explica qué puedes modificar, qué fotos preparar y qué mensaje enviar. Elige uno de estos dos métodos:
+Sigue el [tutorial único de cinco pasos](https://ericantoniovibecoding.github.io/horario-template/#chatgpt-archivos) o lee [su versión Markdown](docs/CHATGPT_ARCHIVOS.md).
 
-- [Con conector: ChatGPT y GitHub](docs/CHATGPT_GITHUB.md).
-- [Sin conector: enviar ZIP o archivos a ChatGPT](docs/CHATGPT_ARCHIVOS.md).
-
-Ambos usan el mismo ZIP personal. Puedes consultar [la edición manual](docs/MANUAL.md) si prefieres modificar el código tú mismo.
+1. Envía el ZIP sin descomprimir.
+2. Adjunta el horario y el calendario.
+3. Personaliza el diseño y el modo reposo.
+4. Descarga el ZIP final y sube los archivos a un repositorio privado.
+5. Publica con Vercel y comprueba la protección de acceso.
 
 ## Guías de referencia
 
