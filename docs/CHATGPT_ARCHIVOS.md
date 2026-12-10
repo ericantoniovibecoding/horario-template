@@ -1,6 +1,6 @@
 # Crea tu horario con ChatGPT
 
-Personaliza tus clases, tu calendario y el diseño de tu horario sin programar. Si quieres, podrás abrirlo desde el móvil con Vercel.
+Personaliza tus clases, tu calendario y el diseño de tu horario sin programar. Podrás publicarlo en privado con Vercel y tenerlo siempre a mano en Chrome.
 
 **Qué necesitas:** el ZIP de la plantilla, ChatGPT con acceso a archivos y, para publicar, un ordenador, GitHub y Vercel.
 
@@ -18,7 +18,7 @@ Abre el ZIP y confirma si puedes modificarlo
 y devolverme un ZIP actualizado.
 ```
 
-Si no puede abrirlo, extrae una copia y envía los archivos necesarios. Las herramientas de archivos pueden variar según tu cuenta.
+Si no puede abrirlo, extrae una copia y envía los archivos necesarios para los cambios. Las herramientas de archivos pueden variar según tu cuenta.
 
 ## 2. Añade tu horario y calendario
 
@@ -89,28 +89,47 @@ Abre index.html en la carpeta extraída. Revisa las clases en Semana, las fechas
 Un repositorio es una carpeta de archivos en GitHub.
 
 - Abre [Nuevo repositorio](https://github.com/new).
-- Ponle un nombre, por ejemplo mi-horario.
+- Ponle un nombre.
 - Selecciona **Private** y pulsa Create repository.
 
 ![Ejemplo: crea un repositorio privado](capturas/ui-github-privado.svg)
 
-Guarda tu ZIP personalizado para el último paso. Primero, extrae el ZIP original de la plantilla y sube sus archivos a tu repositorio con Upload files (o Add file → Upload files). Pulsa Commit changes.
-
-Comprueba que index.html y calendar.html están en la raíz y que las carpetas data, assets, src y pwa siguen intactas. Conserva LICENSE. No subas fotos originales ni contraseñas.
-
-La plantilla original sirve para comprobar que la web es privada. Una vez comprobada la protección del paso 5, sustituye los archivos del repositorio por los de tu ZIP personalizado.
+Sube los archivos extraídos del ZIP que te dio ChatGPT con tu horario a ese repositorio privado. Pulsa Upload files y después Commit changes. En el siguiente paso veremos cómo convertirlo en una web privada a la que solo tengas acceso tú.
 
 ## 5. Publica con Vercel
 
 - Entra en [Vercel](https://vercel.com/) con tu cuenta de GitHub.
+- Antes de importar tu repositorio, abre los ajustes de tu equipo en Vercel. En Deployment Protection, selecciona Vercel Authentication y All Deployments como protección predeterminada.
 - Pulsa Add New → Project e importa tu repositorio privado.
-- Selecciona Other en Framework Preset. Si te pide un comando de compilación, déjalo vacío. La carpeta de salida es la raíz (.).
-- Pulsa Deploy con la plantilla original. Vercel te dará el enlace de tu horario.
+- Selecciona Other en Framework Preset. Deja vacío el comando de compilación y usa la raíz (.) como carpeta de salida.
+- Cuando la protección esté configurada para todos los despliegues, pulsa Deploy. Vercel te dará el enlace de tu horario.
 
 ### Haz que sea privado
 
-En el menú del proyecto, abre Security → Deployment Protection. Activa Vercel Authentication y selecciona All Deployments, incluida producción, si está disponible en tu cuenta.
+En Security → Deployment Protection, comprueba que Vercel Authentication y All Deployments están activos. No concedas acceso a otras personas si quieres usarlo solo tú.
 
-![Ejemplo: protege tu web en Vercel](capturas/ui-vercel-privacidad.svg)
+![Protección de acceso en Vercel (ilustración)](capturas/ui-vercel-privacidad.svg)
 
-Con esta opción activada en todos los despliegues, Vercel pedirá iniciar sesión con tu cuenta autorizada para acceder al horario. Comprueba en incógnito que la web y sus archivos piden iniciar sesión.
+Con esta opción, Vercel pedirá iniciar sesión con una cuenta autorizada. Comprueba en incógnito que la web y sus archivos están protegidos. Si no puedes activar la protección antes del primer despliegue, no publiques tu horario real.
+
+## 6. Cómo tenerlo a mano
+
+Abre el enlace de tu horario en Chrome desde el ordenador e inicia sesión si es necesario.
+
+### Guarda la página
+
+Pulsa la estrella situada a la derecha de la barra de direcciones.
+
+![Pulsa la estrella de Chrome (ilustración)](capturas/chrome-01-estrella.svg)
+
+Ponle un nombre al marcador, elige Barra de marcadores como carpeta y pulsa Listo.
+
+![Elige la carpeta y guarda el marcador (ilustración)](capturas/chrome-02-guardar.svg)
+
+### Abre el horario con un clic
+
+Si no ves la barra de marcadores, pulsa Ctrl + Mayús + B en Windows o Linux, o Cmd + Mayús + B en Mac.
+
+![Abre tu horario desde la barra de marcadores (ilustración)](capturas/chrome-03-barra.svg)
+
+Ya puedes abrir tu horario con un clic. El marcador no elimina la protección: utiliza tu perfil personal de Chrome.
