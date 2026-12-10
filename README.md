@@ -12,13 +12,14 @@ Envía el ZIP original a ChatGPT sin descomprimirlo. Conserva una copia para rec
 
 ## Personaliza el horario con ChatGPT
 
-Sigue el [tutorial completo de cinco capítulos](https://ericantoniovibecoding.github.io/horario-template/#chatgpt-archivos) o lee [su versión Markdown](docs/CHATGPT_ARCHIVOS.md).
+Sigue el [tutorial completo de seis capítulos](https://ericantoniovibecoding.github.io/horario-template/#chatgpt-archivos) o lee [su versión Markdown](docs/CHATGPT_ARCHIVOS.md).
 
 1. Envía el ZIP sin descomprimir.
 2. Adjunta el horario y el calendario.
 3. Personaliza el diseño y el modo reposo.
 4. Descarga el ZIP final y sube los archivos a un repositorio privado.
 5. Publica con Vercel y comprueba la protección de acceso.
+6. Guarda tu horario en los marcadores de Chrome.
 
 Todas las explicaciones, los prompts, las pruebas y la publicación están reunidos en el tutorial. No hace falta abrir otras guías.
 
