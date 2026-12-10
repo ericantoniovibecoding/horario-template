@@ -108,42 +108,38 @@ Ya tienes tu horario en un repositorio privado. Ahora vamos a convertirlo en una
 
 ## 5. Publica con Vercel
 
-Vercel convierte los archivos de tu repositorio en una página web. Así podrás abrir tu horario desde cualquier dispositivo autorizado.
+Vercel convierte los archivos de GitHub en una página web que puedes abrir desde el navegador.
+
+### Crea tu proyecto
 
 Entra en [Vercel](https://vercel.com/) e inicia sesión con tu cuenta de GitHub.
 
-### Protege tu horario antes de publicarlo
+- Pulsa Add New → Project (nuevo proyecto).
+- Conecta GitHub si todavía no lo has hecho.
+- Selecciona tu repositorio y pulsa Import.
+- En Framework Preset, elige Other. Deja Root Directory en la raíz y el comando de compilación vacío. Si te pide Output Directory, indica un punto (.).
 
-Aunque el repositorio de GitHub sea privado, la página web necesita su propia protección.
+Pulsa Deploy (publicar) para crear el proyecto. Si todavía no tienes activada la protección para todos los despliegues, crea primero el proyecto con una copia de la plantilla original, sin tus datos personales.
 
-- Abre los ajustes de tu espacio personal o equipo en Vercel.
-- Busca Deployment Protection (protección de acceso).
-- Selecciona Vercel Authentication y All Deployments (todos los despliegues).
-- Guarda esta configuración como predeterminada para los nuevos proyectos.
+### Haz que tu web sea privada
+
+Desde el panel de Vercel, entra en el proyecto que acabas de crear.
+
+- Abre Security → Deployment Protection.
+- Activa Vercel Authentication.
+- Selecciona All Deployments (todos los despliegues) y guarda los cambios.
 
 ![Protección de acceso en Vercel (ilustración)](capturas/ui-vercel-privacidad.svg)
 
-Esta opción hace que Vercel pida iniciar sesión con una cuenta autorizada, incluso en la dirección principal de tu web. No compartas permisos si quieres utilizarla solo tú.
+Con esta opción, Vercel pedirá iniciar sesión con una cuenta autorizada para entrar en tu horario. No concedas acceso a otras personas si quieres utilizarlo solo tú.
 
-### Crea tu página web
-
-Vuelve al panel de Vercel y pulsa Add New → Project (nuevo proyecto).
-
-- Conecta GitHub si todavía no lo has hecho y autoriza el repositorio de tu horario.
-- Busca tu repositorio privado y pulsa Import.
-- En la pantalla de configuración, selecciona Other en Framework Preset. Deja Root Directory en la raíz y los ajustes de compilación vacíos. Si te pide Output Directory, indica un punto (.).
-
-No necesitas instalar nada ni escribir comandos: el horario ya está preparado para funcionar como una página web.
-
-Comprueba que se aplicará la protección de todos los despliegues antes de pulsar Deploy (publicar). Si no puedes activarla, no publiques tu horario real.
+Comprueba en incógnito que la web y sus archivos piden iniciar sesión. Si creaste el proyecto con la plantilla original, conecta ahora tu repositorio personalizado desde Settings → Git. Si la protección no está disponible, no publiques tu horario real.
 
 ### Abre tu horario
 
-Cuando termine la publicación, pulsa Visit o abre el enlace que te proporciona Vercel. Esa es la dirección de tu horario.
+Pulsa Visit para abrir tu web. Guarda esa dirección: es el enlace de tu horario, no el del panel de Vercel.
 
-En Security → Deployment Protection, confirma que All Deployments sigue activado. Abre la dirección y sus archivos en una ventana de incógnito para comprobar que piden iniciar sesión.
-
-Si todo está protegido, ya puedes usar tu horario con tu cuenta autorizada. Cuando guardes nuevos cambios en GitHub, Vercel normalmente actualizará la página automáticamente.
+Cuando guardes cambios en el repositorio de GitHub, Vercel normalmente actualizará la web de forma automática.
 
 ## 6. Cómo tenerlo a mano
 
