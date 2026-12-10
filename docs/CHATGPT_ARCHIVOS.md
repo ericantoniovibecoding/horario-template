@@ -94,11 +94,11 @@ Un repositorio es una carpeta de archivos en GitHub.
 
 ![Ejemplo: crea un repositorio privado](capturas/ui-github-privado.svg)
 
-En tu repositorio, pulsa Upload files (o Add file → Upload files). Sube los archivos y carpetas extraídos, no el ZIP. Pulsa Commit changes.
+Guarda tu ZIP personalizado para el último paso. Primero, extrae el ZIP original de la plantilla y sube sus archivos a tu repositorio con Upload files (o Add file → Upload files). Pulsa Commit changes.
 
 Comprueba que index.html y calendar.html están en la raíz y que las carpetas data, assets, src y pwa siguen intactas. Conserva LICENSE. No subas fotos originales ni contraseñas.
 
-Guarda tu ZIP personalizado. Para comprobar la privacidad del primer despliegue, utiliza el ZIP original de la plantilla, que ya trae datos ficticios. No tendrás que volver a personalizar nada.
+La plantilla original sirve para comprobar que la web es privada sin exponer tu horario real. No tendrás que volver a personalizar nada.
 
 ## 5. Publica con Vercel
 
