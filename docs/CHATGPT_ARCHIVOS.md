@@ -102,35 +102,21 @@ Usa una copia con datos ficticios para el primer despliegue.
 
 ## 5. Publica con Vercel
 
-Entra en [Vercel](https://vercel.com/). Pulsa Add New → Project, conecta GitHub y selecciona tu repositorio privado.
+- Entra en [Vercel](https://vercel.com/) con tu cuenta de GitHub.
+- Pulsa Add New → Project e importa tu repositorio privado.
+- Selecciona Other en Framework Preset. Si te pide un comando de compilación, déjalo vacío. La carpeta de salida es la raíz (.).
+- Pulsa Deploy con datos ficticios. Vercel te dará el enlace de tu horario.
 
-| Ajuste | Valor |
-| --- | --- |
-| Framework Preset | Other |
-| Root Directory | Raíz del repositorio |
-| Build Command | Sin comando |
-| Output Directory | Raíz (.) |
+### Haz que sea privado
 
-Pulsa Deploy con datos ficticios. Vercel te dará una dirección terminada en .vercel.app.
+En el menú del proyecto, abre Security → Deployment Protection. Activa Vercel Authentication y selecciona All Deployments.
 
-### Protege tu horario
+![Ejemplo: protege tu web en Vercel](capturas/ui-vercel-privacidad.svg)
 
-Un repositorio privado no hace que la web sea privada automáticamente.
+Abre el enlace en una ventana de incógnito. Comprueba que pide iniciar sesión, también al abrir calendar.html, data/schedule.js y data/calendar.js. Comprueba todos los dominios del proyecto.
 
-En los ajustes del proyecto, abre Deployment Protection. Activa Vercel Authentication y elige All Deployments, incluida producción, si tu cuenta lo permite.
+**Si la web no está protegida, no subas datos reales.** Cuando compruebes que es privada, sube tu ZIP personalizado (extraído) a GitHub y revisa que Vercel lo actualiza sin perder la protección.
 
-![Ejemplo: protección de acceso en Vercel](capturas/ui-vercel-privacidad.svg)
+Guarda el enlace en favoritos o en la pantalla de inicio de tu móvil personal. Evita instalarlo en equipos compartidos.
 
-Abre una ventana de incógnito sin iniciar sesión. Comprueba que tu web y las rutas /calendar.html, /data/schedule.js y /data/calendar.js piden autorización. Revisa también los demás dominios y despliegues.
-
-**Si la protección no está disponible o los archivos se pueden ver sin iniciar sesión, no publiques tus datos reales.** Puedes usar el horario en tu ordenador.
-
-### Abre tu horario cada día
-
-Una vez comprobada la protección, sube tu versión personalizada al repositorio privado. Vercel actualizará la web si el despliegue automático está activo. Comprueba que sigue protegida.
-
-Guarda la dirección en los favoritos del navegador o añádela a la pantalla de inicio del móvil. Evita instalarla en dispositivos compartidos: puede guardar archivos para funcionar sin conexión.
-
-Para actualizar el horario, envía el último ZIP a ChatGPT, pide el cambio y sustituye los archivos correspondientes en GitHub.
-
-Las capturas del horario contienen datos ficticios. Las imágenes de otros servicios son ilustraciones; sus botones pueden variar.
+Las capturas muestran datos ficticios. Los botones de otros servicios son orientativos.
