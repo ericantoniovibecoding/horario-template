@@ -13,7 +13,7 @@ function markdownToHtml(markdown){
  }return out.join('\n');
 }
 const guides=[{"id":"guia-chatgpt","n":"00","title":"Guía general","desc":"Información, fotos y mensaje inicial.","path":"docs/GUIA_CHATGPT.md"},{"id":"solo-horario","n":"01","title":"Prepara tu horario","desc":"Archivos necesarios y descarga del horario.","path":"docs/SOLO_HORARIO.md"},{"id":"horario","n":"02","title":"Asignaturas y horas","desc":"Asigna las materias a cada día y hora.","path":"docs/HORARIO.md"},{"id":"calendario","n":"03","title":"Calendario escolar","desc":"Vacaciones, festivos y eventos.","path":"docs/CALENDARIO.md"},{"id":"personalizacion","n":"04","title":"Personalización","desc":"Nombre, diseño y zona horaria.","path":"docs/PERSONALIZACION.md"},{"id":"controles","n":"05","title":"Controles","desc":"Atajos, modo reposo y simulación.","path":"docs/CONTROLES.md"},{"id":"vercel","n":"06","title":"Publicación privada","desc":"Aloja tu horario en Vercel con acceso restringido.","path":"docs/VERCEL.md"},{"id":"ia","n":"07","title":"Prompts de referencia","desc":"Archivos, prompts y conexión con GitHub.","path":"docs/IA.md"},{"id":"instalacion","n":"08","title":"Pruebas en local","desc":"Comprueba los cambios antes de publicarlos.","path":"docs/INSTALACION.md"},{"id":"acceso-rapido","n":"09","title":"Acceso rápido","desc":"Abre tu horario desde los marcadores de Chrome.","path":"docs/ACCESO_RAPIDO.md"}];
-const routes=[{"id":"manual","n":"A","title":"Por mi cuenta","desc":"Edita los archivos con tu editor. No necesitas usar IA.","path":"docs/MANUAL.md"},{"id":"chatgpt-github","n":"B","title":"ChatGPT con GitHub","desc":"Pide cambios directamente en tu repositorio con una integración de escritura.","path":"docs/CHATGPT_GITHUB.md"},{"id":"chatgpt-archivos","n":"C","title":"ChatGPT sin GitHub","desc":"Envía el ZIP a ChatGPT y pídele los cambios.","path":"docs/CHATGPT_ARCHIVOS.md"}];
+const routes=[{"id":"chatgpt-archivos","n":"01","title":"Crea tu horario con ChatGPT","desc":"Personaliza el ZIP y publica tu horario en privado en cinco pasos.","path":"docs/CHATGPT_ARCHIVOS.md"}];
 const pages=[...routes,...guides];
 function splitSteps(html){
  const parts=html.split(/(?=<h2>)/);
@@ -26,7 +26,10 @@ function splitSteps(html){
 // Keep the method and its current step when opening a reference guide.
 function positiveStep(value){return /^[1-9]\d{0,5}$/.test(value||'')?Number(value):1;}
 function routeView(hash){
- const [id,context,origin,detail]=hash.replace(/^#/,'').split('~');
+ const [rawId,rawContext,origin,detail]=hash.replace(/^#/,'').split('~');
+ const legacy=['manual','chatgpt-github','tutorial'];
+ const id=legacy.includes(rawId)?'chatgpt-archivos':rawId;
+ const context=legacy.includes(rawId)?undefined:legacy.includes(rawContext)?'chatgpt-archivos':rawContext;
  const page=pages.find(p=>p.id===id);
  const main=routes.includes(page);
  const route=main?page:routes.find(p=>p.id===context);
@@ -198,7 +201,7 @@ if(typeof document!=='undefined'){
  document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-61',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-70',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -247,7 +250,7 @@ if(typeof document!=='undefined'){
    const id=a.dataset.page;a.hidden=false;a.href='#'+id;
    if(id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  $('method-label').textContent='MÉTODOS';
+  $('method-label').textContent='TUTORIAL';
   const body=$('article-body'),nav=$('article-nav');
   nav.replaceChildren();
   document.querySelectorAll('[data-help]').forEach(a=>{a.href='#'+a.dataset.help;if(a.dataset.help===guide?.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -261,7 +264,7 @@ if(typeof document!=='undefined'){
   const isRoute=routes.includes(guide);
   const back=route&&!isRoute?stepHref(route,route,routeStep,routeStep):'#inicio';
   $('back-method').href=back;
-  $('back-method').textContent=route&&!isRoute?'← Volver a mi paso':'← Cambiar método';
+  $('back-method').textContent=route&&!isRoute?'← Volver a mi paso':'← Volver al inicio';
   $('article-number').textContent='CARGANDO';
   $('raw-link').href=guide.path;
   body.classList.remove('article-enter');body.textContent='Cargando…';
@@ -321,7 +324,7 @@ if(typeof document!=='undefined'){
     img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();
    });
    if(step>1)nav.append(makeLink('← Anterior',href(step-1),'step-prev'));
-   else nav.append(makeLink(route&&!isRoute?'← Volver a mi paso':'← Cambiar método',back,'step-prev'));
+   else nav.append(makeLink(route&&!isRoute?'← Volver a mi paso':'← Volver al inicio',back,'step-prev'));
    const position=document.createElement('span');position.className='nav-position';position.textContent=step+' / '+total;nav.append(position);
    if(step<total)nav.append(makeLink('Siguiente →',href(step+1),'step-next'));
    else nav.append(makeLink(route&&!isRoute?'Volver a mi paso →':'Finalizar →',back,'step-next'));
