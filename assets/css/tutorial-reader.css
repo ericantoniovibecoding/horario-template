@@ -214,3 +214,31 @@ body :is(a,button):focus-visible{outline:2px solid var(--link);outline-offset:3p
  body .topbar .repo-code-link{min-width:32px;padding:7px 6px}
  body .topbar #nav-toggle{padding:7px 6px;min-height:36px}
 }
+
+/* Ajustes de interfaz: contraste, botones y menús en pantallas pequeñas. */
+body .topbar .resource-menu{scrollbar-color:var(--edge) var(--paper)}
+body .topbar .resource-menu .menu-header,body .topbar .resource-menu .menu-group{border-color:var(--edge)}
+body .topbar .identity-logo{color:var(--ink);background:var(--paper);border-color:var(--edge)}
+body:not(.view-home) #article .article-head .eyebrow{color:var(--secondary)}
+body:not(.view-home) #article .article-nav .step-prev,
+body:not(.view-home) #article .blog-top{min-height:44px}
+body:not(.view-home) #article .tutorial-retry{
+ display:block;margin:12px 0;padding:10px 14px;min-height:44px;
+ font:14px/1.5 Verdana,Arial,sans-serif;background:var(--paper);
+ color:var(--link);border:2px outset var(--button-edge);border-radius:0;cursor:pointer
+}
+body:not(.view-home) #article .blog-reader .code-toolbar{grid-template-columns:minmax(0,1fr) auto}
+body:not(.view-home) #article .blog-reader .copy-button{min-height:44px}
+body:not(.view-home) #article .blog-reader .step-content{overflow-wrap:anywhere}
+body:not(.view-home) #article .blog-reader .step-content code{overflow-wrap:anywhere}
+body:not(.view-home) #article .blog-reader .doc-shot img{max-width:100%;height:auto}
+body:not(.view-home) #article .blog-reader .blog-chapter:focus{outline:none}
+body:not(.view-home) #article .blog-reader .blog-chapter:focus-visible .step-heading h2{outline:2px solid var(--link);outline-offset:4px}
+@media(max-width:640px){
+ body .topbar .resource-menu{position:absolute;top:calc(100% + 4px);right:6px;left:auto;width:min(330px,calc(100vw - 20px));max-height:calc(100dvh - 100px)}
+ body .topbar .topbar-actions{position:static}
+ body .topbar #theme-toggle,body .topbar #nav-toggle,body .topbar .repo-code-link{min-height:44px}
+ body:not(.view-home) #article .article-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ body:not(.view-home) #article .blog-top{grid-column:2;max-width:100%;white-space:normal}
+ body:not(.view-home) #article .blog-reader .blog-listen-tools{align-items:flex-start}
+}
