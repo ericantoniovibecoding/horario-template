@@ -5,7 +5,7 @@ function markdownToHtml(markdown){
  const lines=markdown.replace(/\r/g,'').split('\n');let i=0,out=[];const row=s=>s.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
  while(i<lines.length){const line=lines[i];if(!line.trim()){i++;continue;}if(line.startsWith('```')){const lang=line.slice(3).trim().toLowerCase();const attr=/^[a-z0-9_+-]{1,24}$/.test(lang)?' data-language="'+esc(lang)+'"':'';i++;let code=[];while(i<lines.length&&!lines[i].startsWith('```'))code.push(lines[i++]);i++;out.push('<pre'+attr+'><code>'+esc(code.join('\n'))+'</code></pre>');continue;}
  const image=line.match(/^!\[([^\]]+)\]\((capturas\/[a-z0-9-]+\.(?:png|svg))\)$/);
- if(image){const alt=esc(image[1]),src=esc('docs/'+image[2]);out.push('<figure class="doc-shot"><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img src="'+src+'" alt="'+alt+'" loading="lazy"></a><figcaption>'+alt+'</figcaption><p class="shot-fallback" hidden>Captura no disponible. Puedes comprobar esta parte en la demostración.</p></figure>');i++;continue;}
+ if(image){const alt=esc(image[1]),src=esc('docs/'+image[2]);out.push('<figure class="doc-shot"><a href="'+src+'" target="_blank" rel="noopener noreferrer"><img src="'+src+'" alt="'+alt+'" loading="lazy"'+(image[2].endsWith('.png')?' width="1440" height="900"':image[2].startsWith('capturas/chrome-')?' width="1000" height="420"':'')+'></a><figcaption>'+alt+'</figcaption><p class="shot-fallback" hidden>Captura no disponible. Puedes comprobar esta parte en la demostración.</p></figure>');i++;continue;}
  const h=line.match(/^(#{1,4}) (.+)$/);if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');i++;continue;}
  if(line.startsWith('|')&&/^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1]||'')){const headers=row(line);i+=2;let html='<div class="table-wrap"><table><thead><tr>'+headers.map(c=>'<th scope="col">'+inline(c)+'</th>').join('')+'</tr></thead><tbody>';while(i<lines.length&&lines[i].startsWith('|'))html+='<tr>'+row(lines[i++]).map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>';out.push(html+'</tbody></table></div>');continue;}
  if(/^[-*] /.test(line)){let list=[];while(i<lines.length&&/^[-*] /.test(lines[i]))list.push('<li>'+inline(lines[i++].slice(2))+'</li>');out.push('<ul>'+list.join('')+'</ul>');continue;}
@@ -173,7 +173,7 @@ function initStepSpeech(doc,win){
    if(active?.button===button){stop();return;}
    stop();
    const voices=synth.getVoices(),voice=spanishVoice(voices);
-   if(voices.length&&!voice){status.textContent='No hay una voz en español disponible.';return;}
+   
    const session={button,label,status,startLabel,utterance:null,index:0};active=session;
    button.setAttribute('aria-pressed','true');label.textContent='Detener lectura';
    status.textContent='Leyendo el tutorial…';
@@ -234,7 +234,7 @@ if(typeof document!=='undefined'){
  document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-76',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-77',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -266,7 +266,7 @@ if(typeof document!=='undefined'){
      buttonLabel.textContent='Copiado';button.classList.add('is-copied');status.textContent=isPrompt?'Prompt copiado al portapapeles.':'Texto copiado al portapapeles.';
     }catch{
      status.classList.add('copy-error');status.textContent='Selecciona el texto y cópialo manualmente.';
-     const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);
+     const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);code.scrollIntoView({block:'nearest'});
     }
    });
    toolbar.append(label,button,status);pre.replaceWith(wrapper);wrapper.append(toolbar,pre);
@@ -333,7 +333,7 @@ if(typeof document!=='undefined'){
     stepSpeech.mount(body,true);
     addCopyButtons(body,guide);
     body.querySelectorAll('.doc-shot img').forEach(img=>{
-     const failed=()=>{img.parentElement.hidden=true;img.closest('figure').querySelector('.shot-fallback').hidden=false;};
+     const failed=()=>{img.parentElement.hidden=true;const fallback=img.closest('figure')?.querySelector('.shot-fallback');if(fallback)fallback.hidden=false;};
      img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();
     });
     body.setAttribute('aria-busy','false');
@@ -341,7 +341,8 @@ if(typeof document!=='undefined'){
     const up=document.createElement('button');up.type='button';up.className='blog-top';up.textContent='Volver arriba ↑';
     up.addEventListener('click',()=>{history.replaceState(null,'','#'+guide.id);window.scrollTo(0,0);$('content').focus({preventScroll:true});});
     nav.append(up);
-    if(requested>1)jump(step);
+    if(requested!==step)history.replaceState(null,'',stepHref(guide,route,step,step));
+    if(requested>1)requestAnimationFrame(()=>{if(current===request)jump(step);});
     return;
    }
    const selected=steps[step-1];
@@ -393,7 +394,7 @@ if(typeof document!=='undefined'){
    body.classList.add('article-enter');
    body.setAttribute('aria-busy','false');
    body.querySelectorAll('.doc-shot img').forEach(img=>{
-    const failed=()=>{img.parentElement.hidden=true;img.closest('figure').querySelector('.shot-fallback').hidden=false;};
+    const failed=()=>{img.parentElement.hidden=true;const fallback=img.closest('figure')?.querySelector('.shot-fallback');if(fallback)fallback.hidden=false;};
     img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();
    });
    if(step>1)nav.append(makeLink('← Anterior',href(step-1),'step-prev'));
@@ -401,7 +402,7 @@ if(typeof document!=='undefined'){
    const position=document.createElement('span');position.className='nav-position';position.textContent=step+' / '+total;nav.append(position);
    if(step<total)nav.append(makeLink('Siguiente →',href(step+1),'step-next'));
    else nav.append(makeLink(route&&!isRoute?'Volver a mi paso →':'Finalizar →',back,'step-next'));
-  }catch{if(current!==request)return;body.setAttribute('aria-busy','false');body.textContent='No se ha podido abrir el tutorial. Recarga la página o abre el archivo Markdown.';nav.append(makeLink('← Volver',back,'step-prev'));}
+  }catch{if(current!==request)return;body.setAttribute('aria-busy','false');body.textContent='No se ha podido abrir el tutorial.';$('article-number').textContent='NO DISPONIBLE';$('raw-link').hidden=false;const retry=document.createElement('button');retry.type='button';retry.className='tutorial-retry';retry.textContent='Volver a intentar';retry.addEventListener('click',render);body.append(retry);nav.append(makeLink('← Volver',back,'step-prev'));}
   window.scrollTo(0,0);
  }
  // Home only: one finite CMD entrance per document visit. Full title is always in the DOM.
@@ -423,7 +424,18 @@ if(typeof document!=='undefined'){
  }
  homeMotion.addEventListener?.('change',e=>{if(e.matches)finishHomeMotion();});
  addCopyButtons($('home'));
- window.addEventListener('hashchange',()=>{render();$('content').focus({preventScroll:true});});render();
+ window.addEventListener('hashchange',()=>{
+  const reader=$('article-body'),view=routeView(location.hash);
+  if(view.page===routes[0]&&reader.classList.contains('blog-reader')&&reader.getAttribute('aria-busy')==='false'){
+   const chapters=reader.querySelectorAll('.blog-chapter');
+   const n=Math.max(1,Math.min(chapters.length,view.step));
+   if(view.step!==n)history.replaceState(null,'',stepHref(view.page,view.route,n,n));
+   if(n===1){window.scrollTo(0,0);$('content').focus({preventScroll:true});}
+   else{const target=chapters[n-1];target?.focus({preventScroll:true});target?.scrollIntoView({block:'start'});}
+   closeMenu();return;
+  }
+  render();$('content').focus({preventScroll:true});
+ });render();
  if('serviceWorker'in navigator&&location.protocol!=='file:'){
   const sw=navigator.serviceWorker;
   let previous=sw.controller,refreshing=false;
