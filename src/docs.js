@@ -203,7 +203,7 @@ if(typeof document!=='undefined'){
  document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-71',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-72',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -279,7 +279,7 @@ if(typeof document!=='undefined'){
     $('article-number').textContent=total+' PASOS';
     $('raw-link').hidden=true;
     body.classList.add('blog-reader');
-    body.innerHTML='<header class="reader-heading"><div class="reader-kicker">TUTORIAL / DE PRINCIPIO A FIN</div>'+(heading||'<h1>'+guide.title+'</h1>')+'</header><div class="step-content blog-intro">'+description+requirements+'</div><nav class="blog-index" aria-label="Índice del tutorial"><h2>En este tutorial</h2><ol></ol></nav>'+steps.map((s,i)=>'<section class="tutorial-step blog-chapter" id="'+s.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')+'</span><h2>'+s.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+s.body+'</div></section>').join('');
+    body.innerHTML='<header class="reader-heading"><div class="reader-kicker">TUTORIAL / DE PRINCIPIO A FIN</div>'+(heading||'<h1>'+guide.title+'</h1>')+'</header><div class="step-content blog-intro">'+description+requirements+'</div><nav class="blog-index" aria-label="Índice del tutorial"><h2>En este tutorial</h2><ol></ol></nav>'+steps.map((s,i)=>'<section class="tutorial-step blog-chapter" id="'+s.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(i+1)+' / '+String(total)+'</span><h2>'+s.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+s.body+'</div></section>').join('');
     const list=body.querySelector('.blog-index ol');
     function jump(n,focus=false){
      const target=body.querySelector('#paso-'+n);
@@ -323,7 +323,7 @@ if(typeof document!=='undefined'){
    const from=previousProgress?.id===guide.id?previousProgress.percent:0;
    previousProgress={id:guide.id,percent};
    const introPanel=step===1&&(description||requirements)?'<details class="intro-panel"><summary>Antes de empezar <span>Información y requisitos</span></summary><div class="intro-content">'+(requirements?'<section class="requirements"><h2>Requisitos</h2>'+requirements+'</section>':'')+(description?'<section class="intro-description"><h2>Sobre este tutorial</h2>'+description+'</section>':'')+'</div></details>':'';
-   body.innerHTML='<header class="reader-heading"><div class="reader-kicker">DOCUMENTACIÓN / GUÍA PASO A PASO</div>'+ (heading||'<h1>'+guide.title+'</h1>')+'<div id="step-menu" class="inline-step-menu"></div></header>'+introPanel+'<section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(step).padStart(2,'0')+'</span><h2>'+selected.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+layoutStep(selected.body)+'</div></section>';
+   body.innerHTML='<header class="reader-heading"><div class="reader-kicker">DOCUMENTACIÓN / GUÍA PASO A PASO</div>'+ (heading||'<h1>'+guide.title+'</h1>')+'<div id="step-menu" class="inline-step-menu"></div></header>'+introPanel+'<section class="tutorial-step" id="'+selected.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">PASO '+String(step)+'</span><h2>'+selected.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+layoutStep(selected.body)+'</div></section>';
    const menu=$('step-menu');
    const panel=document.createElement('div');panel.className='step-selector-panel';
    const progressRow=document.createElement('div');progressRow.className='step-selector-progress-row';
@@ -337,7 +337,7 @@ if(typeof document!=='undefined'){
    steps.forEach((s,i)=>{
     const plain=document.createElement('span');plain.innerHTML=s.title;
     const name=(plain.textContent||('Paso '+(i+1))).replace(/^\d+\.\s*/,'');
-    const option=document.createElement('option');option.value=String(i+1);option.textContent=String(i+1).padStart(2,'0')+' · '+name;option.title=name;select.append(option);
+    const option=document.createElement('option');option.value=String(i+1);option.textContent=String(i+1)+' · '+name;option.title=name;select.append(option);
    });
    select.value=String(step);select.title=select.options[step-1].title;
    select.addEventListener('change',()=>{location.hash=href(Number(select.value));});
