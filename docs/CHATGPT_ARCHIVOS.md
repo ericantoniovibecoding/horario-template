@@ -113,10 +113,6 @@ En el menú del proyecto, abre Security → Deployment Protection. Activa Vercel
 
 ![Ejemplo: protege tu web en Vercel](capturas/ui-vercel-privacidad.svg)
 
-Abre el enlace en una ventana de incógnito. Comprueba que pide iniciar sesión, también al abrir calendar.html, data/schedule.js y data/calendar.js. Comprueba todos los dominios del proyecto.
+Con esta opción activada en todos los despliegues, Vercel pedirá iniciar sesión con tu cuenta autorizada para acceder al horario. Comprueba en incógnito que la web y sus archivos están protegidos antes de subir los archivos de tu ZIP personalizado a GitHub.
 
-**Si la web no está protegida, no subas datos reales.** Cuando compruebes que es privada, sube tu ZIP personalizado (extraído) a GitHub y revisa que Vercel lo actualiza sin perder la protección.
-
-Guarda el enlace en favoritos o en la pantalla de inicio de tu móvil personal. Evita instalarlo en equipos compartidos.
-
-Las capturas muestran datos ficticios. Los botones de otros servicios son orientativos.
+También puedes investigar otras plataformas para alojar tu repositorio de forma privada.
