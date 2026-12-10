@@ -1,135 +1,147 @@
 # Crea tu horario con ChatGPT
 
-Personaliza tus clases, tu calendario y el diseño de tu horario sin programar. Podrás publicarlo en privado con Vercel y tenerlo siempre a mano en Chrome.
+En seis pasos tendrás tu propio horario escolar, con tus clases, calendario y diseño. No necesitas saber programar.
 
-**Qué necesitas:** el ZIP de la plantilla, ChatGPT con acceso a archivos y, para publicar, un ordenador, GitHub y Vercel.
+**Qué necesitas:** el ZIP de la plantilla, ChatGPT con acceso a archivos y, si quieres publicar tu horario, un ordenador, GitHub y Vercel.
 
-## 1. Envía el ZIP
+## 1. Envía el ZIP a ChatGPT
 
 [Descargar horario personal (ZIP)](../descargas/horario-personal.zip)
 
-Abre [ChatGPT](https://chatgpt.com/) y pulsa + para adjuntar el ZIP. Envíalo sin descomprimir y conserva una copia original.
+Un ZIP es un archivo que contiene todos los archivos del horario. Descárgalo y no lo descomprimas todavía.
 
-![Ejemplo: adjunta el ZIP en ChatGPT](capturas/ui-chat-zip.svg)
+Abre [ChatGPT](https://chatgpt.com/), crea un chat y pulsa + para adjuntar el ZIP.
+
+![Adjunta el ZIP en ChatGPT (ilustración)](capturas/ui-chat-zip.svg)
+
+Copia este mensaje y envíalo junto con el archivo:
 
 ```text
 Te envío una plantilla de horario escolar.
-Abre el ZIP y confirma si puedes modificarlo
-y devolverme un ZIP actualizado.
+¿Puedes abrir este ZIP, modificar sus archivos
+y devolverme un ZIP actualizado?
 ```
 
-Si no puede abrirlo, extrae una copia y envía los archivos necesarios para los cambios. Las herramientas de archivos pueden variar según tu cuenta.
+Si ChatGPT no puede abrirlo, descomprime una copia y adjunta los archivos que te pida. Guarda el ZIP original.
 
 ## 2. Añade tu horario y calendario
 
-Envía dos fotos en el mismo chat:
+En el mismo chat, envía dos fotos:
 
-- Tu horario semanal, con asignaturas, horas y recreos.
-- Tu calendario escolar, con todos los meses, festivos, vacaciones y fechas importantes.
+- Una de tu horario, donde se vean las clases, las horas y los recreos.
+- Otra del calendario escolar, con las vacaciones, los festivos y las fechas importantes.
 
-Usa tus asignaturas, horas y fechas reales desde el principio. No necesitas incluir nombres ni otros datos que identifiquen a personas o al centro. En el paso 5 veremos cómo proteger tu horario para que solo tú puedas acceder.
+Puedes usar tus asignaturas, horas y fechas reales. No hace falta incluir datos que identifiquen a personas o al centro.
 
-![Ejemplo: adjunta las dos fotos](capturas/ui-chat-fotos.svg)
+![Adjunta las dos fotos (ilustración)](capturas/ui-chat-fotos.svg)
 
 ```text
-Personaliza el ZIP con estas fotos de mi horario y calendario.
-Respeta las clases, las horas, los recreos y las fechas.
+Adapta la plantilla a estas dos fotos.
+La primera es mi horario y la segunda mi calendario.
+Respeta las clases, las horas y las fechas.
 Distingue los días sin clase de los eventos normales.
-Si falta información, pregúntame. No inventes datos.
+Pregúntame si hay algún dato que no se entiende.
 Conserva las funciones originales y el modo reposo.
 ```
 
-Pide un resumen y comprueba que todo coincide con tus datos.
+Pide un resumen de los cambios y comprueba que las clases y las fechas sean correctas.
 
-![Vista semanal de ejemplo con datos ficticios](capturas/03-semana.png)
+![Vista semanal con clases de muestra](capturas/03-semana.png)
 
 ## 3. Cambia el diseño a tu gusto
 
-Puedes cambiar el fondo, los colores, la letra, el tamaño del reloj, los botones o la distribución. Pide un cambio cada vez.
+Ahora puedes pedirle a ChatGPT que cambie los colores, la letra, el reloj o la distribución del horario.
 
 ```text
-Quiero un diseño nuevo con este estilo: [describe tu idea].
-Adáptalo a móvil y ordenador.
-Conserva mis clases, fechas y funciones.
+Quiero cambiar el diseño de mi horario.
+Me gustaría que tuviera este estilo: [describe tu idea].
+Haz que se vea bien en móvil y ordenador.
+Mantén mis clases, fechas y funciones.
 ```
 
 ### Modo reposo
 
-Pulsa la luna junto al reloj o la tecla R. Pulsa S para activarlo, N para cancelar y Esc para salir.
+El modo reposo muestra el reloj y la información de la clase actual en una pantalla más sencilla. Pulsa la luna o la tecla R para abrirlo. Pulsa S para activarlo, N para cancelar y Esc para salir.
 
-![Modo reposo de la plantilla](capturas/08-reposo.png)
+![Vista del modo reposo](capturas/08-reposo.png)
 
 ```text
-Personaliza el modo reposo.
-Quiero que muestre [indica qué información].
-Usa este diseño: [describe tu idea].
+Quiero personalizar el modo reposo.
+Quiero ver [indica qué información].
+El diseño debe ser [describe cómo lo quieres].
 Mantén el reloj, las cuentas atrás y la opción de salir.
 ```
 
-También puedes pedir una zona horaria fija, nuevos atajos o un nombre para tu horario. Guarda una copia que funcione antes de hacer más cambios.
+Puedes pedir más cambios hasta que el horario quede a tu gusto.
 
-## 4. Descarga el resultado y súbelo a GitHub
+## 4. Descarga el horario y súbelo a GitHub
 
-Cuando tengas todo a tu gusto, pide el ZIP completo.
+Cuando hayas terminado, pide a ChatGPT todos los archivos actualizados.
 
 ```text
-Dame el ZIP final con todos los cambios.
-Conserva los archivos, carpetas y licencia originales.
-No añadas el blog ni la simulación.
-Si no puedes crear el ZIP, entrega los archivos
-modificados completos e indica sus rutas.
+Dame el ZIP completo de mi horario con todos los cambios.
+Conserva los archivos necesarios y la licencia.
+No añadas el tutorial ni la simulación.
+Si no puedes darme un ZIP, entrega los archivos
+modificados completos e indica dónde colocarlos.
 ```
 
-Descarga el archivo. Esta vez sí debes descomprimirlo. En Windows, haz clic derecho y elige Extraer todo; en Mac, haz doble clic.
+Descarga el ZIP y descomprímelo. En Windows, haz clic derecho y pulsa Extraer todo. En Mac, haz doble clic.
 
-Abre index.html en la carpeta extraída. Revisa las clases en Semana, las fechas en Calendario y el modo reposo. Si algo falla, pide a ChatGPT que lo corrija.
+Si recibes archivos sueltos, descomprime una copia del ZIP original y sustituye los archivos correspondientes.
+
+Abre index.html y comprueba que el horario, el calendario y el modo reposo funcionan.
 
 ### Crea un repositorio privado
 
-Un repositorio es una carpeta de archivos en GitHub.
+Un repositorio es una carpeta de archivos que se guarda en GitHub.
 
 - Abre [Nuevo repositorio](https://github.com/new).
-- Ponle un nombre.
-- Selecciona **Private** y pulsa Create repository.
+- Escribe un nombre.
+- Selecciona **Private** (privado) y pulsa Create repository (crear repositorio).
 
-![Ejemplo: crea un repositorio privado](capturas/ui-github-privado.svg)
+![Selecciona Private en GitHub (ilustración)](capturas/ui-github-privado.svg)
 
-Sube los archivos extraídos del ZIP que te dio ChatGPT con tu horario a ese repositorio privado. Pulsa Upload files y después Commit changes. En el siguiente paso veremos cómo convertirlo en una web privada a la que solo tengas acceso tú.
+Pulsa Upload files (subir archivos) y sube el contenido de la carpeta que has extraído, no el ZIP cerrado. El archivo index.html debe quedar en la raíz del repositorio. Pulsa Commit changes (guardar cambios).
+
+Ya tienes tu horario en un repositorio privado. Ahora vamos a convertirlo en una web privada.
 
 ## 5. Publica con Vercel
 
+Vercel permite abrir tu horario desde el navegador. Un repositorio privado de GitHub no protege por sí solo la web.
+
 - Entra en [Vercel](https://vercel.com/) con tu cuenta de GitHub.
-- Antes de importar tu repositorio, abre los ajustes de tu equipo en Vercel. En Deployment Protection, selecciona Vercel Authentication y All Deployments como protección predeterminada.
+- Antes de importar el repositorio, abre los ajustes de tu equipo. Busca Deployment Protection y activa Vercel Authentication para All Deployments (todos los despliegues).
 - Pulsa Add New → Project e importa tu repositorio privado.
-- Selecciona Other en Framework Preset. Deja vacío el comando de compilación y usa la raíz (.) como carpeta de salida.
-- Cuando la protección esté configurada para todos los despliegues, pulsa Deploy. Vercel te dará el enlace de tu horario.
+- En Framework Preset, elige Other. Deja vacío el comando de compilación y usa la raíz (.) como carpeta de salida.
+- Comprueba que la protección incluye producción antes de pulsar Deploy (publicar).
 
-### Haz que sea privado
-
-En Security → Deployment Protection, comprueba que Vercel Authentication y All Deployments están activos. No concedas acceso a otras personas si quieres usarlo solo tú.
+### Comprueba la privacidad
 
 ![Protección de acceso en Vercel (ilustración)](capturas/ui-vercel-privacidad.svg)
 
-Con esta opción, Vercel pedirá iniciar sesión con una cuenta autorizada. Comprueba en incógnito que la web y sus archivos están protegidos. Si no puedes activar la protección antes del primer despliegue, no publiques tu horario real.
+Abre Security → Deployment Protection y comprueba que la protección sigue activa. Vercel pedirá iniciar sesión con una cuenta autorizada.
+
+Abre la web y sus archivos en incógnito para comprobarlo. Si la protección no está disponible antes de publicar, conserva el horario en tu ordenador.
 
 ## 6. Cómo tenerlo a mano
 
-Abre el enlace de tu horario en Chrome desde el ordenador e inicia sesión si es necesario.
+Abre tu horario en Chrome desde el ordenador.
 
 ### Guarda la página
 
-Pulsa la estrella situada a la derecha de la barra de direcciones.
+Pulsa la estrella que aparece a la derecha de la barra de direcciones.
 
-![Pulsa la estrella de Chrome (ilustración)](capturas/chrome-01-estrella.svg)
+![Estrella de Chrome (ilustración)](capturas/chrome-01-estrella.svg)
 
-Ponle un nombre al marcador, elige Barra de marcadores como carpeta y pulsa Listo.
+Escribe un nombre, selecciona Barra de marcadores y pulsa Listo.
 
-![Elige la carpeta y guarda el marcador (ilustración)](capturas/chrome-02-guardar.svg)
+![Guardar el marcador (ilustración)](capturas/chrome-02-guardar.svg)
 
 ### Abre el horario con un clic
 
-Si no ves la barra de marcadores, pulsa Ctrl + Mayús + B en Windows o Linux, o Cmd + Mayús + B en Mac.
+Si no ves los marcadores, pulsa Ctrl + Mayús + B en Windows o Linux, o Cmd + Mayús + B en Mac.
 
-![Abre tu horario desde la barra de marcadores (ilustración)](capturas/chrome-03-barra.svg)
+![Barra de marcadores de Chrome (ilustración)](capturas/chrome-03-barra.svg)
 
-Ya puedes abrir tu horario con un clic. El marcador no elimina la protección: utiliza tu perfil personal de Chrome.
+¡Listo! Ya puedes abrir tu horario desde los marcadores. Si Vercel te pide iniciar sesión, usa tu cuenta autorizada.
