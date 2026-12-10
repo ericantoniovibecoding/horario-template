@@ -132,7 +132,7 @@ body:not(.view-home) #article .blog-reader .step-content ul {
   margin: 16px 0 24px;
 }
 body:not(.view-home) #article .blog-reader .step-content li { margin: 8px 0; }
-body:not(.view-home) #article .blog-reader .step-content a:not(.doc-shot a) {
+body:not(.view-home) #article .blog-reader .step-content a:not([download]):not(.doc-shot a) {
   color: #f4f4f4;
   text-decoration: underline;
   text-underline-offset: 4px;
