@@ -32,7 +32,8 @@ def check_documentation(browser, url):
             assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
             assert page.locator(".terminal-subtitle").inner_text() == "Personaliza tu horario con ChatGPT."
             assert page.locator("main section").count() == 2
-            assert page.locator(".step-marker").count() == 2
+            assert page.locator(".step-marker").count() == 0
+            assert page.locator("main h2").all_text_contents() == ["Descarga el ZIP", "Personaliza tu horario con ChatGPT"]
             assert page.locator(".step-number").count() == 0
             assert page.locator(".download-cta").evaluate("el => { const s = getComputedStyle(el); return s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.borderTopWidth === '0px'; }")
             assert page.locator("main").evaluate("el => { const r=el.getBoundingClientRect(), s=getComputedStyle(el); return r.left===0 && Math.abs(r.width-innerWidth)<1 && r.height>=innerHeight && s.borderTopWidth==='0px' && s.borderRadius==='0px'; }")
@@ -45,6 +46,10 @@ def check_documentation(browser, url):
             assert page.locator("main ol").count() == 0
             assert page.locator(".download-cta").evaluate("el => { const r = el.getBoundingClientRect(), p = el.parentElement.getBoundingClientRect(); return Math.abs((r.left+r.right)/2-(p.left+p.right)/2)<2; }")
             assert page.locator(".prompt-text").count() == 2
+            assert all(not line.startswith("- ") for prompt in page.locator(".prompt-text").all_text_contents() for line in prompt.splitlines())
+            illustration = (root / "docs/capturas/ui-chat-fotos.svg").read_text(encoding="utf-8")
+            assert "Adapta las clases y el calendario" not in illustration
+            assert "No inventes datos" not in illustration
             assert page.locator(".prompt-text").first.evaluate("el => getComputedStyle(el).whiteSpace === 'pre-wrap'")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async value => {window.__copiedPrompt = value;}}})")
