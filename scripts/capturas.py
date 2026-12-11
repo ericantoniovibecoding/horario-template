@@ -26,6 +26,11 @@ def check_documentation(browser, url):
             page = context.new_page()
             page.goto(url + "/", wait_until="networkidle")
             assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
+            assert page.locator(".terminal-name").inner_text() == "terminal://horario"
+            assert page.locator(".terminal-window-controls").is_visible()
+            page.wait_for_function("!document.body.classList.contains('terminal-playing')")
+            assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
+            assert page.locator(".terminal-subtitle").inner_text() == "Personaliza tu horario con ChatGPT en dos pasos."
             assert page.locator("main section").count() == 2
             assert page.locator("a[download]").get_attribute("href") == "descargas/horario-personal.zip"
             assert page.locator("figure img").evaluate("el => el.complete && el.naturalWidth > 0")
@@ -41,6 +46,10 @@ def check_documentation(browser, url):
                 page.locator(button_id).click()
                 assert page.evaluate("window.__copiedPrompt") == page.locator(text_id).text_content()
             page.screenshot(path=str(responsive_output / f"home-{width}.png"), full_page=True, animations="disabled")
+            page.emulate_media(reduced_motion="reduce")
+            page.reload(wait_until="networkidle")
+            assert page.locator(".type-character").count() == 0
+            assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
             page.emulate_media(color_scheme="dark")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             print(f"Guía {width}px: descarga, ilustración, copia y ancho OK", flush=True)
