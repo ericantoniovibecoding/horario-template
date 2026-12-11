@@ -3,6 +3,8 @@ Requisitos: pip install playwright; python -m playwright install chromium.
 Ejecutar desde la raíz: python scripts/capturas.py
 """
 from pathlib import Path
+from zipfile import ZipFile
+from tempfile import TemporaryDirectory
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from functools import partial
@@ -15,6 +17,32 @@ output.mkdir(parents=True, exist_ok=True)
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}"
+
+
+def check_personal_zip(browser):
+    with ZipFile(root / "descargas/horario-personal.zip") as archive:
+        assert archive.testzip() is None
+        assert {"index.html", "calendar.html", "horario-android.html"} <= set(archive.namelist())
+        with TemporaryDirectory() as folder:
+            archive.extractall(folder)
+            context = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="es-ES", service_workers="block")
+            try:
+                page = context.new_page()
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto((Path(folder) / "horario-android.html").as_uri())
+                page.wait_for_function("document.querySelector('#clock').textContent !== '--:--:--'")
+                page.locator("#week-view").click()
+                page.locator(".week-table").wait_for()
+                page.locator(".calendar-link").click()
+                page.locator(".calendar-day").first.wait_for()
+                page.locator("#cal-next").click()
+                page.locator(".offline-return").click()
+                assert page.locator("#offline-schedule").is_visible()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert not errors, errors
+            finally:
+                context.close()
 
 
 def check_documentation(browser, url):
@@ -40,7 +68,7 @@ def check_documentation(browser, url):
             assert page.locator("body").evaluate("el => getComputedStyle(el).fontFamily.includes('system-ui')")
             assert page.locator("h1").evaluate("el => getComputedStyle(el).color === 'rgb(240, 240, 240)'")
             assert page.locator(".prompt").first.evaluate("el => getComputedStyle(el).borderTopWidth === '0px'")
-            assert page.locator("a[download]").get_attribute("href") == "descargas/horario-personal.zip"
+            assert page.locator("a[download]").get_attribute("href") == "descargas/horario-personal.zip?v=90"
             assert page.locator("figure img").evaluate("el => el.complete && el.naturalWidth > 0")
             assert page.locator("#publicar").is_visible()
             assert page.locator("main ol").count() == 0
@@ -72,6 +100,7 @@ def check_documentation(browser, url):
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
+        check_personal_zip(browser)
         check_documentation(browser, url)
         context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1, locale="es-ES", timezone_id="UTC", reduced_motion="reduce", service_workers="block")
         page = context.new_page()

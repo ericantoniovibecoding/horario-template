@@ -11,6 +11,7 @@ on:
       - 'demo.html'
       - 'calendar.html'
       - 'scripts/capturas.py'
+      - 'descargas/horario-personal.zip'
 permissions:
   contents: write
 jobs:
