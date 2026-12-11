@@ -7,36 +7,26 @@
   <meta name="description" content="Descarga y modifica tu plantilla de horario con ChatGPT.">
   <title>Cómo modificar la plantilla | Horario Template</title>
   <link rel="icon" href="assets/logo/documentacion.svg?v=template-48">
-  <link rel="stylesheet" href="assets/css/docs.css?v=template-80">
-  <script src="src/docs-page.js?v=template-80" defer></script>
+  <link rel="stylesheet" href="assets/css/docs.css?v=template-81">
+  <script src="src/docs-page.js?v=template-81" defer></script>
 </head>
 <body>
   <main>
     <h1>Cómo modificar la plantilla</h1>
     <section id="descargar">
       <h2>1. Descarga el ZIP</h2>
-      <p>Guarda la plantilla en tu dispositivo. No hace falta descomprimirla todavía.</p>
+      <p>Descarga el archivo ZIP de la plantilla y déjalo tal como está. No necesitas descomprimirlo.</p>
       <a class="download-cta" href="descargas/horario-personal.zip" download>Descargar plantilla (.zip)</a>
     </section>
     <section id="chatgpt-archivos">
-      <h2>2. Envíala a ChatGPT con una foto</h2>
-      <p>Abre <a href="https://chatgpt.com/">ChatGPT</a> y adjunta el ZIP, una foto de tu horario y, si quieres añadir festivos y vacaciones, otra del calendario escolar. Recorta nombres y datos personales que no hagan falta.</p>
-      <figure><img src="docs/capturas/ui-chat-fotos.svg" alt="Ejemplo de cómo adjuntar las fotos a ChatGPT" width="1000" height="420"><figcaption>Adjunta los archivos en el mismo chat.</figcaption></figure>
-      <p>Copia este mensaje y cambia el estilo por el que prefieras:</p>
-      <div class="prompt"><p id="prompt-text">Modifica esta plantilla con mi horario y las fechas del calendario si lo adjunto. Quiero un diseño [describe tu estilo]. Mantén el reloj, el modo reposo y las demás funciones. Devuélveme el ZIP completo con los cambios y la licencia.</p><div class="prompt-actions"><button type="button" id="copy-prompt" hidden>Copiar mensaje</button><span id="copy-status" role="status"></span></div></div>
-      <p>Revisa las asignaturas y las horas. Descarga el ZIP que te dé ChatGPT y extráelo. Si no puede crear un ZIP, pídele los archivos modificados y sustitúyelos en una copia de la plantilla original.</p>
+      <h2>2. Personaliza tu horario con ChatGPT</h2>
+      <p>Abre <a href="https://chatgpt.com/">ChatGPT</a> y envía el ZIP junto con una foto de tu horario. Si quieres incluir festivos y vacaciones, adjunta también una foto del calendario escolar. Evita incluir datos personales innecesarios.</p>
+      <figure><img src="docs/capturas/ui-chat-fotos.svg" alt="Ejemplo de cómo adjuntar las fotos a ChatGPT" width="1000" height="420"><figcaption>Ejemplo de cómo adjuntar las fotos en ChatGPT.</figcaption></figure>
+      <p>Después, envía este mensaje. Puedes adaptarlo a tu gusto:</p>
+      <div class="prompt"><p id="prompt-text">Adapta la plantilla al horario de la foto y añade las fechas del calendario si también lo he adjuntado. Quiero que el diseño sea [describe cómo te gustaría que se viera]. Conserva las funciones originales y devuélveme el ZIP completo con los cambios y la licencia.</p><div class="prompt-actions"><button type="button" id="copy-prompt" hidden>Copiar mensaje</button><span id="copy-status" role="status"></span></div></div>
+      <p>Cuando tengas el ZIP actualizado, descárgalo, descomprímelo y comprueba que todo funciona. Si ChatGPT no puede generar el ZIP, pídele los archivos modificados y sustitúyelos en una copia de la plantilla original.</p>
     </section>
-    <section id="publicar">
-      <h2>3. Publica el horario (opcional)</h2>
-      <p>Si quieres tenerlo en internet, puedes usar GitHub Pages:</p>
-      <ol>
-        <li>Crea un repositorio en <a href="https://github.com/new">GitHub</a>.</li>
-        <li>Sube los archivos extraídos del ZIP. Deja <code>index.html</code> en la raíz y pulsa <strong>Commit changes</strong>.</li>
-        <li>En <strong>Settings → Pages</strong>, selecciona <strong>Deploy from a branch</strong>, la rama <strong>main</strong> y <strong>/(root)</strong>. Pulsa <strong>Save</strong>.</li>
-        <li>Cuando termine la publicación, abre el enlace que aparece en Pages.</li>
-      </ol>
-      <p class="note"><strong>Importante:</strong> GitHub Pages suele publicar la web para todo el mundo, incluso si tu repositorio es privado. Usa solo datos ficticios o que quieras hacer públicos. Si quieres guardar tu horario real en privado, úsalo en local o utiliza un alojamiento con acceso autenticado y comprueba la protección antes de subirlo.</p>
-    </section>
+    <p id="publicar">Una vez tengas tu horario listo, tú decides cómo y dónde publicarlo, o si prefieres usarlo solo en tu dispositivo.</p>
     <footer><a href="demo.html">Ver horario de ejemplo</a> · <a href="calendar.html">Calendario de ejemplo</a> · <a href="https://github.com/ericantoniovibecoding/horario-template">Código fuente</a> · <a href="LICENSE">Licencia MIT</a></footer>
   </main>
 </body>

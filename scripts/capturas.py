@@ -26,10 +26,11 @@ def check_documentation(browser, url):
             page = context.new_page()
             page.goto(url + "/", wait_until="networkidle")
             assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
-            assert page.locator("main section").count() == 3
+            assert page.locator("main section").count() == 2
             assert page.locator("a[download]").get_attribute("href") == "descargas/horario-personal.zip"
             assert page.locator("figure img").evaluate("el => el.complete && el.naturalWidth > 0")
             assert page.locator("#publicar").is_visible()
+            assert page.locator("main ol").count() == 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async value => {window.__copiedPrompt = value;}}})")
             page.locator("#copy-prompt").click()
