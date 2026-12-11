@@ -1,37 +1,86 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f7">
+  <meta name="theme-color" content="#0c0d10">
   <meta name="description" content="Descarga la plantilla de horario.">
-  <title>Horario Template</title>
+  <title>Todo en orden.</title>
   <link rel="icon" href="assets/logo/terminal.svg">
   <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f7f7f7; color: #171717; }
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg: #0c0d10; --fg: #f3f4f6; --muted: #a7abb5;
+      --glow: rgba(130, 157, 223, .25); --control: #20232a;
+      --button: #f1f3f8; --button-hover: #fff; --button-text: #111318;
+      --focus: #a6bfff;
+      background: var(--bg); color: var(--fg);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f8fa; --fg: #16181d; --muted: #555b66;
+      --glow: rgba(85, 115, 185, .19); --control: #e8ebf0;
+      --button: #191c24; --button-hover: #343947; --button-text: #fff;
+      --focus: #315dc7;
+    }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; }
-    main { width: min(100%, 1200px); margin: 0 auto; padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 40px); }
-    h1 { margin: 0 0 24px; font-size: clamp(1.7rem, 3.5vw, 2.4rem); line-height: 1.15; letter-spacing: -.035em; text-align: center; }
-    .previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    figure { margin: 0; min-width: 0; }
-    .preview { display: block; border: 1px solid #d6d6d6; border-radius: 12px; overflow: hidden; background: #101010; }
+    main { width: min(100%, 1320px); margin-inline: auto; padding: 22px clamp(18px, 4vw, 56px) clamp(36px, 6vw, 80px); }
+    .toolbar { display: flex; justify-content: flex-end; min-height: 44px; margin-bottom: clamp(16px, 3vw, 28px); }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--control); color: var(--fg); cursor: pointer; }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .theme-toggle .moon, :root[data-theme="light"] .theme-toggle .sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .moon { display: block; }
+    h1 { margin: 0 0 clamp(30px, 4vw, 52px); font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 720; text-align: center; }
+    .previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
+    figure { position: relative; margin: 0; min-width: 0; isolation: isolate; }
+    figure::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: 3% 4% 12%; background: var(--glow); filter: blur(clamp(20px, 3vw, 48px)); border-radius: 25%; }
+    .preview { position: relative; display: block; border-radius: 14px; overflow: hidden; background: #101010; box-shadow: 0 12px 35px rgba(0,0,0,.24); transition: transform .2s ease, box-shadow .2s ease; }
     .preview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
-    .preview:hover { border-color: #777; }
-    figcaption { margin-top: 10px; text-align: center; font-size: .95rem; font-weight: 500; color: #444; }
-    .download-area { display: grid; justify-items: center; gap: 16px; margin-top: 36px; text-align: center; }
-    .download { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 8px; background: #171717; color: #fff; font-weight: 600; text-decoration: none; }
-    .download:hover { background: #333; }
-    .download svg { width: 18px; height: 18px; }
-    p { margin: 0; font-size: .95rem; color: #555; line-height: 1.6; }
-    p a { color: #171717; text-underline-offset: 3px; }
-    a:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
-    @media (max-width: 700px) { .previews { grid-template-columns: 1fr; gap: 20px; } .download-area { margin-top: 28px; } }
+    figcaption { margin-top: 14px; text-align: center; font-size: .95rem; font-weight: 500; color: var(--muted); }
+    .download-area { display: grid; justify-items: center; gap: 18px; margin-top: clamp(34px, 5vw, 60px); text-align: center; }
+    .download { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 54px; padding: 14px 28px; border: 0; border-radius: 14px; background: var(--button); color: var(--button-text); font-size: 1rem; font-weight: 650; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.18); transition: background .2s ease, transform .2s ease; }
+    .download:hover { background: var(--button-hover); }
+    .download svg { width: 20px; height: 20px; }
+    p { margin: 0; max-width: 34rem; font-size: .95rem; color: var(--muted); line-height: 1.65; }
+    p a { color: var(--fg); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+    @media (hover: hover) { .preview:hover { transform: translateY(-4px); box-shadow: 0 16px 42px rgba(0,0,0,.32); } .download:hover { transform: translateY(-2px); } }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      main { padding-inline: 28px; }
+      .previews { gap: 24px; }
+      h1 { font-size: 2.8rem; }
+      .preview { border-radius: 12px; }
+    }
+    @media (max-width: 767px) {
+      main { padding: 14px 18px 38px; max-width: 580px; }
+      .toolbar { margin-bottom: 12px; }
+      h1 { margin-bottom: 28px; }
+      .previews { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .preview { border-radius: 11px; }
+      figcaption { margin-top: 10px; }
+      .download-area { margin-top: 32px; }
+      .download { width: min(100%, 320px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .preview, .download { transition: none; } }
   </style>
+  <script>
+    try {
+      if (localStorage.getItem('todo-en-orden-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+    document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === 'light' ? '#f7f8fa' : '#0c0d10';
+  </script>
 </head>
 <body>
   <main>
-    <h1>Horario Template</h1>
+    <div class="toolbar">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo claro" title="Activar modo claro">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg>
+      </button>
+    </div>
+    <h1>Todo en orden.</h1>
     <section class="previews" aria-label="Vistas previas de la demo">
       <figure>
         <a class="preview" href="demo.html" aria-label="Abrir la demo del horario">
@@ -55,6 +104,21 @@
     </section>
   </main>
   <script>
+    const themeButton = document.getElementById('theme-toggle');
+    function syncThemeButton() {
+      const light = document.documentElement.dataset.theme === 'light';
+      const label = light ? 'Activar modo oscuro' : 'Activar modo claro';
+      themeButton.setAttribute('aria-label', label);
+      themeButton.title = label;
+      document.querySelector('meta[name="theme-color"]').content = light ? '#f7f8fa' : '#0c0d10';
+    }
+    syncThemeButton();
+    themeButton.addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('todo-en-orden-theme', theme); } catch {}
+      syncThemeButton();
+    });
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       let previous = navigator.serviceWorker.controller, refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {

@@ -1,4 +1,4 @@
-# Horario Template
+# Todo en orden.
 
 [Descargar ZIP](descargas/horario-personal.zip)
 
