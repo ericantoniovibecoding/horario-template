@@ -30,8 +30,11 @@ def check_documentation(browser, url):
             assert page.locator(".terminal-window-controls").is_visible()
             page.wait_for_function("!document.body.classList.contains('terminal-playing')")
             assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
-            assert page.locator(".terminal-subtitle").inner_text() == "Personaliza tu horario con ChatGPT en dos pasos."
+            assert page.locator(".terminal-subtitle").inner_text() == "Personaliza tu horario con ChatGPT."
             assert page.locator("main section").count() == 2
+            assert page.locator(".step-marker").count() == 2
+            assert page.locator(".step-number").count() == 0
+            assert page.locator(".download-cta").evaluate("el => { const s = getComputedStyle(el); return s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.borderTopWidth === '0px'; }")
             assert page.locator("main").evaluate("el => { const r=el.getBoundingClientRect(), s=getComputedStyle(el); return r.left===0 && Math.abs(r.width-innerWidth)<1 && r.height>=innerHeight && s.borderTopWidth==='0px' && s.borderRadius==='0px'; }")
             assert page.locator("body").evaluate("el => getComputedStyle(el).fontFamily.includes('system-ui')")
             assert page.locator("h1").evaluate("el => getComputedStyle(el).color === 'rgb(240, 240, 240)'")

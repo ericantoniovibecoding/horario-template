@@ -7,8 +7,8 @@
   <meta name="description" content="Descarga y modifica tu plantilla de horario con ChatGPT.">
   <title>Terminal | Cómo modificar la plantilla</title>
   <link rel="icon" href="assets/logo/terminal.svg">
-  <link rel="stylesheet" href="assets/css/docs.css?v=template-87">
-  <script src="src/docs-page.js?v=template-87" defer></script>
+  <link rel="stylesheet" href="assets/css/docs.css?v=template-88">
+  <script src="src/docs-page.js?v=template-88" defer></script>
 </head>
 <body>
   <main>
@@ -17,16 +17,16 @@
       <div class="terminal-body">
         <p class="terminal-command" aria-hidden="true"><span>$</span> abrir guia</p>
         <h1 data-type>Cómo modificar la plantilla</h1>
-        <p class="terminal-subtitle" data-type>Personaliza tu horario con ChatGPT en dos pasos.</p>
+        <p class="terminal-subtitle" data-type>Personaliza tu horario con ChatGPT.</p>
       </div>
     </header>
     <section id="descargar">
-      <h2><span class="step-number">1.</span> Descarga el ZIP</h2>
+      <h2><span class="step-marker" aria-hidden="true">&gt;</span> Descarga el ZIP</h2>
       <p>Descarga la plantilla. No descomprimas el ZIP todavía.</p>
       <div class="download-area"><a class="download-cta" href="descargas/horario-personal.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Descargar plantilla</span><span class="zip-label">.ZIP</span></a></div>
     </section>
     <section id="chatgpt-archivos">
-      <h2><span class="step-number">2.</span> Personaliza tu horario con ChatGPT</h2>
+      <h2><span class="step-marker" aria-hidden="true">&gt;</span> Personaliza tu horario con ChatGPT</h2>
       <p>Abre <a href="https://chatgpt.com/">ChatGPT</a> y envía el ZIP junto con una foto de tu horario. Si quieres incluir festivos y vacaciones, adjunta también una foto del calendario escolar. Evita incluir datos personales innecesarios.</p>
       <figure><img src="docs/capturas/ui-chat-fotos.svg" alt="Ejemplo de cómo adjuntar las fotos a ChatGPT" width="1000" height="420"><figcaption>Ejemplo de cómo adjuntar las fotos en ChatGPT.</figcaption></figure>
       <p>Elige la opción que prefieras, copia el mensaje y completa la parte del diseño.</p>
@@ -34,10 +34,10 @@
         <div class="prompt-heading"><div><h3>Con calendario</h3><span>Horario, festivos y vacaciones.</span></div></div>
         <p class="prompt-text" id="prompt-text">Modifica los archivos del ZIP siguiendo estas indicaciones:
 
-1. Horario: adapta las asignaturas, horas y recreos a la foto.
-2. Calendario: actualiza los festivos, vacaciones y fechas importantes con la segunda foto.
-3. Diseño: [describe el estilo que prefieres]. Adáptalo a móviles y ordenadores.
-4. Funciones: conserva el reloj, las cuentas atrás, el modo reposo y las demás funciones originales.
+- Horario: adapta las asignaturas, horas y recreos a la foto.
+- Calendario: actualiza los festivos, vacaciones y fechas importantes con la segunda foto.
+- Diseño: [describe el estilo que prefieres]. Adáptalo a móviles y ordenadores.
+- Funciones: conserva el reloj, las cuentas atrás, el modo reposo y las demás funciones originales.
 
 Si algún dato no está claro, pregúntame antes de cambiarlo. Comprueba que todo funciona y devuélveme el ZIP completo, incluida la licencia.</p>
         <div class="prompt-actions"><button type="button" id="copy-prompt" data-copy="prompt-text" hidden>Copiar prompt</button><span id="copy-status" role="status"></span></div>
@@ -46,10 +46,10 @@ Si algún dato no está claro, pregúntame antes de cambiarlo. Comprueba que tod
         <div class="prompt-heading"><div><h3>Sin calendario</h3><span>Solo el horario, sin archivos del calendario.</span></div></div>
         <p class="prompt-text" id="prompt-text-no-calendar">Modifica los archivos del ZIP siguiendo estas indicaciones:
 
-1. Horario: adapta las asignaturas, horas y recreos a la foto.
-2. Calendario: elimina su página, sus archivos exclusivos y sus enlaces o botones. Actualiza las referencias y la caché, conservando los archivos compartidos que necesite el horario.
-3. Diseño: [describe el estilo que prefieres]. Adáptalo a móviles y ordenadores.
-4. Funciones: conserva el reloj, las cuentas atrás, el modo reposo y las demás funciones del horario.
+- Horario: adapta las asignaturas, horas y recreos a la foto.
+- Calendario: elimina su página, sus archivos exclusivos y sus enlaces o botones. Actualiza las referencias y la caché, conservando los archivos compartidos que necesite el horario.
+- Diseño: [describe el estilo que prefieres]. Adáptalo a móviles y ordenadores.
+- Funciones: conserva el reloj, las cuentas atrás, el modo reposo y las demás funciones del horario.
 
 Si algún dato no está claro, pregúntame antes de cambiarlo. Comprueba que todo funciona y devuélveme el ZIP completo, incluida la licencia.</p>
         <div class="prompt-actions"><button type="button" id="copy-prompt-no-calendar" data-copy="prompt-text-no-calendar" hidden>Copiar prompt</button><span id="copy-status-no-calendar" role="status"></span></div>
