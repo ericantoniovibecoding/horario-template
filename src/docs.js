@@ -234,7 +234,7 @@ if(typeof document!=='undefined'){
  document.querySelector('.topbar .brand').addEventListener('click',()=>closeMenu());
  document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('content').focus();});
  async function readGuide(path){
-  const res=await fetch(path+'?v=template-77',{cache:'no-cache'});
+  const res=await fetch(path+'?v=template-78',{cache:'no-cache'});
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.text();
  }
@@ -285,7 +285,7 @@ if(typeof document!=='undefined'){
   });
   $('method-label').textContent='TUTORIAL';
   const body=$('article-body'),nav=$('article-nav');
-  body.classList.remove('blog-reader');$('raw-link').hidden=false;
+  body.classList.remove('blog-reader','guided-reader');$('raw-link').hidden=false;
   nav.replaceChildren();
   document.querySelectorAll('[data-help]').forEach(a=>{a.href='#'+a.dataset.help;if(a.dataset.help===guide?.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   $('home').hidden=!!guide;$('article').hidden=!guide;
@@ -293,7 +293,7 @@ if(typeof document!=='undefined'){
   body.setAttribute('aria-busy',String(!!guide));
   $('crumb').textContent=guide?.title||'Inicio';document.title=(guide?.title||'Documentación')+' · Horario Template';closeMenu();
   window.scrollTo(0,0);
-  if(!guide){body.replaceChildren();previousProgress=null;enterHome();return;}
+  if(!guide){body.replaceChildren();previousProgress=null;const resume=$('resume-tutorial');if(resume){let last=1;try{last=positiveStep(localStorage.getItem('horario-tutorial-last'));}catch{}resume.hidden=last<=1||last>6;resume.href=stepHref(routes[0],routes[0],last,last);}enterHome();return;}
   finishHomeMotion();
   const isRoute=routes.includes(guide);
   const back=route&&!isRoute?stepHref(route,route,routeStep,routeStep):'#inicio';
@@ -307,42 +307,49 @@ if(typeof document!=='undefined'){
    const {intro,steps,step,total}=stepModel(markdownToHtml(md),requested);
    if(isRoute){
     const {heading,requirements,description}=introModel(intro);
-    $('article-number').textContent=total+' PASOS';
-    $('raw-link').hidden=true;
-    body.classList.add('blog-reader');
-    body.innerHTML='<header class="reader-heading"><div class="reader-kicker">TUTORIAL / DE PRINCIPIO A FIN</div>'+(heading||'<h1>'+guide.title+'</h1>')+'</header><div class="step-content blog-intro">'+description+requirements+'</div><nav class="blog-index" aria-label="Índice del tutorial"><h2>En este tutorial</h2><ol></ol></nav>'+steps.map((s,i)=>'<section class="tutorial-step blog-chapter" id="'+s.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">Paso '+String(i+1)+' de '+String(total)+'</span><h2>'+s.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+s.body+'</div></section>').join('');
+    const selected=steps[step-1], href=n=>stepHref(guide,route,n,n);
+    if(requested!==step)history.replaceState(null,'',href(step));
+    $('article-number').textContent='Paso '+step+' de '+total;
+    body.classList.add('blog-reader','guided-reader');
+    body.innerHTML='<header class="reader-heading">'+(heading||'<h1>'+guide.title+'</h1>')+'</header><div class="guided-layout"><aside class="guided-sidebar"><nav class="blog-index" aria-label="Pasos del tutorial"><h2>Tu recorrido</h2><p class="guided-count" role="status"></p><progress class="guided-progress" aria-label="Pasos completados" max="'+total+'" value="0"></progress><ol></ol><button type="button" class="guided-reset">Reiniciar progreso</button></nav></aside><div class="guided-main">'+(step===1?'<div class="step-content blog-intro">'+description+requirements+'</div>':'')+'<section class="tutorial-step blog-chapter" id="'+selected.id+'" tabindex="-1"><header class="step-heading"><span class="step-tag">Paso '+step+' de '+total+'</span><h2>'+selected.title.replace(/^\d+\.\s*/,'')+'</h2></header><div class="step-content">'+selected.body+'</div><label class="guided-check"><input type="checkbox"> He terminado este paso</label></section></div></div>';
+    let completed=new Set();
+    try{const saved=JSON.parse(localStorage.getItem('horario-tutorial-completed')||'[]');if(Array.isArray(saved))completed=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=total));}catch{}
+    try{localStorage.setItem('horario-tutorial-last',String(step));}catch{}
     const list=body.querySelector('.blog-index ol');
-    function jump(n,focus=false){
-     const target=body.querySelector('#paso-'+n);
-     if(!target)return;
-     if(focus)target.focus({preventScroll:true});
-     target.scrollIntoView({block:'start'});
-    }
+    const check=body.querySelector('.guided-check input');
+    const items=[];
     steps.forEach((s,i)=>{
      const li=document.createElement('li'),plain=document.createElement('span');
      plain.innerHTML=s.title;
-     const a=makeLink(plain.textContent.replace(/^\d+\.\s*/,''),stepHref(guide,route,i+1,i+1));
-     a.addEventListener('click',event=>{
-      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
-      event.preventDefault();
-      if(location.hash!==a.getAttribute('href'))history.pushState(null,'',a.getAttribute('href'));
-      jump(i+1,true);
-     });
-     li.append(a);list.append(li);
+     const a=makeLink(plain.textContent.replace(/^\d+\.\s*/,''),href(i+1));
+     if(i+1===step)a.setAttribute('aria-current','step');
+     const mark=document.createElement('span');mark.className='guided-mark';mark.setAttribute('aria-hidden','true');
+     a.prepend(mark);li.append(a);list.append(li);items.push({a,mark});
     });
-    stepSpeech.mount(body,true);
+    function updateProgress(){
+     check.checked=completed.has(step);
+     body.querySelector('.guided-count').textContent=completed.size+' de '+total+' completados';
+     body.querySelector('.guided-progress').value=completed.size;
+     items.forEach(({a,mark},i)=>{
+      const done=completed.has(i+1);mark.textContent=done?'✓':String(i+1);
+      const label=a.textContent.slice(mark.textContent.length);
+      a.setAttribute('aria-label',(i+1)+'. '+label+(done?', completado':''));
+     });
+     try{localStorage.setItem('horario-tutorial-completed',JSON.stringify([...completed]));}catch{}
+    }
+    check.addEventListener('change',()=>{if(check.checked)completed.add(step);else completed.delete(step);updateProgress();});
+    body.querySelector('.guided-reset').addEventListener('click',()=>{completed.clear();updateProgress();});
+    updateProgress();
+    stepSpeech.mount(body);
     addCopyButtons(body,guide);
     body.querySelectorAll('.doc-shot img').forEach(img=>{
      const failed=()=>{img.parentElement.hidden=true;const fallback=img.closest('figure')?.querySelector('.shot-fallback');if(fallback)fallback.hidden=false;};
      img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();
     });
     body.setAttribute('aria-busy','false');
-    nav.append(makeLink('← Volver al inicio','#inicio','step-prev'));
-    const up=document.createElement('button');up.type='button';up.className='blog-top';up.textContent='Volver arriba ↑';
-    up.addEventListener('click',()=>{history.replaceState(null,'','#'+guide.id);window.scrollTo(0,0);$('content').focus({preventScroll:true});});
-    nav.append(up);
-    if(requested!==step)history.replaceState(null,'',stepHref(guide,route,step,step));
-    if(requested>1)requestAnimationFrame(()=>{if(current===request)jump(step);});
+    nav.append(makeLink(step>1?'← Anterior':'← Inicio',step>1?href(step-1):'#inicio','step-prev'));
+    const position=document.createElement('span');position.className='nav-position';position.textContent=step+' / '+total;nav.append(position);
+    nav.append(makeLink(step<total?'Siguiente →':'Terminar →',step<total?href(step+1):'#inicio','step-next'));
     return;
    }
    const selected=steps[step-1];
@@ -425,15 +432,6 @@ if(typeof document!=='undefined'){
  homeMotion.addEventListener?.('change',e=>{if(e.matches)finishHomeMotion();});
  addCopyButtons($('home'));
  window.addEventListener('hashchange',()=>{
-  const reader=$('article-body'),view=routeView(location.hash);
-  if(view.page===routes[0]&&reader.classList.contains('blog-reader')&&reader.getAttribute('aria-busy')==='false'){
-   const chapters=reader.querySelectorAll('.blog-chapter');
-   const n=Math.max(1,Math.min(chapters.length,view.step));
-   if(view.step!==n)history.replaceState(null,'',stepHref(view.page,view.route,n,n));
-   if(n===1){window.scrollTo(0,0);$('content').focus({preventScroll:true});}
-   else{const target=chapters[n-1];target?.focus({preventScroll:true});target?.scrollIntoView({block:'start'});}
-   closeMenu();return;
-  }
   render();$('content').focus({preventScroll:true});
  });render();
  if('serviceWorker'in navigator&&location.protocol!=='file:'){
