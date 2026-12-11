@@ -31,6 +31,9 @@ def check_documentation(browser, url):
             assert page.locator("figure img").evaluate("el => el.complete && el.naturalWidth > 0")
             assert page.locator("#publicar").is_visible()
             assert page.locator("main ol").count() == 0
+            assert page.locator(".download-cta").evaluate("el => { const r = el.getBoundingClientRect(), p = el.parentElement.getBoundingClientRect(); return Math.abs((r.left+r.right)/2-(p.left+p.right)/2)<2; }")
+            assert page.locator(".prompt-text").count() == 2
+            assert page.locator(".prompt-text").first.evaluate("el => getComputedStyle(el).whiteSpace === 'pre-wrap'")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async value => {window.__copiedPrompt = value;}}})")
             assert page.locator(".prompt").count() == 2
