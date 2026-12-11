@@ -1,21 +1,23 @@
 'use strict';
-const button = document.getElementById('copy-prompt');
-const promptText = document.getElementById('prompt-text');
-const status = document.getElementById('copy-status');
-button.hidden = false;
-button.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(promptText.textContent);
-    button.textContent = 'Copiado';
-    status.textContent = 'Mensaje copiado.';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(promptText);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    status.textContent = 'Selecciona y copia el mensaje manualmente.';
-  }
+document.querySelectorAll('button[data-copy]').forEach(button => {
+  const promptText = document.getElementById(button.dataset.copy);
+  const status = button.parentElement.querySelector('[role="status"]');
+  if (!promptText || !status) return;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(promptText.textContent);
+      button.textContent = 'Copiado';
+      status.textContent = 'Mensaje copiado.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(promptText);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Selecciona y copia el mensaje manualmente.';
+    }
+  });
 });
 if (location.hash.startsWith('#chatgpt-archivos~') || ['#tutorial','#manual','#chatgpt-github'].includes(location.hash)) {
   history.replaceState(null, '', '#chatgpt-archivos');

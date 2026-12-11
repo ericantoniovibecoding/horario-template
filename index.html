@@ -7,8 +7,8 @@
   <meta name="description" content="Descarga y modifica tu plantilla de horario con ChatGPT.">
   <title>Cómo modificar la plantilla | Horario Template</title>
   <link rel="icon" href="assets/logo/documentacion.svg?v=template-48">
-  <link rel="stylesheet" href="assets/css/docs.css?v=template-83">
-  <script src="src/docs-page.js?v=template-83" defer></script>
+  <link rel="stylesheet" href="assets/css/docs.css?v=template-84">
+  <script src="src/docs-page.js?v=template-84" defer></script>
 </head>
 <body>
   <main>
@@ -22,8 +22,11 @@
       <h2>2. Personaliza tu horario con ChatGPT</h2>
       <p>Abre <a href="https://chatgpt.com/">ChatGPT</a> y envía el ZIP junto con una foto de tu horario. Si quieres incluir festivos y vacaciones, adjunta también una foto del calendario escolar. Evita incluir datos personales innecesarios.</p>
       <figure><img src="docs/capturas/ui-chat-fotos.svg" alt="Ejemplo de cómo adjuntar las fotos a ChatGPT" width="1000" height="420"><figcaption>Ejemplo de cómo adjuntar las fotos en ChatGPT.</figcaption></figure>
-      <p>Copia este mensaje y describe cómo quieres que se vea tu horario:</p>
-      <div class="prompt"><p id="prompt-text">Personaliza esta plantilla con las asignaturas, horas y recreos de la foto. Si adjunto el calendario, añade los festivos y las fechas correspondientes. Quiero un diseño [describe el estilo que prefieres]. Conserva las funciones originales, adapta el diseño a móviles y ordenadores y pregúntame si algún dato no está claro. Devuélveme el ZIP completo con los cambios y la licencia.</p><div class="prompt-actions"><button type="button" id="copy-prompt" hidden>Copiar mensaje</button><span id="copy-status" role="status"></span></div></div>
+      <p>Elige si quieres conservar el calendario y copia el mensaje correspondiente:</p>
+      <h3>Con calendario</h3>
+      <div class="prompt"><p id="prompt-text">Personaliza la plantilla con las asignaturas, horas y recreos de la foto del horario. Usa la foto del calendario escolar para actualizar los festivos, vacaciones y fechas importantes. Quiero un diseño [describe el estilo que prefieres]. Conserva las funciones originales y adapta el diseño a móviles y ordenadores. Pregúntame si algún dato no está claro. Devuélveme el ZIP completo con los cambios y la licencia.</p><div class="prompt-actions"><button type="button" id="copy-prompt" data-copy="prompt-text" hidden>Copiar mensaje</button><span id="copy-status" role="status"></span></div></div>
+      <h3>Sin calendario</h3>
+      <div class="prompt"><p id="prompt-text-no-calendar">Personaliza la plantilla con las asignaturas, horas y recreos de la foto del horario. No quiero calendario: elimina su página, sus archivos exclusivos y los enlaces o botones que llevan a ella. Actualiza las referencias y la caché para que no queden errores, sin eliminar archivos compartidos necesarios para el horario. Quiero un diseño [describe el estilo que prefieres], adaptado a móviles y ordenadores. Conserva el resto de funciones y pregúntame si algún dato no está claro. Devuélveme el ZIP completo con los cambios y la licencia.</p><div class="prompt-actions"><button type="button" id="copy-prompt-no-calendar" data-copy="prompt-text-no-calendar" hidden>Copiar mensaje</button><span id="copy-status-no-calendar" role="status"></span></div></div>
       <p id="publicar">Descarga el ZIP actualizado, descomprímelo y comprueba que funciona. Después, tú decides cómo publicarlo o si prefieres usarlo en tu dispositivo.</p>
     </section>
     <footer><a href="demo.html">Ver horario de ejemplo</a> · <a href="calendar.html">Calendario de ejemplo</a> · <a href="https://github.com/ericantoniovibecoding/horario-template">Código fuente</a> · <a href="LICENSE">Licencia MIT</a></footer>

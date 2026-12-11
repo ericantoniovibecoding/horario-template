@@ -33,8 +33,10 @@ def check_documentation(browser, url):
             assert page.locator("main ol").count() == 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async value => {window.__copiedPrompt = value;}}})")
-            page.locator("#copy-prompt").click()
-            assert page.evaluate("window.__copiedPrompt") == page.locator("#prompt-text").text_content()
+            assert page.locator(".prompt").count() == 2
+            for button_id, text_id in [("#copy-prompt", "#prompt-text"), ("#copy-prompt-no-calendar", "#prompt-text-no-calendar")]:
+                page.locator(button_id).click()
+                assert page.evaluate("window.__copiedPrompt") == page.locator(text_id).text_content()
             page.screenshot(path=str(responsive_output / f"home-{width}.png"), full_page=True, animations="disabled")
             page.emulate_media(color_scheme="dark")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

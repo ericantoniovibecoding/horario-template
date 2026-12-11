@@ -10,6 +10,7 @@ main { width: min(100%, 720px); margin: 0 auto; padding: 48px 24px 24px; }
 h1 { font-size: clamp(29px, 5vw, 39px); line-height: 1.15; letter-spacing: -.035em; margin: 0 0 30px; }
 section { padding: 24px 0; border-top: 1px solid #e1e1e1; scroll-margin-top: 16px; }
 h2 { font-size: 21px; line-height: 1.4; letter-spacing: -.015em; margin: 0 0 12px; }
+h3 { font-size: 17px; line-height: 1.4; margin: 20px 0 8px; }
 p { margin: 0 0 14px; }
 section > :last-child { margin-bottom: 0; }
 a { color: #1654a3; text-underline-offset: 3px; overflow-wrap: anywhere; }
@@ -25,7 +26,7 @@ figcaption { font-size: 13px; color: #626262; margin-top: 6px; }
 .prompt-actions:has(button:not([hidden])) { margin-top: 12px; }
 button { font: inherit; font-size: 14px; min-height: 42px; padding: 7px 12px; color: #242424; background: #fff; border: 1px solid #bbb; border-radius: 4px; cursor: pointer; }
 button:hover { background: #eee; }
-#copy-status { color: #555; font-size: 13px; }
+.prompt-actions [role="status"] { color: #555; font-size: 13px; }
 ol { padding-left: 24px; margin: 12px 0 16px; }
 li { margin-bottom: 8px; }
 code { font-size: .9em; overflow-wrap: anywhere; }
@@ -40,7 +41,7 @@ footer { border-top: 1px solid #e1e1e1; padding: 16px 0; font-size: 13px; color:
   .download-cta:hover { background: #ccc; }
   .prompt, .note { background: #242424; border-color: #555; }
   figure img { border-color: #555; }
-  figcaption, footer, #copy-status { color: #bcbcbc; }
+  figcaption, footer, .prompt-actions [role="status"] { color: #bcbcbc; }
   button { color: #eee; background: #333; border-color: #666; }
   button:hover { background: #444; }
 }
