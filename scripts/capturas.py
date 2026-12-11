@@ -54,8 +54,9 @@ def check_documentation(browser, url):
             page = context.new_page()
             page.goto(url + "/", wait_until="networkidle")
             assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
-            assert page.locator(".terminal-name").inner_text() == "terminal://horario"
-            assert page.locator(".terminal-window-controls").is_visible()
+            assert page.locator(".terminal-command").inner_text() == "usuario@horario:~$ abrir guia"
+            assert page.locator(".terminal-window-controls").count() == 0
+            assert page.locator(".terminal-bar").count() == 0
             page.wait_for_function("!document.body.classList.contains('terminal-playing')")
             assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
             assert page.locator(".terminal-subtitle").inner_text() == "Personaliza tu horario con ChatGPT."
@@ -65,11 +66,15 @@ def check_documentation(browser, url):
             assert page.locator(".step-number").count() == 0
             assert page.locator(".download-cta").evaluate("el => { const s = getComputedStyle(el); return s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.borderTopWidth === '0px'; }")
             assert page.locator("main").evaluate("el => { const r=el.getBoundingClientRect(), s=getComputedStyle(el); return r.left===0 && Math.abs(r.width-innerWidth)<1 && r.height>=innerHeight && s.borderTopWidth==='0px' && s.borderRadius==='0px'; }")
-            assert page.locator("body").evaluate("el => getComputedStyle(el).fontFamily.includes('system-ui')")
-            assert page.locator("h1").evaluate("el => getComputedStyle(el).color === 'rgb(240, 240, 240)'")
-            assert page.locator(".prompt").first.evaluate("el => getComputedStyle(el).borderTopWidth === '0px'")
+            assert page.locator("body").evaluate("el => getComputedStyle(el).fontFamily.includes('monospace')")
+            assert page.locator("h1").evaluate("el => getComputedStyle(el).color === 'rgb(226, 226, 226)'")
+            assert page.locator(".prompt").first.evaluate("el => { const s = getComputedStyle(el); return s.borderTopWidth === '0px' && s.backgroundColor === 'rgba(0, 0, 0, 0)'; }")
             assert page.locator("a[download]").get_attribute("href") == "descargas/horario-personal.zip?v=90"
-            assert page.locator("figure img").evaluate("el => el.complete && el.naturalWidth > 0")
+            assert page.locator("main img").count() == 0
+            example = page.locator(".example-link a")
+            assert example.is_visible()
+            assert page.request.get(url + "/" + example.get_attribute("href")).ok
+            assert page.locator(".terminal-end .cursor").is_visible()
             assert page.locator("#publicar").is_visible()
             assert page.locator("main ol").count() == 0
             assert page.locator(".download-cta").evaluate("el => { const r = el.getBoundingClientRect(), p = el.parentElement.getBoundingClientRect(); return Math.abs((r.left+r.right)/2-(p.left+p.right)/2)<2; }")

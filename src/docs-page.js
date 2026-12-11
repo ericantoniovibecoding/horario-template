@@ -7,7 +7,7 @@ document.querySelectorAll('button[data-copy]').forEach(button => {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(promptText.textContent);
-      button.textContent = 'Copiado';
+      button.textContent = '[ Copiado ]';
       status.textContent = 'Mensaje copiado.';
     } catch {
       const range = document.createRange();
@@ -25,33 +25,44 @@ function startTerminalIntro() {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || location.hash) return;
   const targets = [...document.querySelectorAll('[data-type]')];
-  let delay = 100;
-  let last = null;
+  let delay = 70;
   for (const target of targets) {
-    const original = target.textContent;
     const fragment = document.createDocumentFragment();
-    for (const char of original) {
+    for (const char of target.textContent) {
       if (/\s/u.test(char)) { fragment.append(document.createTextNode(char)); continue; }
       const span = document.createElement('span');
       span.className = 'type-character';
       span.textContent = char;
       span.style.setProperty('--type-delay', delay + 'ms');
       fragment.append(span);
-      last = span;
-      delay += 19;
+      delay += 13;
     }
     target.replaceChildren(fragment);
-    delay += 120;
+    delay += 75;
   }
-  if (!last) return;
+  const output = [...document.querySelectorAll('main section, main footer, .terminal-end')];
+  for (const block of output) {
+    block.dataset.output = '';
+    block.style.setProperty('--output-delay', delay + 'ms');
+    delay += 100;
+  }
   document.body.classList.add('terminal-playing');
+  let finished = false;
   function finish() {
+    if (finished) return;
+    finished = true;
     document.body.classList.remove('terminal-playing');
     for (const target of targets) target.textContent = target.textContent;
+    for (const block of output) {
+      delete block.dataset.output;
+      block.style.removeProperty('--output-delay');
+    }
+    document.removeEventListener('keydown', finish);
+    document.removeEventListener('pointerdown', finish);
   }
-  last.addEventListener('animationend', finish, { once: true });
-  // Recuperación si la animación se cancela o no se reproduce.
-  setTimeout(finish, delay + 250);
+  setTimeout(finish, delay + 30);
+  document.addEventListener('keydown', finish, { once: true });
+  document.addEventListener('pointerdown', finish, { once: true });
   motion.addEventListener?.('change', event => { if (event.matches) finish(); }, { once: true });
 }
 startTerminalIntro();
