@@ -20,50 +20,24 @@ url = f"http://127.0.0.1:{server.server_port}"
 def check_documentation(browser, url):
     responsive_output = root / "artifacts" / "home"
     responsive_output.mkdir(parents=True, exist_ok=True)
-    for width, height in [(1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 568)]:
-        context = browser.new_context(viewport={"width": width, "height": height}, locale="es-ES", reduced_motion="reduce", service_workers="block")
+    for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568)]:
+        context = browser.new_context(viewport={"width": width, "height": height}, locale="es-ES", service_workers="block")
         try:
             page = context.new_page()
             page.goto(url + "/", wait_until="networkidle")
-            assert page.locator("#start-title").is_visible()
-            assert page.locator(".home-steps a").count() == 6
-            assert page.locator(".landing-previews a").count() == 2
+            assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
+            assert page.locator("main section").count() == 3
+            assert page.locator("a[download]").get_attribute("href") == "descargas/horario-personal.zip"
+            assert page.locator("figure img").evaluate("el => el.complete && el.naturalWidth > 0")
+            assert page.locator("#publicar").is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.screenshot(path=str(responsive_output / f"home-{width}.png"), full_page=True, animations="disabled")
-            page.locator("#nav-toggle").click()
-            assert page.locator("#resource-menu").is_visible()
-            page.locator(".menu-license").click()
-            assert page.locator("#license-dialog").is_visible()
-            page.locator("#license-close").click()
-            assert not page.locator("#license-dialog").is_visible()
-            page.locator(".start-tutorial").click()
-            page.locator(".guided-reader").wait_for()
-            assert page.locator(".blog-index a").count() == 6
-            assert page.locator(".blog-chapter").count() == 1
-            assert page.locator(".guided-progress").get_attribute("max") == "6"
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.screenshot(path=str(responsive_output / f"tutorial-{width}.png"), full_page=True, animations="disabled")
-            prompt = page.locator(".prompt-block").first
-            expected = prompt.locator("pre code").text_content()
             page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText: async value => {window.__copiedPrompt = value;}}})")
-            prompt.locator(".copy-button").click()
-            assert page.evaluate("window.__copiedPrompt") == expected
-            page.locator(".guided-check input").check()
-            assert page.locator(".guided-progress").evaluate("el => el.value") == 1
-            page.locator(".step-next").click()
-            page.locator(".blog-index a[aria-current=step][href='#chatgpt-archivos~2']").wait_for()
-            assert page.locator(".guided-progress").evaluate("el => el.value") == 1
-            page.reload(wait_until="networkidle")
-            assert page.locator(".guided-progress").evaluate("el => el.value") == 1
-            page.locator("#theme-toggle").click()
-            assert page.locator("html").get_attribute("data-docs-theme") == "dark"
+            page.locator("#copy-prompt").click()
+            assert page.evaluate("window.__copiedPrompt") == page.locator("#prompt-text").text_content()
+            page.screenshot(path=str(responsive_output / f"home-{width}.png"), full_page=True, animations="disabled")
+            page.emulate_media(color_scheme="dark")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.locator(".guided-reset").click()
-            assert page.locator(".guided-progress").evaluate("el => el.value") == 0
-            page.locator("#back-method").click()
-            assert page.locator("#resume-tutorial").is_visible()
-            assert page.locator("#resume-tutorial").get_attribute("href") == "#chatgpt-archivos~2"
-            print(f"Documentación {width}px: navegación, progreso, copia, tema y ancho OK", flush=True)
+            print(f"Guía {width}px: descarga, ilustración, copia y ancho OK", flush=True)
         finally:
             context.close()
 
@@ -80,11 +54,8 @@ try:
         def load(path):
             page.goto(url + path, wait_until="networkidle")
         load("/")
-        page.locator("#home").wait_for(state="visible")
+        page.locator("h1").wait_for(state="visible")
         capture("01-inicio")
-        load("/#chatgpt-archivos")
-        page.locator(".guided-reader").wait_for()
-        capture("10-ruta-tutorial")
         load("/demo.html")
         # El horario de demostración utiliza el CMD original sin afectar al calendario.
         assert page.locator("body").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(8, 8, 8)"
