@@ -32,6 +32,10 @@ def check_documentation(browser, url):
             assert page.locator("h1").inner_text() == "Cómo modificar la plantilla"
             assert page.locator(".terminal-subtitle").inner_text() == "Personaliza tu horario con ChatGPT en dos pasos."
             assert page.locator("main section").count() == 2
+            assert page.locator("main").evaluate("el => { const r=el.getBoundingClientRect(), s=getComputedStyle(el); return r.left===0 && Math.abs(r.width-innerWidth)<1 && r.height>=innerHeight && s.borderTopWidth==='0px' && s.borderRadius==='0px'; }")
+            assert page.locator("body").evaluate("el => getComputedStyle(el).fontFamily.includes('system-ui')")
+            assert page.locator("h1").evaluate("el => getComputedStyle(el).color === 'rgb(240, 240, 240)'")
+            assert page.locator(".prompt").first.evaluate("el => getComputedStyle(el).borderTopWidth === '0px'")
             assert page.locator("a[download]").get_attribute("href") == "descargas/horario-personal.zip"
             assert page.locator("figure img").evaluate("el => el.complete && el.naturalWidth > 0")
             assert page.locator("#publicar").is_visible()
