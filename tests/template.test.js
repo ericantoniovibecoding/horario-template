@@ -18,4 +18,11 @@ assert.ok(fs.existsSync(path.join(root,'descargas/horario-personal.zip')));
 assert.ok(fs.existsSync(path.join(root,'LICENSE')));
 assert.ok(!fs.existsSync(path.join(root,'docs')));
 assert.ok(!/docs\/|tutorial-reader|docs-page/.test(fs.readFileSync(path.join(root,'sw.js'),'utf8')));
+for (const image of ['assets/previews/horario.png','assets/previews/calendario.png']) {
+  assert.ok(landing.includes('src="'+image+'"'));
+  assert.ok(fs.existsSync(path.join(root,image)));
+  assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('./'+image));
+}
+assert.ok(landing.includes('href="demo.html"'));
+assert.ok(landing.includes('href="calendar.html"'));
 console.log('Comprobaciones de plantilla superadas.');
