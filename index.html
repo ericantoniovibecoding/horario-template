@@ -4,58 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101010">
-  <meta name="description" content="Descarga y modifica tu plantilla de horario con ChatGPT.">
-  <title>Terminal | Cómo modificar la plantilla</title>
+  <meta name="description" content="Descarga la plantilla de horario.">
+  <title>Horario Template</title>
   <link rel="icon" href="assets/logo/terminal.svg">
-  <link rel="stylesheet" href="assets/css/docs.css?v=template-92">
-  <script src="src/docs-page.js?v=template-92" defer></script>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.65 "Cascadia Mono", Consolas, monospace; background: #101010; color: #e2e2e2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    main { width: min(100%, 42rem); padding: 2rem 1.25rem; text-align: center; }
+    h1 { font-size: clamp(1.4rem, 5vw, 2rem); margin: 0 0 1.5rem; }
+    p { margin: 1.5rem 0 0; }
+    a { color: inherit; }
+    .download { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .6rem 1rem; border: 1px solid #aaa; text-decoration: none; }
+    a:hover { color: #fff; text-decoration: underline; }
+    a:focus-visible { outline: 2px dashed #fff; outline-offset: 4px; }
+  </style>
 </head>
 <body>
   <main>
-    <header class="page-header">
-      <p class="terminal-command" data-type>usuario@horario:~$ abrir guia</p>
-      <h1 data-type>Cómo modificar la plantilla</h1>
-      <p class="terminal-subtitle" data-type>Personaliza tu horario con ChatGPT.</p>
-    </header>
-    <section id="descargar">
-      <h2>Descarga el ZIP</h2>
-      <p>Descarga la plantilla. No descomprimas el ZIP todavía.</p>
-      <div class="download-area"><a class="download-cta" href="descargas/horario-personal.zip?v=90" download="horario-personal.zip">[ Descargar plantilla .zip ]</a></div>
-      <p>La plantilla es solo para PC.</p>
-    </section>
-    <section id="chatgpt-archivos">
-      <h2>Personaliza tu horario con ChatGPT</h2>
-      <p>Abre <a href="https://chatgpt.com/">ChatGPT</a> y envía el ZIP junto con una foto de tu horario. Si quieres incluir festivos y vacaciones, adjunta también una foto del calendario escolar. Evita incluir datos personales innecesarios.</p>
-      <p class="example-link"><a href="docs/capturas/ui-chat-fotos.svg?v=template-92" target="_blank" rel="noopener">[ Ver ejemplo de cómo adjuntar las fotos ]</a></p>
-      <p>Elige la opción que prefieras, copia el mensaje y completa la parte del diseño.</p>
-      <div class="prompt">
-        <div class="prompt-heading"><h3>Con calendario</h3><span>Horario, festivos y vacaciones.</span></div>
-        <p class="prompt-text" id="prompt-text">Modifica los archivos del ZIP siguiendo estas indicaciones:
-
-Horario: adapta las asignaturas, horas y recreos a la foto.
-Calendario: actualiza los festivos, vacaciones y fechas importantes con la segunda foto.
-Diseño: [describe el estilo que prefieres]. Adáptalo a ordenadores.
-Funciones: conserva el reloj, las cuentas atrás, el modo reposo y las demás funciones originales.
-
-Si algún dato no está claro, pregúntame antes de cambiarlo. Comprueba que todo funciona y devuélveme el ZIP completo, incluida la licencia.</p>
-        <div class="prompt-actions"><button type="button" id="copy-prompt" data-copy="prompt-text" hidden>[ Copiar prompt ]</button><span id="copy-status" role="status"></span></div>
-      </div>
-      <div class="prompt">
-        <div class="prompt-heading"><h3>Sin calendario</h3><span>Solo el horario, sin archivos del calendario.</span></div>
-        <p class="prompt-text" id="prompt-text-no-calendar">Modifica los archivos del ZIP siguiendo estas indicaciones:
-
-Horario: adapta las asignaturas, horas y recreos a la foto.
-Calendario: elimina su página, sus archivos exclusivos y sus enlaces o botones. Actualiza las referencias y la caché, conservando los archivos compartidos que necesite el horario.
-Diseño: [describe el estilo que prefieres]. Adáptalo a ordenadores.
-Funciones: conserva el reloj, las cuentas atrás, el modo reposo y las demás funciones del horario.
-
-Si algún dato no está claro, pregúntame antes de cambiarlo. Comprueba que todo funciona y devuélveme el ZIP completo, incluida la licencia.</p>
-        <div class="prompt-actions"><button type="button" id="copy-prompt-no-calendar" data-copy="prompt-text-no-calendar" hidden>[ Copiar prompt ]</button><span id="copy-status-no-calendar" role="status"></span></div>
-      </div>
-      <p id="publicar">Descarga el ZIP actualizado, descomprímelo y comprueba que funciona. Después, tú decides cómo publicarlo o si prefieres usarlo en tu dispositivo.</p>
-    </section>
-    <footer><a href="demo.html">Ver horario de ejemplo</a> · <a href="calendar.html">Calendario de ejemplo</a> · <a href="https://github.com/ericantoniovibecoding/horario-template">Código fuente</a> · <a href="LICENSE">Licencia MIT</a></footer>
-    <p class="terminal-end" aria-hidden="true">usuario@horario:~$ <span class="cursor">█</span></p>
+    <h1>Horario Template</h1>
+    <a class="download" href="descargas/horario-personal.zip?v=90" download="horario-personal.zip">[ Descargar ZIP ]</a>
+    <p>Puedes modificar el código a tu gusto con <a href="https://chatgpt.com/">ChatGPT</a>.</p>
   </main>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then(registration => registration.update()).catch(() => {});
+    }
+  </script>
 </body>
 </html>
