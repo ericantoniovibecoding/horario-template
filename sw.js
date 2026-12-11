@@ -1,4 +1,4 @@
-const CACHE='horario-template-95';
+const CACHE='horario-template-96';
 const FILES=["./assets/previews/horario.png","./assets/previews/calendario.png","./","./index.html","./demo.html","./calendar.html","./assets/css/styles.css","./assets/css/calendar-theme.css","./assets/css/schedule-theme.css","./assets/logo/terminal.svg","./src/timezone.js","./src/app.js","./src/calendar.js","./src/rest.js","./data/schedule.js","./data/calendar.js","./pwa/manifest.webmanifest","./LICENSE","./README.md"];
 const VERSIONED=["./assets/css/styles.css?v=template-37","./assets/css/calendar-theme.css?v=template-37","./assets/css/schedule-theme.css?v=template-37","./src/timezone.js?v=template-37","./src/app.js?v=template-37","./src/calendar.js?v=template-37","./src/rest.js?v=template-37","./data/schedule.js?v=template-37","./data/calendar.js?v=template-37","./pwa/manifest.webmanifest?v=template-37","./assets/css/styles.css?v=template-49","./assets/css/calendar-theme.css?v=template-58","./assets/css/schedule-theme.css?v=template-60"];
 const scope=self.registration.scope;
