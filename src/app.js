@@ -63,7 +63,7 @@ function scheduleNow(real=new Date()){return simulatedDate(simulationClock,real)
 
 if(typeof module!=='undefined')module.exports={stateAt,duration,localParts,dayOff,shortcutAction,simulationStart,simulatedDate,scheduleNow};
 if(typeof document!=='undefined'&&document.getElementById('clock')){
-const $=id=>document.getElementById(id);let state,selected=null,view='day',lastRender='',lastPicker='',lastStatus='',lastNext='',lastSelection='',installEvent=null;
+const $=id=>document.getElementById(id);let state,selected=null,view=new URLSearchParams(location.search).get('view')==='week'?'week':'day',lastRender='',lastPicker='',lastStatus='',lastNext='',lastSelection='',installEvent=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function motion(el,frames,options){if(!reduced.matches&&el?.animate){el.getAnimations().filter(a=>a.id==='ui-motion').forEach(a=>a.cancel());const animation=el.animate(frames,options);animation.id='ui-motion';}}
 const fade=el=>motion(el,[{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
